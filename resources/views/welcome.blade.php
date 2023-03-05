@@ -45,6 +45,24 @@
                     </svg>
                 </div>
 
+                <?php
+                $login_url_params = [
+                    'openid.ns'         => 'http://specs.openid.net/auth/2.0',
+                    'openid.mode'       => 'checkid_setup',
+                    'openid.return_to'  => 'http://cs.local/passport/login',
+                    'openid.realm'      => (!empty($_SERVER['HTTPS']) ? 'https' : 'http').'://'.$_SERVER['HTTP_HOST'],
+                    'openid.identity'   => 'http://specs.openid.net/auth/2.0/identifier_select',
+                    'openid.claimed_id' => 'http://specs.openid.net/auth/2.0/identifier_select',
+                ];
+                $steam_login_url = 'https://steamcommunity.com/openid/login'.'?'.http_build_query($login_url_params, '', '&');
+                ?>
+                <div class="flex items-center justify-center h-screen bg-slate-900 text-white">
+                    <a href="<?= $steam_login_url ?>" class="bg-steam-lightGray  text-xl px-5 py-3 rounded-md font-bold flex items-center space-x-4 hover:bg-gray-600 transition duration-75">
+                        <i class="fa-brands fa-steam text-2xl"></i>
+                        <span>Login with Steam</span>
+                    </a>
+                </div>
+
                 <div class="mt-8 bg-white dark:bg-gray-800 overflow-hidden shadow sm:rounded-lg">
                     <div class="grid grid-cols-1 md:grid-cols-2">
                         <div class="p-6">
