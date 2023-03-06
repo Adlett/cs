@@ -15,6 +15,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::apiResource('leagues', \App\Http\Controllers\LeaguesController::class);
+Route::apiResource('players', \App\Http\Controllers\PlayersController::class);
+Route::apiResource('teams', \App\Http\Controllers\TeamsController::class);
+Route::apiResource('tournaments', \App\Http\Controllers\TournamentsController::class);
+Route::apiResource('matches', \App\Http\Controllers\MatchesController::class);
 
 /*Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();

@@ -24,4 +24,16 @@ class Player extends Model
     protected $hidden = [
         PlayerContract::FIELD_USER_ID,
     ];
+
+    public function getLeaguesAttribute()
+    {
+        return $this->hasManyThrough(
+            Leagues::class,
+            LeaguePlayers::class,
+            'player_id',
+            'id',
+            'id',
+            'league_id',
+        )->get()->toArray();
+    }
 }

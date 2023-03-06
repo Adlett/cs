@@ -50,16 +50,7 @@ class LeaguesController extends Controller
      */
     public function show(Leagues $league)
     {
-        $id = $league->id;
-        $playerIds = LeaguePlayers::where('league_id', '=', $id)->select('player_id')->value('player_id');
-
-        $l = Player::where('id' ,'=', $playerIds)->get();
-//        return $l;
-//        dd($playerIds);
-        return $league->append('players');
-        return \request()->getQueryString();
-//        return 'qqqqq';
-        return $leagues;
+        return $league->append('players')->toArray();
     }
 
     /**

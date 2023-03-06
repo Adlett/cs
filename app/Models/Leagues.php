@@ -14,8 +14,16 @@ class Leagues extends Model
         'updated_at' => 'datetime:Y-m-d H:i:s',
     ];
 
-    public function getPlayersAttribute(){
-//        return $this->belongsToMany(Player::class)->using(LeaguePlayers::class);
-        return $this->hasManyThrough(Player::class, LeaguePlayers::class, 'player_id', 'id', 'id', 'league_id');
+    protected function getPlayersAttribute()
+    {
+        return $this->hasManyThrough(
+            Player::class,
+            LeaguePlayers::class,
+            'league_id',
+            'id',
+            'id',
+            'player_id',
+        )->get()->toArray();
     }
+
 }
