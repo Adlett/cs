@@ -2,48 +2,47 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\LeaguePlayers;
+use App\Http\Requests\League\CreateLeagueRequest;
 use App\Models\Leagues;
-use App\Models\Player;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Validator;
 
 class LeaguesController extends Controller
 {
+
     /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
+     * @Response(
+     *    code: 200
+     *    description: List of leagues
+     *    ref: League
+     * )
      */
     public function index()
     {
-        //
-
         return Leagues::all();
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * Store a newly created league in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CreateLeagueRequest $request)
     {
-        //
+        $model = new Leagues();
+
+        $model->fill($request->all());
+        if(!$model->save()){
+            return ['success' => false];//todo
+        }
+        return ['success' => true];
     }
 
     /**
-     * Display the specified resource.
+     * Display the specified league.
      *
      * @param  \App\Models\Leagues  $leagues
      * @return \Illuminate\Http\Response
@@ -53,38 +52,39 @@ class LeaguesController extends Controller
         return $league->append('players')->toArray();
     }
 
+
     /**
-     * Show the form for editing the specified resource.
+     * Update info about league
      *
-     * @param  \App\Models\Leagues  $leagues
-     * @return \Illuminate\Http\Response
+     * @Parameter({
+     *     name: 'id',
+     *     description: This is a longer description for the route which will be visible once the panel is expanded,
+     *     tags: Authentication,Users
+     * })
+     * @Response(
+     *    code: 200
+     *    description: updated league
+     *    ref: League
+     * )
      */
-    public function edit(Leagues $leagues)
+    public function update(CreateLeagueRequest $request, Leagues $league)
     {
-        return '2222';
-        //
+        $league->fill($request->all());
+        if($league->update()){
+            return ['success' => true];
+        }
+        return ['success' => false];
     }
 
     /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Leagues  $leagues
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Leagues $leagues)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
+     * Remove the specified league from storage.
      *
      * @param  \App\Models\Leagues  $leagues
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Leagues $leagues)
+    public function destroy(Leagues $league)
     {
-        //
+        $league->delete();
+        return ['success' => true];
     }
 }

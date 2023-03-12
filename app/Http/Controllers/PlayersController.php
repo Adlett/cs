@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class PlayersController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the players.
      *
      * @return \Illuminate\Http\Response
      */
@@ -18,17 +18,7 @@ class PlayersController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * Store a newly created player in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
@@ -39,25 +29,13 @@ class PlayersController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Display the specified player.
      *
      * @param  \App\Models\Player  $player
-     * @return \Illuminate\Http\Response
      */
     public function show(Player $player)
     {
         return $player->append('leagues');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Player  $player
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Player $player)
-    {
-        //
     }
 
     /**

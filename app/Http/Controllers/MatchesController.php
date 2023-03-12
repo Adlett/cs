@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Match\CreateVetoeRequest;
 use App\Models\Matches;
 use Illuminate\Http\Request;
 
@@ -14,28 +15,25 @@ class MatchesController extends Controller
      */
     public function index()
     {
-        //
+        return Matches::all();
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created match in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CreateVetoeRequest $request)
     {
-        //
+        $model = new Matches();
+
+        $model->fill($request->all());
+        if(!$model->save()){
+            return ['success' => false];//todo
+        }
+        return ['success' => true];
     }
 
     /**
@@ -44,42 +42,37 @@ class MatchesController extends Controller
      * @param  \App\Models\Matches  $matches
      * @return \Illuminate\Http\Response
      */
-    public function show(Matches $matches)
+    public function show(Matches $match)
     {
-        //
+        return $match;
+    }
+
+
+
+    /**
+     * Update match
+     *
+     * @Response(
+     *    code: 200
+     *    description: updated match
+     *    ref: Matches
+     * )
+     */
+    public function update(CreateVetoeRequest $request, Matches $match)
+    {
+        $match->fill($request->all());
+        $match->update();
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Remove the specified match from storage.
      *
-     * @param  \App\Models\Matches  $matches
+     * @param  \App\Models\Matches  $match
      * @return \Illuminate\Http\Response
      */
-    public function edit(Matches $matches)
+    public function destroy(Matches $match)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Matches  $matches
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Matches $matches)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Matches  $matches
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Matches $matches)
-    {
-        //
+        $match->delete();
+        return ['success' => true];
     }
 }

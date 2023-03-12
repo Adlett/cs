@@ -1,0 +1,69 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Example for response examples value",
+        "version": "1.10"
+    },
+    "paths": {
+        "/api": {}
+    },
+    "components": {
+        "schemas": {
+            "Leagues": {
+                "properties": {
+                    "id": {
+                        "description": "идентификатор",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Название",
+                        "type": "string"
+                    },
+                    "banner_img_id": {
+                        "description": "ссылка на баннер",
+                        "type": "integer"
+                    },
+                    "avatar_img_id": {
+                        "description": "ссылка на аватар",
+                        "type": "integer"
+                    },
+                    "mode": {
+                        "description": "режим (5vs5)",
+                        "type": "integer"
+                    },
+                    "prize_fund": {
+                        "description": "призовой фонд",
+                        "type": "integer"
+                    },
+                    "start_date": {
+                        "description": "дата начала",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "end_date": {
+                        "description": "дата окнчания",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "restrictions": {
+                        "description": "ограничения",
+                        "type": "integer"
+                    },
+                    "status": {
+                        "description": "Статус",
+                        "type": "integer"
+                    },
+                    "description": {
+                        "description": "описание",
+                        "type": "string"
+                    },
+                    "organizer": {
+                        "description": "организатор",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    }
+}

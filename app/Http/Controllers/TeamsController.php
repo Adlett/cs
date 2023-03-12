@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Match\CreateTeamRequest;
 use App\Models\Team;
 use Illuminate\Http\Request;
 
 class TeamsController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the teams.
      *
      * @return \Illuminate\Http\Response
      */
@@ -18,28 +19,24 @@ class TeamsController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * Store a newly created team in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CreateTeamRequest $request)
     {
-        //
+        $model = new Team();
+
+        $model->fill($request->all());
+        if(!$model->save()){
+            return ['success' => false];//todo
+        }
+        return ['success' => true];
     }
 
     /**
-     * Display the specified resource.
+     * Display the specified team.
      *
      * @param  \App\Models\Team  $team
      * @return \Illuminate\Http\Response
@@ -50,36 +47,32 @@ class TeamsController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Team  $team
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Team $team)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
+     * Update the specified team in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \App\Models\Team  $team
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Team $team)
+    public function update(CreateTeamRequest $request, Team $team)
     {
-        //
+        $team->fill($request->all());
+
+        if(!$team->update()){
+            return ['success' => false];//todo
+        }
+        return ['success' => true];
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the specified team from storage.
      *
      * @param  \App\Models\Team  $team
      * @return \Illuminate\Http\Response
      */
     public function destroy(Team $team)
     {
-        //
+        $team->delete();
+
+        return ['success' => true];
     }
 }

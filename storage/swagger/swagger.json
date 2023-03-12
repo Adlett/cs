@@ -1,0 +1,1694 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Laravel",
+        "description": "Documentation for the Application API",
+        "version": "1.0.0"
+    },
+    "basePath": "/api",
+    "servers": [
+        {
+            "url": "http://localhost/api",
+            "description": "Laravel Server #1"
+        }
+    ],
+    "paths": {
+        "/documentation": {
+            "get": {
+                "summary": "Display Swagger API page.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "documentation"
+                ]
+            }
+        },
+        "/oauth2-callback": {
+            "get": {
+                "summary": "Display Oauth2 callback pages.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "oauth2-callback"
+                ]
+            }
+        },
+        "/leagues": {
+            "get": {
+                "summary": "",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "List of leagues",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "League"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "leagues"
+                ]
+            },
+            "post": {
+                "summary": "Store a newly created league in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "banner_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "avatar_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "mode": {
+                                        "type": "integer"
+                                    },
+                                    "prize_fund": {
+                                        "type": "integer"
+                                    },
+                                    "start_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "end_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "restrictions": {
+                                        "type": "integer"
+                                    },
+                                    "status": {
+                                        "type": "integer"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "organizer": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "leagues"
+                ]
+            }
+        },
+        "/leagues/{league}": {
+            "get": {
+                "summary": "Display the specified league.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "league",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "leagues"
+                ]
+            },
+            "put": {
+                "summary": "Update info about league",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "updated league",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "League"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "requestBody": {
+                    "0": {
+                        "name": "league",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "banner_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "avatar_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "mode": {
+                                        "type": "integer"
+                                    },
+                                    "prize_fund": {
+                                        "type": "integer"
+                                    },
+                                    "start_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "end_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "restrictions": {
+                                        "type": "integer"
+                                    },
+                                    "status": {
+                                        "type": "integer"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "organizer": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "leagues"
+                ]
+            },
+            "patch": {
+                "summary": "Update info about league",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "updated league",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "League"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "requestBody": {
+                    "0": {
+                        "name": "league",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "banner_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "avatar_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "mode": {
+                                        "type": "integer"
+                                    },
+                                    "prize_fund": {
+                                        "type": "integer"
+                                    },
+                                    "start_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "end_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "restrictions": {
+                                        "type": "integer"
+                                    },
+                                    "status": {
+                                        "type": "integer"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "organizer": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "leagues"
+                ]
+            },
+            "delete": {
+                "summary": "Remove the specified league from storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "league",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "leagues"
+                ]
+            }
+        },
+        "/players": {
+            "get": {
+                "summary": "Display a listing of the players.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "players"
+                ]
+            },
+            "post": {
+                "summary": "Store a newly created player in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "players"
+                ]
+            }
+        },
+        "/players/{player}": {
+            "get": {
+                "summary": "Display the specified player.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "player",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "players"
+                ]
+            },
+            "put": {
+                "summary": "Update the specified resource in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "player",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "players"
+                ]
+            },
+            "patch": {
+                "summary": "Update the specified resource in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "player",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "players"
+                ]
+            },
+            "delete": {
+                "summary": "Remove the specified resource from storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "player",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "players"
+                ]
+            }
+        },
+        "/teams": {
+            "get": {
+                "summary": "Display a listing of the teams.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "teams"
+                ]
+            },
+            "post": {
+                "summary": "Store a newly created team in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "teams"
+                ]
+            }
+        },
+        "/teams/{team}": {
+            "get": {
+                "summary": "Display the specified team.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "team",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "teams"
+                ]
+            },
+            "put": {
+                "summary": "Update the specified team in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "team",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "teams"
+                ]
+            },
+            "patch": {
+                "summary": "Update the specified team in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "team",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "teams"
+                ]
+            },
+            "delete": {
+                "summary": "Remove the specified team from storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "team",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "teams"
+                ]
+            }
+        },
+        "/tournaments": {
+            "get": {
+                "summary": "Display a listing of the tournaments.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "tournaments"
+                ]
+            },
+            "post": {
+                "summary": "Store a newly created tournament in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "tournaments"
+                ]
+            }
+        },
+        "/tournaments/create": {
+            "get": {
+                "summary": "",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "tournaments"
+                ]
+            }
+        },
+        "/tournaments/{tournament}": {
+            "get": {
+                "summary": "Display the specified tournament.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "tournament",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "tournaments"
+                ]
+            },
+            "put": {
+                "summary": "Update the specified tournament in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "tournament",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "tournaments"
+                ]
+            },
+            "patch": {
+                "summary": "Update the specified tournament in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "tournament",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "tournaments"
+                ]
+            },
+            "delete": {
+                "summary": "Remove the specified tournament from storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "tournament",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "tournaments"
+                ]
+            }
+        },
+        "/tournaments/{tournament}/edit": {
+            "get": {
+                "summary": "",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "tournament",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "tournaments"
+                ]
+            }
+        },
+        "/matches": {
+            "get": {
+                "summary": "Display a listing of the resource.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "tags": [
+                    "matches"
+                ]
+            },
+            "post": {
+                "summary": "Store a newly created match in storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "mode": {
+                                        "type": "integer"
+                                    },
+                                    "region_id": {
+                                        "type": "integer"
+                                    },
+                                    "format": {
+                                        "type": "integer"
+                                    },
+                                    "ip_address": {
+                                        "type": "string",
+                                        "maxLength": 30
+                                    },
+                                    "status": {
+                                        "type": "integer"
+                                    },
+                                    "team1_id": {
+                                        "type": "integer"
+                                    },
+                                    "team2_id": {
+                                        "type": "integer"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "matches"
+                ]
+            }
+        },
+        "/matches/{match}": {
+            "get": {
+                "summary": "Display the specified resource.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "match",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "matches"
+                ]
+            },
+            "put": {
+                "summary": "Update match",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "updated match",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Matches"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "match",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "matches"
+                ]
+            },
+            "patch": {
+                "summary": "Update match",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "updated match",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Matches"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "match",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "matches"
+                ]
+            },
+            "delete": {
+                "summary": "Remove the specified resource from storage.",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "match",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "matches"
+                ]
+            }
+        },
+        "/leagues/{id}": {
+            "put": {
+                "summary": "Update info about league",
+                "description": "",
+                "deprecated": false,
+                "responses": {
+                    "200": {
+                        "description": "updated league",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "League"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "(Unauthorized) Invalid or missing Access Token"
+                    }
+                },
+                "requestBody": {
+                    "0": {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "banner_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "avatar_img_id": {
+                                        "type": "integer"
+                                    },
+                                    "mode": {
+                                        "type": "integer"
+                                    },
+                                    "prize_fund": {
+                                        "type": "integer"
+                                    },
+                                    "start_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "end_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "restrictions": {
+                                        "type": "integer"
+                                    },
+                                    "status": {
+                                        "type": "integer"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "organizer": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "leagues"
+                ]
+            }
+        }
+    },
+    "tags": [],
+    "components": {
+        "schemas": {
+            "Files": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "type",
+                    "file_name"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 3456937416662605188
+                    },
+                    "type": {
+                        "type": "integer",
+                        "description": "file, image etc.",
+                        "example": 1941997016
+                    },
+                    "file_name": {
+                        "type": "string",
+                        "description": "\u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0444\u0430\u0439\u043b\u0430 \u0432 \u0441\u0438\u0441\u0442\u0435\u043c\u0435",
+                        "example": "string"
+                    },
+                    "origin_name": {
+                        "type": "string",
+                        "description": "\u041d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0444\u0430\u0439\u043b\u0430 \u043d\u0430 \u0443\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0435 \u043a\u043b\u0438\u0435\u043d\u0442\u0430",
+                        "example": "string"
+                    },
+                    "deleted_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "LeaguePlayers": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "league_id",
+                    "player_id",
+                    "win_rate",
+                    "league_points",
+                    "prize_points"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 5147730019950221793
+                    },
+                    "league_id": {
+                        "type": "integer",
+                        "description": "leagues.id",
+                        "example": 1222473616
+                    },
+                    "player_id": {
+                        "type": "integer",
+                        "description": "players.id",
+                        "example": 1909548129
+                    },
+                    "win_rate": {
+                        "type": "float",
+                        "description": "% \u041f\u043e\u0431\u0435\u0434",
+                        "example": 0.5
+                    },
+                    "league_points": {
+                        "type": "integer",
+                        "description": "\u041e\u0447\u043a\u0438 \u043b\u0438\u0433\u0438",
+                        "example": 1156840167
+                    },
+                    "prize_points": {
+                        "type": "integer",
+                        "description": "\u041f\u0440\u0438\u0437\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+                        "example": 1391968303
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "Leagues": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "name"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 8921714497475136494
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "banner_img_id": {
+                        "type": "integer",
+                        "description": "files.id",
+                        "example": 1973734314
+                    },
+                    "avatar_img_id": {
+                        "type": "integer",
+                        "description": "files.id",
+                        "example": 1218787054
+                    },
+                    "mode": {
+                        "type": "integer",
+                        "description": "\u0420\u0435\u0436\u0438\u043c",
+                        "example": 1477462217
+                    },
+                    "prize_fund": {
+                        "type": "integer",
+                        "description": "\u041f\u0440\u0438\u0437\u043e\u0432\u043e\u0439 \u0444\u043e\u043d\u0434",
+                        "example": 1435034563
+                    },
+                    "start_date": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "end_date": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "restrictions": {
+                        "type": "integer",
+                        "description": "\u041e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f",
+                        "example": 1106512290
+                    },
+                    "status": {
+                        "type": "integer",
+                        "example": 1308928751
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "organizer": {
+                        "type": "string",
+                        "description": "\u041e\u0440\u0433\u0430\u043d\u0438\u0437\u0430\u0442\u043e\u0440",
+                        "example": "string"
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "MatchLeagues": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "match_id",
+                    "league_id"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 6091589207782216956
+                    },
+                    "match_id": {
+                        "type": "integer",
+                        "description": "matches.is",
+                        "example": 1119882199
+                    },
+                    "league_id": {
+                        "type": "integer",
+                        "description": "leagues.is",
+                        "example": 1158335169
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "MatchPlayer": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "match_id",
+                    "player_id"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 2411872997307807185
+                    },
+                    "match_id": {
+                        "type": "integer",
+                        "description": "matches.is",
+                        "example": 1276544878
+                    },
+                    "player_id": {
+                        "type": "integer",
+                        "description": "players.is",
+                        "example": 1955554778
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "MatchPlayers": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "match_id",
+                    "player_id"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 7330367410268739920
+                    },
+                    "match_id": {
+                        "type": "integer",
+                        "description": "matches.is",
+                        "example": 1752587401
+                    },
+                    "player_id": {
+                        "type": "integer",
+                        "description": "players.is",
+                        "example": 1184597957
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "Matches": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "mode",
+                    "region_id",
+                    "format",
+                    "status"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 6818550963418032482
+                    },
+                    "mode": {
+                        "type": "integer",
+                        "description": "\u0420\u0435\u0436\u0438\u043c",
+                        "example": 1038609902
+                    },
+                    "region_id": {
+                        "type": "integer",
+                        "description": "\u0420\u0435\u0433\u0438\u043e\u043d",
+                        "example": 1360053636
+                    },
+                    "format": {
+                        "type": "integer",
+                        "description": "\u0424\u043e\u0440\u043c\u0430\u0442",
+                        "example": 1410070476
+                    },
+                    "ip_address": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "status": {
+                        "type": "integer",
+                        "example": 1424954484
+                    },
+                    "team1_id": {
+                        "type": "integer",
+                        "description": "teams.id",
+                        "example": 1056587982
+                    },
+                    "team2_id": {
+                        "type": "integer",
+                        "description": "teams.id",
+                        "example": 1551902851
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "Player": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "nickname",
+                    "rating",
+                    "win_rate",
+                    "country_id",
+                    "city_id",
+                    "steam_id",
+                    "team_id"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 2349424754236975331
+                    },
+                    "nickname": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "rating": {
+                        "type": "integer",
+                        "description": "MMR",
+                        "example": 1318836090
+                    },
+                    "win_rate": {
+                        "type": "float",
+                        "description": "\u041f\u0440\u043e\u0446\u0435\u043d\u0442 \u043f\u043e\u0431\u0435\u0434",
+                        "example": 0.5
+                    },
+                    "country_id": {
+                        "type": "integer",
+                        "description": "\u0421\u0442\u0440\u0430\u043d\u0430",
+                        "example": 1491758116
+                    },
+                    "city_id": {
+                        "type": "integer",
+                        "description": "\u0413\u043e\u0440\u043e\u0434",
+                        "example": 1997496604
+                    },
+                    "steam_id": {
+                        "type": "string",
+                        "description": "Steam ID",
+                        "example": "string"
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "team_id": {
+                        "type": "integer",
+                        "example": 1773292111
+                    }
+                }
+            },
+            "Team": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "country_id",
+                    "avatar_img_id",
+                    "banner_img_id"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 1591792103990491255
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "country_id": {
+                        "type": "integer",
+                        "example": 1220176948
+                    },
+                    "avatar_img_id": {
+                        "type": "integer",
+                        "example": 1166917050
+                    },
+                    "banner_img_id": {
+                        "type": "integer",
+                        "example": 1971678146
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "TournamentTeams": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "tournament_id",
+                    "team_id"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 7697111224947417537
+                    },
+                    "tournament_id": {
+                        "type": "integer",
+                        "description": "tournaments.id",
+                        "example": 1618681309
+                    },
+                    "team_id": {
+                        "type": "integer",
+                        "description": "teams.id",
+                        "example": 1702528103
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "Tournaments": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "name"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 6255328780395029179
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "banner_img_id": {
+                        "type": "integer",
+                        "description": "files.id",
+                        "example": 1660845692
+                    },
+                    "start_date": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "end_date": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "status": {
+                        "type": "integer",
+                        "example": 1782557236
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    }
+                }
+            },
+            "User": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "surname",
+                    "email"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 6134101671546571219
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "surname": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "email_verified_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:22"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:23"
+                    }
+                }
+            },
+            "Vetoe": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "ban_or_pick"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "bigint",
+                        "example": 7008002404679414215
+                    },
+                    "team_id": {
+                        "type": "integer",
+                        "example": 1490379048
+                    },
+                    "player_id": {
+                        "type": "integer",
+                        "example": 1843790272
+                    },
+                    "match_id": {
+                        "type": "integer",
+                        "example": 1137570188
+                    },
+                    "map": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "ban_or_pick": {
+                        "type": "string",
+                        "example": "string"
+                    },
+                    "created_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:23"
+                    },
+                    "updated_at": {
+                        "type": "datetime",
+                        "example": "2023-03-12 21:16:23"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    }
+}

@@ -2,84 +2,76 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Match\CreateTournamentRequest;
 use App\Models\Tournaments;
 use Illuminate\Http\Request;
 
 class TournamentsController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the tournaments.
      *
      * @return \Illuminate\Http\Response
      */
     public function index()
     {
-        //
+        return Tournaments::all();
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * Store a newly created tournament in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CreateTournamentRequest $request)
     {
-        //
+        $model = new Tournaments();
+        $model->fill($request->all());
+
+        if(!$model->save()){
+            return ['success' => false];//todo
+        }
+        return ['success' => true];
     }
 
     /**
-     * Display the specified resource.
+     * Display the specified tournament.
      *
-     * @param  \App\Models\Tournaments  $tournaments
+     * @param  \App\Models\Tournaments  $tournament
      * @return \Illuminate\Http\Response
      */
-    public function show(Tournaments $tournaments)
+    public function show(Tournaments $tournament)
     {
-        //
+        return $tournament;
     }
 
     /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Tournaments  $tournaments
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Tournaments $tournaments)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
+     * Update the specified tournament in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Tournaments  $tournaments
+     * @param  \App\Models\Tournaments  $tournament
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Tournaments $tournaments)
+    public function update(CreateTournamentRequest $request, Tournaments $tournament)
     {
-        //
+        $tournament->fill($request->all());
+
+        if(!$tournament->update()){
+            return ['success' => false];//todo
+        }
+        return ['success' => true];
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the specified tournament from storage.
      *
      * @param  \App\Models\Tournaments  $tournaments
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Tournaments $tournaments)
+    public function destroy(Tournaments $tournament)
     {
-        //
+        $tournament->delete();
+        return ['success' => true];
     }
 }
