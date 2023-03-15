@@ -2,16 +2,38 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Match\CreateTournamentRequest;
+use App\Http\Requests\Tournament\CreateTournamentRequest;
 use App\Models\Tournaments;
 use Illuminate\Http\Request;
 
 class TournamentsController extends Controller
 {
+
+
     /**
-     * Display a listing of the tournaments.
+     * @OA\Get(
+     *      path="/api/tournaments",
+     *      tags={"Турниры"},
+     *      summary="Список турниров",
+     *      description="Список турниров",
      *
-     * @return \Illuminate\Http\Response
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              type="array", @OA\Items(ref="#/components/schemas/League"),
+     *          ),
+     *     ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated",
+     *      ),
+     *      @OA\Response(
+     *          response=403,
+     *          description="Forbidden"
+     *      )
+     *     )
      */
     public function index()
     {

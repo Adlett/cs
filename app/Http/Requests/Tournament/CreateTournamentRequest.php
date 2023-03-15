@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Match;
+namespace App\Http\Requests\Tournament;
 
 use Illuminate\Foundation\Http\FormRequest;
 

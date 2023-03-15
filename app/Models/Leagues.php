@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @OA\Schema(
- *     schema="Leagues",
+ *     schema="League",
  *     @OA\Property(
  *      property="id",
  *      type="integer",
@@ -71,10 +71,6 @@ use Illuminate\Database\Eloquent\Model;
  *  )
  * )
  *
- * @OA\Info(
- *     version="1.10",
- *     title="Example for response examples value"
- * )
  */
 class Leagues extends Model
 {
@@ -86,6 +82,8 @@ class Leagues extends Model
     ];
 
     protected $fillable = ['name'];
+
+    protected $appends = ['players'];
 
     protected function getPlayersAttribute()
     {

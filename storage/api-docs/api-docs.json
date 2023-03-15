@@ -1,15 +1,369 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Example for response examples value",
-        "version": "1.10"
+        "title": "My API",
+        "license": {
+            "name": "MIT"
+        },
+        "version": "1.0.0"
     },
     "paths": {
-        "/api": {}
+        "/api": {},
+        "/api/leagues": {
+            "get": {
+                "tags": [
+                    "Лиги"
+                ],
+                "summary": "Список лиг",
+                "description": "Returns list of projects",
+                "operationId": "e1406b438cb06aa1bef682b0fe45244a",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/League"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Лиги"
+                ],
+                "summary": "Создание лиги",
+                "operationId": "952c14dca1c1c71fd2df76cebef4863b",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/League"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/leagues/{id}": {
+            "get": {
+                "tags": [
+                    "Лиги"
+                ],
+                "summary": "Просмотр лиги",
+                "operationId": "e1752554fbf9a01077453b47d5905bb2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/League"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Лиги"
+                ],
+                "summary": "редактирование лиги",
+                "operationId": "2f8f4dbfa20a98f76d463d8c435e54b9",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/League"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Лиги"
+                ],
+                "summary": "удаление лиги",
+                "operationId": "45ec2a90ea6483b45390f48d6bde4ba9",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/matches": {
+            "get": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Список матчей",
+                "operationId": "a37f1b71c2af7a49739664dca0a433bd",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Match"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Создание матча",
+                "operationId": "9623a1e5272897c53743e12540596c9a",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Match"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/matches/{id}": {
+            "get": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Просмотр матча",
+                "operationId": "5ba8ed54d3a9be3c2e20cd8745e36950",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/Match"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "редактирование матча",
+                "operationId": "5635671607ac8d6430cb5f32a3b9cbb7",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Match"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/Match"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "удаление матча",
+                "operationId": "200e7b8c89ab26cc74deaa739d011d8c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/tournaments": {
+            "get": {
+                "tags": [
+                    "Турниры"
+                ],
+                "summary": "Список турниров",
+                "description": "Список турниров",
+                "operationId": "df31e3e4a1b51bd78747242675a15395",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/League"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                }
+            }
+        }
     },
     "components": {
         "schemas": {
-            "Leagues": {
+            "League": {
                 "properties": {
                     "id": {
                         "description": "идентификатор",
@@ -63,6 +417,82 @@
                     }
                 },
                 "type": "object"
+            },
+            "Match": {
+                "required": [
+                    "mode",
+                    "region_id"
+                ],
+                "properties": {
+                    "mode": {
+                        "description": "Режим",
+                        "type": "integer"
+                    },
+                    "region_id": {
+                        "description": "Регион",
+                        "type": "integer"
+                    },
+                    "format": {
+                        "description": "Формат",
+                        "type": "integer"
+                    },
+                    "ip_address": {
+                        "description": "IP адрес",
+                        "type": "string"
+                    },
+                    "team1_id": {
+                        "description": "Команда 1",
+                        "type": "integer"
+                    },
+                    "team2_id": {
+                        "description": "Команда 2",
+                        "type": "integer"
+                    },
+                    "status": {
+                        "description": "Статус",
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "Tournament": {
+                "required": [
+                    "name"
+                ],
+                "properties": {
+                    "name": {
+                        "description": "Наименование",
+                        "type": "string"
+                    },
+                    "banner_img_id": {
+                        "description": "Баннер",
+                        "type": "integer"
+                    },
+                    "start_date": {
+                        "description": "Дата начала",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "end_date": {
+                        "description": "Дата конца",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "status": {
+                        "description": "Статус",
+                        "type": "integer"
+                    },
+                    "description": {
+                        "description": "Описание",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "responses": {
+            "422": {
+                "description": "Неверный логин или пароль, не прошел валидацию"
             }
         }
     }

@@ -2,16 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Match\CreateVetoeRequest;
+use App\Http\Requests\Match\CreateMatchRequest;
 use App\Models\Matches;
-use Illuminate\Http\Request;
 
 class MatchesController extends Controller
 {
+
     /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
+     * @OA\Get(
+     *      path="/api/matches",
+     *      tags={"Матчи"},
+     *      summary="Список матчей",
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                   type="array", @OA\Items(ref="#/components/schemas/Match"),
+     *              )
+     *       ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated",
+     *      ),
+     *      @OA\Response(
+     *          response=403,
+     *          description="Forbidden"
+     *      )
+     *     )
      */
     public function index()
     {
@@ -20,27 +37,62 @@ class MatchesController extends Controller
 
 
     /**
-     * Store a newly created match in storage.
+     * @OA\Post(
+     *      path="/api/matches",
+     *      tags={"Матчи"},
+     *      summary="Создание матча",
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/Match"
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     *      ),
+     *)
      */
-    public function store(CreateVetoeRequest $request)
+    public function store(CreateMatchRequest $request)
     {
         $model = new Matches();
 
         $model->fill($request->all());
-        if(!$model->save()){
+        if (!$model->save()) {
             return ['success' => false];//todo
         }
         return ['success' => true];
     }
 
     /**
-     * Display the specified resource.
+     * @OA\Get(
+     *      path="/api/matches/{id}",
+     *      tags={"Матчи"},
+     *      summary="Просмотр матча",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  ref="#components/schemas/Match",
+     *              )
+     *          ),
+     *       ),
      *
-     * @param  \App\Models\Matches  $matches
-     * @return \Illuminate\Http\Response
+     *
+     *)
      */
     public function show(Matches $match)
     {
@@ -48,27 +100,66 @@ class MatchesController extends Controller
     }
 
 
-
     /**
-     * Update match
+     * @OA\Put(
+     *      path="/api/matches/{id}",
+     *      tags={"Матчи"},
+     *      summary="редактирование матча",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *     @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/Match"
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  ref="#components/schemas/Match",
+     *              )
+     *          ),
+     *       ),
+     * @OA\Response(
+     *          response="422",
+     *          description="Неверный логин или пароль, не прошел валидацию",
      *
-     * @Response(
-     *    code: 200
-     *    description: updated match
-     *    ref: Matches
-     * )
+     *
+     *      ),
+     *)
      */
-    public function update(CreateVetoeRequest $request, Matches $match)
+    public function update(CreateMatchRequest $request, Matches $match)
     {
         $match->fill($request->all());
         $match->update();
+        return $match;
     }
 
     /**
-     * Remove the specified match from storage.
-     *
-     * @param  \App\Models\Matches  $match
-     * @return \Illuminate\Http\Response
+     * @OA\Delete(
+     *      path="/api/matches/{id}",
+     *      tags={"Матчи"},
+     *      summary="удаление матча",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function destroy(Matches $match)
     {

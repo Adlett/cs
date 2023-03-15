@@ -9,23 +9,6 @@ use Illuminate\Routing\Controller as BaseController;
 
 
 /**
- * @OA\Tag(
- *     name="League",
- *     description="User related operations"
- * )
- * @OA\Info(
- *     version="1.2",
- *     title="Example API",
- *     description="Example info",
- *     @OA\Contact(name="Swagger API Team")
- * )
- * @OA\Server(
- *     url="https://example.localhost",
- *     description="API server"
- * )
- */
-
-/**
  * @OA\PathItem(path="/api")
  */
 class Controller extends BaseController

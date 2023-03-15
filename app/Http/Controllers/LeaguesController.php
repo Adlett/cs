@@ -13,11 +13,27 @@ class LeaguesController extends Controller
 {
 
     /**
-     * @Response(
-     *    code: 200
-     *    description: List of leagues
-     *    ref: League
-     * )
+     * @OA\Get(
+     *      path="/api/leagues",
+     *      tags={"Лиги"},
+     *      summary="Список лиг",
+     *      description="Returns list of projects",
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *           @OA\JsonContent(
+     *                   type="array", @OA\Items(ref="#/components/schemas/League"),
+ *              )
+     *       ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated",
+     *      ),
+     *      @OA\Response(
+     *          response=403,
+     *          description="Forbidden"
+     *      )
+     *     )
      */
     public function index()
     {
@@ -25,10 +41,27 @@ class LeaguesController extends Controller
     }
 
     /**
-     * Store a newly created league in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @OA\Post(
+     *      path="/api/leagues",
+     *      tags={"Лиги"},
+     *      summary="Создание лиги",
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/League"
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function store(CreateLeagueRequest $request)
     {
@@ -42,10 +75,24 @@ class LeaguesController extends Controller
     }
 
     /**
-     * Display the specified league.
-     *
-     * @param  \App\Models\Leagues  $leagues
-     * @return \Illuminate\Http\Response
+     * @OA\Get(
+     *      path="/api/leagues/{id}",
+     *      tags={"Лиги"},
+     *      summary="Просмотр лиги",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  ref="#components/schemas/League",
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function show(Leagues $league)
     {
@@ -54,18 +101,32 @@ class LeaguesController extends Controller
 
 
     /**
-     * Update info about league
-     *
-     * @Parameter({
-     *     name: 'id',
-     *     description: This is a longer description for the route which will be visible once the panel is expanded,
-     *     tags: Authentication,Users
-     * })
-     * @Response(
-     *    code: 200
-     *    description: updated league
-     *    ref: League
-     * )
+     * @OA\Put(
+     *      path="/api/leagues/{id}",
+     *      tags={"Лиги"},
+     *      summary="редактирование лиги",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *     @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/League"
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function update(CreateLeagueRequest $request, Leagues $league)
     {
@@ -77,10 +138,24 @@ class LeaguesController extends Controller
     }
 
     /**
-     * Remove the specified league from storage.
-     *
-     * @param  \App\Models\Leagues  $leagues
-     * @return \Illuminate\Http\Response
+     * @OA\Delete(
+     *      path="/api/leagues/{id}",
+     *      tags={"Лиги"},
+     *      summary="удаление лиги",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function destroy(Leagues $league)
     {

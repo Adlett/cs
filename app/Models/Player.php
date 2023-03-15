@@ -23,6 +23,7 @@ class Player extends Model
 
     protected $hidden = [
         PlayerContract::FIELD_USER_ID,
+        'laravel_through_key'
     ];
 
     public function getLeaguesAttribute()
