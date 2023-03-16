@@ -49,10 +49,12 @@ class PassportController extends Controller
             'openid.ns' => 'http://specs.openid.net/auth/2.0',
             'openid.mode' => 'check_authentication',
         ];
+        Log::error($params);
 
         $signed = explode(',', \request()->get('openid_signed'));
 
         foreach ($signed as $item) {
+            Log::error($item);
             $val = \request()->get('openid_'.str_replace('.', '_', $item));
             $params['openid.'.$item] = stripslashes($val);
         }
@@ -71,13 +73,24 @@ class PassportController extends Controller
 
 //get the data
         $result = file_get_contents('https://steamcommunity.com/openid/login', false, $context);
+
+        Log::error($result);
+
+
+        //инфо о игроке по steamID
+        //$url = "http://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=333837956AD9F30AC83C607A055E294D&steamids=76561198334530555";
+        //$json_object= file_get_contents($url);
+
         if(preg_match("#is_valid\s*:\s*true#i", $result)){
             preg_match('#^https://steamcommunity.com/openid/id/([0-9]{17,25})#', \request()->get('openid_claimed_id'), $matches);
             $steamID64 = is_numeric($matches[1]) ? $matches[1] : 0;
             if($steamID64 == 0){
                 //todo
             }
+
+//            $user = User::firstOrCreate(['steam']);
             echo 'request has been validated by open id, returning the client id (steam id) of: ' . $steamID64;
+            return view('welcome2');
 
         }else{
             echo 'error: unable to validate your request';

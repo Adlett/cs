@@ -25,8 +25,8 @@ class CreateLeagueRequest extends BaseRequest
     {
         return [
             'name' => 'string|required',
-            'banner_img_id' => 'integer',
-            'avatar_img_id' => 'integer',
+            'banner_img_id' => 'integer|required',
+            'avatar_img_id' => 'integer|required',
             'mode' => 'integer',
             'prize_fund' => 'integer',
             'start_date' => 'date',

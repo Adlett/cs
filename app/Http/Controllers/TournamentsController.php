@@ -8,8 +8,6 @@ use Illuminate\Http\Request;
 
 class TournamentsController extends Controller
 {
-
-
     /**
      * @OA\Get(
      *      path="/api/tournaments",
@@ -22,7 +20,7 @@ class TournamentsController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              type="array", @OA\Items(ref="#/components/schemas/League"),
+     *              type="array", @OA\Items(ref="#/components/schemas/Tournament"),
      *          ),
      *     ),
      *      @OA\Response(
@@ -41,10 +39,37 @@ class TournamentsController extends Controller
     }
 
     /**
-     * Store a newly created tournament in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @OA\Post(
+     *      path="/api/tournaments",
+     *      tags={"Турниры"},
+     *      summary="Создание турнира",
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/Tournament"
+     *             )
+     *         )
+     *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Ошибки валидации",
+     *          @OA\JsonContent(
+     *              ref="#components/schemas/ValidationErrors"
+     *          )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Успешное создание",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", format="boolean"),
+     *              )
+     *          ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated"
+     *      )
+     *)
      */
     public function store(CreateTournamentRequest $request)
     {
@@ -58,10 +83,24 @@ class TournamentsController extends Controller
     }
 
     /**
-     * Display the specified tournament.
-     *
-     * @param  \App\Models\Tournaments  $tournament
-     * @return \Illuminate\Http\Response
+     * @OA\Get(
+     *      path="/api/tournaments/{id}",
+     *      tags={"Турниры"},
+     *      summary="Просмотр турнира",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  ref="#components/schemas/Tournament",
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function show(Tournaments $tournament)
     {
@@ -69,11 +108,39 @@ class TournamentsController extends Controller
     }
 
     /**
-     * Update the specified tournament in storage.
+     * @OA\Put(
+     *      path="/api/tournaments/{id}",
+     *      tags={"Турниры"},
+     *      summary="редактирование турнира",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *     @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/Tournament"
+     *             )
+     *         )
+     *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Ошибки валидации",
+     *          @OA\JsonContent(
+     *              ref="#components/schemas/ValidationErrors"
+     *          )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *       ),
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Tournaments  $tournament
-     * @return \Illuminate\Http\Response
+     *)
      */
     public function update(CreateTournamentRequest $request, Tournaments $tournament)
     {
@@ -86,10 +153,24 @@ class TournamentsController extends Controller
     }
 
     /**
-     * Remove the specified tournament from storage.
-     *
-     * @param  \App\Models\Tournaments  $tournaments
-     * @return \Illuminate\Http\Response
+     * @OA\Delete(
+     *      path="/api/tournaments/{id}",
+     *      tags={"Турниры"},
+     *      summary="удаление турнира",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function destroy(Tournaments $tournament)
     {

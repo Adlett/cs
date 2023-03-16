@@ -11,6 +11,12 @@ use Illuminate\Database\Eloquent\Model;
  *     schema="Match",
  *     required={"mode", "region_id"},
  *     @OA\Property(
+ *      property="id",
+ *      type="integer",
+ *     readOnly=true,
+ *     description="идентификатор"
+ *  ),
+ *     @OA\Property(
  *      property="mode",
  *      type="integer",
  *     description="Режим"

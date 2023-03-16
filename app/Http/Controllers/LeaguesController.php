@@ -4,10 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\League\CreateLeagueRequest;
 use App\Models\Leagues;
-use Illuminate\Http\Exceptions\HttpResponseException;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Validator;
 
 class LeaguesController extends Controller
 {
@@ -37,7 +33,7 @@ class LeaguesController extends Controller
      */
     public function index()
     {
-        return Leagues::all();
+        return Leagues::all()->append('players');
     }
 
     /**
@@ -53,14 +49,24 @@ class LeaguesController extends Controller
      *             )
      *         )
      *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Ошибки валидации",
+     *          @OA\JsonContent(
+     *              ref="#components/schemas/ValidationErrors"
+     *          )
+     *      ),
      *      @OA\Response(
      *          response=200,
-     *         description="Success",
-     *              @OA\JsonContent(
-     *                  @OA\Property(property="status", type="boolean"),
-     *              )
-     *          ),
-     *       ),
+     *          description="Успешное создание",
+ *              @OA\JsonContent(
+ *                  @OA\Property(property="status", format="boolean"),
+ *              )
+ *          )),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated"
+     *      )
      *)
      */
     public function store(CreateLeagueRequest $request)
@@ -118,14 +124,21 @@ class LeaguesController extends Controller
      *             )
      *         )
      *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Ошибки валидации",
+     *          @OA\JsonContent(
+     *              ref="#components/schemas/ValidationErrors"
+     *          )
+     *      ),
      *      @OA\Response(
      *          response=200,
-     *         description="Success",
-     *              @OA\JsonContent(
-     *                  @OA\Property(property="status", type="boolean"),
-     *              )
-     *          ),
+     *          description="Success",
+ *              @OA\JsonContent(
+ *                  @OA\Property(property="status", type="boolean"),
+ *              )
      *       ),
+     *
      *)
      */
     public function update(CreateLeagueRequest $request, Leagues $league)

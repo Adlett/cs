@@ -8,24 +8,33 @@ use Illuminate\Http\Request;
 class PlayersController extends Controller
 {
     /**
-     * Display a listing of the players.
+     * @OA\Get(
+     *      path="/api/players",
+     *      tags={"Игроки"},
+     *      summary="Список игроков",
+     *      description="Список игроков",
      *
-     * @return \Illuminate\Http\Response
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              type="array", @OA\Items(ref="#/components/schemas/Player"),
+     *          ),
+     *     ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated",
+     *      ),
+     *      @OA\Response(
+     *          response=403,
+     *          description="Forbidden"
+     *      )
+     *     )
      */
     public function index()
     {
-        return Player::all();
-    }
-
-    /**
-     * Store a newly created player in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
+        return Player::all()->append('leagues');
     }
 
     /**
@@ -46,17 +55,6 @@ class PlayersController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, Player $player)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Player  $player
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Player $player)
     {
         //
     }

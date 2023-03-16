@@ -2,27 +2,74 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Match\CreateTeamRequest;
+use App\Http\Requests\Team\CreateTeamRequest;
 use App\Models\Team;
 use Illuminate\Http\Request;
 
 class TeamsController extends Controller
 {
     /**
-     * Display a listing of the teams.
+     * @OA\Get(
+     *      path="/api/teams",
+     *      tags={"Команды"},
+     *      summary="Список команд",
+     *      description="Список команд",
      *
-     * @return \Illuminate\Http\Response
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              type="array", @OA\Items(ref="#/components/schemas/Team"),
+     *          ),
+     *     ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated",
+     *      ),
+     *      @OA\Response(
+     *          response=403,
+     *          description="Forbidden"
+     *      )
+     *     )
      */
     public function index()
     {
-        return Team::all();
+        return Team::all()->append('players');
     }
 
     /**
-     * Store a newly created team in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @OA\Post(
+     *      path="/api/teams",
+     *      tags={"Команды"},
+     *      summary="Создание команды",
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/Team"
+     *             )
+     *         )
+     *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Ошибки валидации",
+     *          @OA\JsonContent(
+     *              ref="#components/schemas/ValidationErrors"
+     *          )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Успешное создание",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", format="boolean"),
+     *              )
+     *          ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated"
+     *      )
+     *)
      */
     public function store(CreateTeamRequest $request)
     {
@@ -36,22 +83,64 @@ class TeamsController extends Controller
     }
 
     /**
-     * Display the specified team.
-     *
-     * @param  \App\Models\Team  $team
-     * @return \Illuminate\Http\Response
+     * @OA\Get(
+     *      path="/api/teams/{id}",
+     *      tags={"Команды"},
+     *      summary="Просмотр команды",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  ref="#components/schemas/Team",
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function show(Team $team)
     {
-        return $team;
+        return $team->append('players');
     }
 
     /**
-     * Update the specified team in storage.
+     * @OA\Put(
+     *      path="/api/teams/{id}",
+     *      tags={"Команды"},
+     *      summary="редактирование команды",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *     @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/Team"
+     *             )
+     *         )
+     *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Ошибки валидации",
+     *          @OA\JsonContent(
+     *              ref="#components/schemas/ValidationErrors"
+     *          )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *       ),
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Team  $team
-     * @return \Illuminate\Http\Response
+     *)
      */
     public function update(CreateTeamRequest $request, Team $team)
     {
@@ -64,10 +153,24 @@ class TeamsController extends Controller
     }
 
     /**
-     * Remove the specified team from storage.
-     *
-     * @param  \App\Models\Team  $team
-     * @return \Illuminate\Http\Response
+     * @OA\Delete(
+     *      path="/api/teams/{id}",
+     *      tags={"Команды"},
+     *      summary="удаление команды",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *)
      */
     public function destroy(Team $team)
     {

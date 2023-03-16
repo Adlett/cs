@@ -10,6 +10,12 @@ use Illuminate\Database\Eloquent\Model;
  *     schema="Tournament",
  *     required={"name"},
  *     @OA\Property(
+ *      property="id",
+ *      type="integer",
+ *     readOnly=true,
+ *     description="идентификатор"
+ *  ),
+ *     @OA\Property(
  *      property="name",
  *      type="string",
  *     description="Наименование"

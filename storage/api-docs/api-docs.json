@@ -1,14 +1,19 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "My API",
-        "license": {
-            "name": "MIT"
+        "title": "API модуля продаж",
+        "description": "Api description...",
+        "termsOfService": "",
+        "contact": {
+            "email": "contact@mysite.com"
         },
-        "version": "1.0.0"
+        "license": {
+            "name": "Private License",
+            "url": "URL to the license"
+        },
+        "version": "2.0.2"
     },
     "paths": {
-        "/api": {},
         "/api/leagues": {
             "get": {
                 "tags": [
@@ -55,14 +60,24 @@
                     }
                 },
                 "responses": {
+                    "422": {
+                        "description": "Ошибки валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/ValidationErrors"
+                                }
+                            }
+                        }
+                    },
                     "200": {
-                        "description": "Success",
+                        "description": "Успешное создание",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "properties": {
                                         "status": {
-                                            "type": "boolean"
+                                            "format": "boolean"
                                         }
                                     },
                                     "type": "object"
@@ -123,6 +138,16 @@
                     }
                 },
                 "responses": {
+                    "422": {
+                        "description": "Ошибки валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/ValidationErrors"
+                                }
+                            }
+                        }
+                    },
                     "200": {
                         "description": "Success",
                         "content": {
@@ -329,6 +354,223 @@
                 }
             }
         },
+        "/api/players": {
+            "get": {
+                "tags": [
+                    "Игроки"
+                ],
+                "summary": "Список игроков",
+                "description": "Список игроков",
+                "operationId": "9b4b7b762fcb834874bb3a67e8df1a88",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Player"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                }
+            }
+        },
+        "/api/teams": {
+            "get": {
+                "tags": [
+                    "Команды"
+                ],
+                "summary": "Список команд",
+                "description": "Список команд",
+                "operationId": "5c062691da678ca03bf60f3b320c09d3",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Team"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Команды"
+                ],
+                "summary": "Создание команды",
+                "operationId": "a693054871fafa0be6550efe0bb12b9d",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Team"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Ошибки валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/ValidationErrors"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Успешное создание",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "format": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            }
+        },
+        "/api/teams/{id}": {
+            "get": {
+                "tags": [
+                    "Команды"
+                ],
+                "summary": "Просмотр команды",
+                "operationId": "6041fa3d441549f46891e57631d1ae83",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/Team"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Команды"
+                ],
+                "summary": "редактирование команды",
+                "operationId": "37a7ce7e3892a98c0429b9454d48f29d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Team"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Ошибки валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/ValidationErrors"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Команды"
+                ],
+                "summary": "удаление команды",
+                "operationId": "2d66f37d298cfd535e893dfd2f4197f1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/tournaments": {
             "get": {
                 "tags": [
@@ -345,7 +587,7 @@
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#/components/schemas/League"
+                                        "$ref": "#/components/schemas/Tournament"
                                     }
                                 }
                             }
@@ -358,16 +600,308 @@
                         "description": "Forbidden"
                     }
                 }
+            },
+            "post": {
+                "tags": [
+                    "Турниры"
+                ],
+                "summary": "Создание турнира",
+                "operationId": "a96c9401a5a1030be46cf1fc84905f5f",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Tournament"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Ошибки валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/ValidationErrors"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Успешное создание",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "format": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            }
+        },
+        "/api/tournaments/{id}": {
+            "get": {
+                "tags": [
+                    "Турниры"
+                ],
+                "summary": "Просмотр турнира",
+                "operationId": "9fa685edda25b1733323c726c16a9858",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/Tournament"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Турниры"
+                ],
+                "summary": "редактирование турнира",
+                "operationId": "61993a09576e2fe2694869e1a698dfe7",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Tournament"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Ошибки валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/ValidationErrors"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Турниры"
+                ],
+                "summary": "удаление турнира",
+                "operationId": "3bcda18b46a4818355a2a0ce825d3724",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/vetoes": {
+            "get": {
+                "tags": [
+                    "Голосование"
+                ],
+                "summary": "Список голосов",
+                "description": "Список голосов",
+                "operationId": "9863284a3233570d9055b22c5e5680b0",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Vetoe"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Голосование"
+                ],
+                "summary": "Создание голоса",
+                "operationId": "e5c1ae5c62c2d5c0d1a0f11d7bacb2cb",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Vetoe"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Ошибки валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/ValidationErrors"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Успешное создание",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "format": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            }
+        },
+        "/api/vetoes/{id}": {
+            "get": {
+                "tags": [
+                    "Голосование"
+                ],
+                "summary": "Просмотр голоса",
+                "operationId": "ec7111717937006e56f8c29fe6e07808",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#components/schemas/Vetoe"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     },
     "components": {
         "schemas": {
+            "ValidationErrors": {
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "example": "error"
+                    },
+                    "errors": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "field11": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "example": "errorMessage1"
+                                    }
+                                },
+                                "field12": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "example": "errorMessage1"
+                                    }
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
             "League": {
                 "properties": {
                     "id": {
                         "description": "идентификатор",
-                        "type": "integer"
+                        "type": "integer",
+                        "readOnly": true
                     },
                     "name": {
                         "description": "Название",
@@ -414,6 +948,12 @@
                     "organizer": {
                         "description": "организатор",
                         "type": "string"
+                    },
+                    "players": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#components/schemas/Player"
+                        }
                     }
                 },
                 "type": "object"
@@ -424,6 +964,11 @@
                     "region_id"
                 ],
                 "properties": {
+                    "id": {
+                        "description": "идентификатор",
+                        "type": "integer",
+                        "readOnly": true
+                    },
                     "mode": {
                         "description": "Режим",
                         "type": "integer"
@@ -455,11 +1000,93 @@
                 },
                 "type": "object"
             },
+            "Player": {
+                "properties": {
+                    "id": {
+                        "description": "идентификатор",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "nickname": {
+                        "description": "Ник",
+                        "type": "string"
+                    },
+                    "rating": {
+                        "description": "MMR",
+                        "type": "integer"
+                    },
+                    "win_rate": {
+                        "description": "Процент побед",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "country_id": {
+                        "description": "Страна",
+                        "type": "integer"
+                    },
+                    "city_id": {
+                        "description": "Город",
+                        "type": "integer"
+                    },
+                    "steam_id": {
+                        "description": "Steam ID",
+                        "type": "string"
+                    },
+                    "team_id": {
+                        "description": "Команда",
+                        "type": "integer"
+                    },
+                    "leagues": {
+                        "$ref": "#components/schemas/League"
+                    }
+                },
+                "type": "object"
+            },
+            "Team": {
+                "required": [
+                    "name"
+                ],
+                "properties": {
+                    "id": {
+                        "description": "идентификатор",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "description": "Наименование",
+                        "type": "string"
+                    },
+                    "avatar_img_id": {
+                        "description": "Аватар",
+                        "type": "integer"
+                    },
+                    "banner_img_id": {
+                        "description": "Баннер",
+                        "type": "integer"
+                    },
+                    "country_id": {
+                        "description": "Страна",
+                        "type": "integer"
+                    },
+                    "players": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#components/schemas/Player"
+                        }
+                    }
+                },
+                "type": "object"
+            },
             "Tournament": {
                 "required": [
                     "name"
                 ],
                 "properties": {
+                    "id": {
+                        "description": "идентификатор",
+                        "type": "integer",
+                        "readOnly": true
+                    },
                     "name": {
                         "description": "Наименование",
                         "type": "string"
@@ -488,12 +1115,64 @@
                     }
                 },
                 "type": "object"
+            },
+            "Vetoe": {
+                "required": [
+                    "mode",
+                    "region_id"
+                ],
+                "properties": {
+                    "id": {
+                        "description": "идентификатор",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "team_id": {
+                        "description": "Команда",
+                        "type": "integer"
+                    },
+                    "player_id": {
+                        "description": "Игрок",
+                        "type": "integer"
+                    },
+                    "match_id": {
+                        "description": "Матч",
+                        "type": "integer"
+                    },
+                    "map": {
+                        "description": "Карта",
+                        "type": "string"
+                    },
+                    "ban_or_pick": {
+                        "description": "Запрет или голосование ('BAN', 'PICK')",
+                        "type": "string",
+                        "enum": [
+                            "BAN",
+                            "PICK"
+                        ]
+                    }
+                },
+                "type": "object"
             }
         },
         "responses": {
+            "401": {
+                "description": "Unauthenticated"
+            },
             "422": {
                 "description": "Неверный логин или пароль, не прошел валидацию"
             }
+        },
+        "securitySchemes": {
+            "Bearer": {
+                "type": "apiKey",
+                "name": "Authorization",
+                "in": "header"
+            }
         }
+    },
+    "externalDocs": {
+        "description": "Find out more about my website",
+        "url": "http..."
     }
 }

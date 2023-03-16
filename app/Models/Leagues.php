@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  *     @OA\Property(
  *      property="id",
  *      type="integer",
+ *     readOnly=true,
  *     description="идентификатор"
  *  ),
  *     @OA\Property(
@@ -68,6 +69,13 @@ use Illuminate\Database\Eloquent\Model;
  *      property="organizer",
  *      type="string",
  *     description="организатор"
+ *  ),
+ * @OA\Property(
+ *      property="players",
+ *     type="array",
+ *     @OA\Items(
+ *          ref="#components/schemas/Player"
+ *     )
  *  )
  * )
  *
@@ -82,8 +90,6 @@ class Leagues extends Model
     ];
 
     protected $fillable = ['name'];
-
-    protected $appends = ['players'];
 
     protected function getPlayersAttribute()
     {

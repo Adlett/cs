@@ -51,16 +51,4 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-
-    /**
-     * Determine if the user is an administrator.
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute
-     */
-    protected function isAdmin(): Attribute
-    {
-        return new Attribute(
-            get: fn () => 'yes',
-        );
-    }
 }
