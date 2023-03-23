@@ -175,4 +175,27 @@ class LeaguesController extends Controller
         $league->delete();
         return ['success' => true];
     }
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/leagues/factory/{count}",
+     *      tags={"Лиги"},
+     *      summary="Создание лиг с рандомными данными",
+     *      @OA\Parameter(
+     *         name="count",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Успешное создание",
+     *      )
+     *)
+     */
+    public function factory($count)
+    {
+        Leagues::factory($count)->create();
+        return ['success' => true];
+    }
 }

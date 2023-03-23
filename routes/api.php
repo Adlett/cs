@@ -45,6 +45,12 @@ Route::group([/*'middleware' => 'auth:api'*/], function () {
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });
 
+Route::post('leagues/factory/{count}', [\App\Http\Controllers\LeaguesController::class, 'factory']);
+Route::post('matches/factory/{count}', [\App\Http\Controllers\MatchesController::class, 'factory']);
+Route::post('teams/factory/{count}', [\App\Http\Controllers\TeamsController::class, 'factory']);
+Route::post('vetoes/factory/{count}', [\App\Http\Controllers\VetoesController::class, 'factory']);
+Route::post('tournaments/factory/{count}', [\App\Http\Controllers\TournamentsController::class, 'factory']);
+
 /*Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });*/

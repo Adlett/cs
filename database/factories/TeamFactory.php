@@ -18,10 +18,10 @@ class TeamFactory extends Factory
     public function definition()
     {
         return [
-            'name' => rand(1, 10),
-            'country_id' => rand(2, 56),
-            'avatar_img_id' => rand(3, 65),
-            'banner_img_id' => rand(3, 65),
+            'name' => rand(1, 100),
+            'country_id' => rand(2, 5600),
+            'avatar_img_id' => rand(3, 6500),
+            'banner_img_id' => rand(3, 6500),
         ];
     }
 

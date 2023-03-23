@@ -178,4 +178,26 @@ class TeamsController extends Controller
 
         return ['success' => true];
     }
+
+    /**
+     * @OA\Post(
+     *      path="/api/teams/factory/{count}",
+     *      tags={"Команды"},
+     *      summary="Создание команд с рандомными данными",
+     *      @OA\Parameter(
+     *         name="count",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Успешное создание",
+     *      )
+     *)
+     */
+    public function factory($count)
+    {
+        Team::factory($count)->create();
+        return ['success' => true];
+    }
 }

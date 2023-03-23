@@ -166,4 +166,27 @@ class MatchesController extends Controller
         $match->delete();
         return ['success' => true];
     }
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/matches/factory/{count}",
+     *      tags={"Матчи"},
+     *      summary="Создание матчей с рандомными данными",
+     *      @OA\Parameter(
+     *         name="count",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Успешное создание",
+     *      )
+     *)
+     */
+    public function factory($count)
+    {
+        Matches::factory($count)->create();
+        return ['success' => true];
+    }
 }

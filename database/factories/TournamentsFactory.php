@@ -18,8 +18,8 @@ class TournamentsFactory extends Factory
     public function definition()
     {
         return [
-            'name' => rand(1, 10),
-            'banner_img_id' => rand(3, 65),
+            'name' => rand(1, 1000),
+            'banner_img_id' => rand(3, 6500),
         ];
     }
 

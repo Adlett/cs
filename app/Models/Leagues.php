@@ -73,6 +73,7 @@ use Illuminate\Database\Eloquent\Model;
  * @OA\Property(
  *      property="players",
  *     type="array",
+ *     readOnly=true,
  *     @OA\Items(
  *          ref="#components/schemas/Player"
  *     )

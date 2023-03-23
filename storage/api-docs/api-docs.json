@@ -197,6 +197,27 @@
                 }
             }
         },
+        "/api/leagues/factory/{count}": {
+            "post": {
+                "tags": [
+                    "Лиги"
+                ],
+                "summary": "Создание лиг с рандомными данными",
+                "operationId": "85b7856bac05ed3dccb118aef91c470c",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешное создание"
+                    }
+                }
+            }
+        },
         "/api/matches": {
             "get": {
                 "tags": [
@@ -350,6 +371,27 @@
                                 }
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/api/matches/factory/{count}": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Создание матчей с рандомными данными",
+                "operationId": "0688b555d7bb95ef3c63f17a4ce14db8",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешное создание"
                     }
                 }
             }
@@ -571,6 +613,27 @@
                 }
             }
         },
+        "/api/teams/factory/{count}": {
+            "post": {
+                "tags": [
+                    "Команды"
+                ],
+                "summary": "Создание команд с рандомными данными",
+                "operationId": "fbc2c56f4cf4af16878b918ea4ff7b3f",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешное создание"
+                    }
+                }
+            }
+        },
         "/api/tournaments": {
             "get": {
                 "tags": [
@@ -757,6 +820,27 @@
                 }
             }
         },
+        "/api/tournaments/factory/{count}": {
+            "post": {
+                "tags": [
+                    "Турниры"
+                ],
+                "summary": "Создание турниров с рандомными данными",
+                "operationId": "3c024ade2160b54e8e494292a89b214e",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешное создание"
+                    }
+                }
+            }
+        },
         "/api/vetoes": {
             "get": {
                 "tags": [
@@ -861,6 +945,27 @@
                     }
                 }
             }
+        },
+        "/api/vetoes/factory/{count}": {
+            "post": {
+                "tags": [
+                    "Голосование"
+                ],
+                "summary": "Создание голоса с рандомными данными",
+                "operationId": "867cbbabf233bfd234f1f4cc9192757a",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешное создание"
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -953,7 +1058,8 @@
                         "type": "array",
                         "items": {
                             "$ref": "#components/schemas/Player"
-                        }
+                        },
+                        "readOnly": true
                     }
                 },
                 "type": "object"
@@ -1072,7 +1178,8 @@
                         "type": "array",
                         "items": {
                             "$ref": "#components/schemas/Player"
-                        }
+                        },
+                        "readOnly": true
                     }
                 },
                 "type": "object"

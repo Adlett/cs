@@ -177,4 +177,27 @@ class TournamentsController extends Controller
         $tournament->delete();
         return ['success' => true];
     }
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/tournaments/factory/{count}",
+     *      tags={"Турниры"},
+     *      summary="Создание турниров с рандомными данными",
+     *      @OA\Parameter(
+     *         name="count",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Успешное создание",
+     *      )
+     *)
+     */
+    public function factory($count)
+    {
+        Tournaments::factory($count)->create();
+        return ['success' => true];
+    }
 }

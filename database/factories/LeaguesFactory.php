@@ -18,9 +18,9 @@ class LeaguesFactory extends Factory
     public function definition()
     {
         return [
-            'name' => rand(1, 10),
-            'avatar_img_id' => rand(3, 65),
-            'banner_img_id' => rand(3, 65),
+            'name' => rand(1, 1000),
+            'avatar_img_id' => rand(3, 6500),
+            'banner_img_id' => rand(3, 6500),
             'start_date' => today(),
 //            'end_date' => date()
         ];

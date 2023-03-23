@@ -125,4 +125,26 @@ class VetoesController extends Controller
 
         return ['success' => true];
     }*/
+
+    /**
+     * @OA\Post(
+     *      path="/api/vetoes/factory/{count}",
+     *      tags={"Голосование"},
+     *      summary="Создание голоса с рандомными данными",
+     *      @OA\Parameter(
+     *         name="count",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Успешное создание",
+     *      )
+     *)
+     */
+    public function factory($count)
+    {
+        Vetoe::factory($count)->create();
+        return ['success' => true];
+    }
 }
