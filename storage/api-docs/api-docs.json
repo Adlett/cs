@@ -636,14 +636,16 @@
                                     "result": {
                                         "summary": "An result object.",
                                         "value": {
-                                            "data": {
-                                                "id": 1,
-                                                "name": "name1"
-                                            },
-                                            "0": {
-                                                "id": 2,
-                                                "name": "name2"
-                                            }
+                                            "data": [
+                                                {
+                                                    "id": 1,
+                                                    "name": "name1"
+                                                },
+                                                {
+                                                    "id": 2,
+                                                    "name": "name2"
+                                                }
+                                            ]
                                         }
                                     }
                                 }
@@ -671,14 +673,16 @@
                                     "result": {
                                         "summary": "An result object.",
                                         "value": {
-                                            "data": {
-                                                "id": 1,
-                                                "name": "name1"
-                                            },
-                                            "0": {
-                                                "id": 2,
-                                                "name": "name2"
-                                            }
+                                            "data": [
+                                                {
+                                                    "id": 1,
+                                                    "name": "name1"
+                                                },
+                                                {
+                                                    "id": 2,
+                                                    "name": "name2"
+                                                }
+                                            ]
                                         }
                                     }
                                 }
@@ -706,14 +710,16 @@
                                     "result": {
                                         "summary": "An result object.",
                                         "value": {
-                                            "data": {
-                                                "id": 1,
-                                                "name": "name1"
-                                            },
-                                            "0": {
-                                                "id": 2,
-                                                "name": "name2"
-                                            }
+                                            "data": [
+                                                {
+                                                    "id": 1,
+                                                    "name": "name1"
+                                                },
+                                                {
+                                                    "id": 2,
+                                                    "name": "name2"
+                                                }
+                                            ]
                                         }
                                     }
                                 }
@@ -741,14 +747,16 @@
                                     "result": {
                                         "summary": "An result object.",
                                         "value": {
-                                            "data": {
-                                                "id": 1,
-                                                "name": "name1"
-                                            },
-                                            "0": {
-                                                "id": 2,
-                                                "name": "name2"
-                                            }
+                                            "data": [
+                                                {
+                                                    "id": 1,
+                                                    "name": "name1"
+                                                },
+                                                {
+                                                    "id": 2,
+                                                    "name": "name2"
+                                                }
+                                            ]
                                         }
                                     }
                                 }

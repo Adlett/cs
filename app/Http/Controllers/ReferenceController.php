@@ -23,7 +23,7 @@ class ReferenceController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *              @OA\Examples(example="result", value={"data":{{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}}, summary="An result object."),
      *          )
      *     )
      *     )
@@ -50,7 +50,7 @@ class ReferenceController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *              @OA\Examples(example="result", value={"data":{{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}}, summary="An result object."),
      *          )
      *     )
      *     )
@@ -73,7 +73,7 @@ class ReferenceController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *              @OA\Examples(example="result", value={"data":{{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}}, summary="An result object."),
      *          )
      *     )
      *     )
@@ -96,7 +96,7 @@ class ReferenceController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *              @OA\Examples(example="result", value={"data":{{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}}, summary="An result object."),
      *          )
      *     )
      *     )
