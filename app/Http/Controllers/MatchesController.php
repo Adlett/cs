@@ -155,7 +155,7 @@ class MatchesController extends Controller
      *          response=200,
      *         description="Success",
      *              @OA\JsonContent(
-     *                  @OA\Property(property="status", type="boolean"),
+     *                  @OA\Property(property="success", type="boolean"),
      *              )
      *          ),
      *       ),

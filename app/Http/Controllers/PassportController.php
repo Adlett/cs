@@ -6,6 +6,7 @@ use App\Contracts\PlayerContract;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\User\ChangePasswordRequest;
 use App\Http\Requests\User\StoreUserRequest;
+use App\Http\Resources\PlayerResource;
 use App\Http\Resources\UserResource;
 use App\Http\Responses\FailedResponse;
 use App\Http\Responses\SuccessResponse;
@@ -36,9 +37,37 @@ class PassportController extends Controller
 //    use AuthenticatesUsers;
 
     /**
-     * @param Request $request
-     * @return JsonResponse
-     * @throws ValidationException
+     * @OA\Get(
+     *      path="/api/login",
+     *      tags={"Авторизация"},
+     *      summary="Авторизация",
+     *      description="Принимает все переменные в query, полученные через редирект из STEAM",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *
+     *              @OA\Examples(example="result", value={"success":true,"token":"token"}, summary="An result object."),
+     *          )
+     *     ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Не удалось получить steam_id",
+     *          @OA\JsonContent(
+     *
+     *              @OA\Examples(example="result", value={"success":false}, summary="Не удалось получить steam_id"),
+     *          )
+     *     ),
+     *     @OA\Response(
+     *          response=401,
+     *          description="Переданы некорректные данные",
+     *          @OA\JsonContent(
+     *
+     *              @OA\Examples(example="result", value={"success":false}, summary="Переданы некорректные данные"),
+     *          )
+     *     )
+ *     )
      */
     public function login()
     {
@@ -74,27 +103,35 @@ class PassportController extends Controller
 //get the data
         $result = file_get_contents('https://steamcommunity.com/openid/login', false, $context);
 
-        Log::error($result);
-
-
-        //инфо о игроке по steamID
-        //$url = "http://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=333837956AD9F30AC83C607A055E294D&steamids=76561198334530555";
-        //$json_object= file_get_contents($url);
-
         if(preg_match("#is_valid\s*:\s*true#i", $result)){
             preg_match('#^https://steamcommunity.com/openid/id/([0-9]{17,25})#', \request()->get('openid_claimed_id'), $matches);
             $steamID64 = is_numeric($matches[1]) ? $matches[1] : 0;
             if($steamID64 == 0){
-                //todo
+                return \response()->json(['success' => false], 422);
             }
 
-//            $user = User::firstOrCreate(['steam']);
-            echo 'request has been validated by open id, returning the client id (steam id) of: ' . $steamID64;
-            return view('welcome2');
+            $apiKey = env('STEAM_API_KEY', '');
+            $url = "http://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=$apiKey&steamids=$steamID64";
+            $json_object= file_get_contents($url);
+
+            $d = json_decode($json_object);
+
+            $players = $d->response->players ?? [];
+            $nickName = 'None';
+            foreach ($players as $player){
+                $nickName = $player->personaname;
+                break;
+            }
+
+            $player = Player::firstOrCreate(['steam_id' => $steamID64], ['nickname' => $nickName, 'steam_id' => $steamID64]);
+
+            return \response()->json([
+                'success' => true,
+                'token' => $player->createToken('cs_go')->plainTextToken,
+            ]);
 
         }else{
-            echo 'error: unable to validate your request';
-            exit();
+            return \response()->json(['success' => false], 401);
         }
     }
 
@@ -163,10 +200,11 @@ class PassportController extends Controller
      */
     public function checkLogin()
     {
-        if (Auth::guard('api')->check()) {
+//        return \Auth::user();
+        if (Auth::guard()->check()) {
             return response()->json([
                 'status' => 'success',
-                'user' => new UserResource(data_get(getApiUser(), 'profile')),
+                'player' => new PlayerResource(Auth::user()),
             ]);
         }
 
@@ -176,69 +214,4 @@ class PassportController extends Controller
         ]);
     }
 
-    public function changePassword(ChangePasswordRequest $request)
-    {
-        $user = getApiUser();
-        $user->password = Hash::make($request->get('new_password'));
-        $user->save();
-        return response()->json([
-            'status' => 'success',
-            'user' => new UserResource(data_get(getApiUser(), 'profile')),
-        ]);
-    }
-
-    public function forgot_password(Request $request)
-    {
-        $input = $request->all();
-        $rules = ['email' => "required|email"];
-        $validator = Validator::make($input, $rules);
-        if ($validator->fails()) {
-            return FailedResponse::make(trans('label.forgot_password.error'));
-//            throw new HttpResponseException(response()->json(
-//                [
-//                    'status' => 'error',
-//                    'errors' => $validator->errors()->jsonSerialize()
-//                ], Response::HTTP_UNPROCESSABLE_ENTITY)
-//            );
-        } else {
-            $arr = [];
-            try {
-                $response = Password::sendResetLink(['email' => $request->get('email')]);
-
-                switch ($response) {
-                    case Password::RESET_LINK_SENT:
-                        return SuccessResponse::make(trans('label.forgot_password.email_sent'));
-                    case Password::INVALID_USER:
-                        return FailedResponse::make(trans('label.forgot_password.error'));
-                }
-                $arr = array("status" => 400, "message" => $response, "data" => []);
-            } catch (\Swift_TransportException $ex) {
-                $arr = array("status" => 400, "message" => $ex->getMessage(), "data" => []);
-            } catch (Exception $ex) {
-                $arr = array("status" => 400, "message" => $ex->getMessage(), "data" => []);
-            }
-        }
-        return response()->json($arr);
-    }
-
-    public function resetPassword(ResetPasswordRequest $request)
-    {
-        $status = Password::reset(
-            $request->only('email', 'password', 'password_confirmation', 'token'),
-            function ($user, $password) {
-                $user->forceFill([
-                    'password' => Hash::make($password)
-                ])->setRememberToken(Str::random(60));
-
-                $user->save();
-
-                event(new PasswordReset($user));
-            }
-        );
-        if ($status === Password::PASSWORD_RESET) {
-            return SuccessResponse::make(trans('label.reset_password.success'));
-        } else {
-            return FailedResponse::make(trans('label.reset_password.error'));
-        }
-    }
 }

@@ -13,9 +13,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::post('login', [\App\Http\Controllers\PassportController::class, 'login']);
+Route::get('login', [\App\Http\Controllers\PassportController::class, 'login']);
 
-Route::group([/*'middleware' => 'auth:api'*/], function () {
+Route::group(['middleware' => 'auth:sanctum'], function () {
 //    Route::apiResource('leagues', \App\Http\Controllers\LeaguesController::class);
 //    Route::apiResource('players', \App\Http\Controllers\PlayersController::class);
 //    Route::apiResource('teams', \App\Http\Controllers\TeamsController::class);
@@ -24,7 +24,7 @@ Route::group([/*'middleware' => 'auth:api'*/], function () {
     Route::apiResources(
         [
             'leagues' => \App\Http\Controllers\LeaguesController::class,
-            'players' => \App\Http\Controllers\PlayersController::class,
+//            'players' => \App\Http\Controllers\PlayersController::class,
             'teams' => \App\Http\Controllers\TeamsController::class,
             'tournaments' => \App\Http\Controllers\TournamentsController::class,
             'matches' => \App\Http\Controllers\MatchesController::class,
@@ -38,12 +38,17 @@ Route::group([/*'middleware' => 'auth:api'*/], function () {
             \App\Http\Controllers\MatchesController::class,
         ]*/
     );
+    Route::get('check-login', [\App\Http\Controllers\PassportController::class, 'checkLogin']);
 
-    Route::get('players', [\App\Http\Controllers\PlayersController::class, 'index']);
-    Route::get('players/{player}', [\App\Http\Controllers\PlayersController::class, 'show']);
+    Route::put('players', [\App\Http\Controllers\PlayersController::class, 'update']);
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });
+
+
+Route::get('players', [\App\Http\Controllers\PlayersController::class, 'index']);
+Route::get('players/top', [\App\Http\Controllers\PlayersController::class, 'top']);
+Route::get('players/{player}', [\App\Http\Controllers\PlayersController::class, 'show']);
 
 Route::post('leagues/factory/{count}', [\App\Http\Controllers\LeaguesController::class, 'factory']);
 Route::post('matches/factory/{count}', [\App\Http\Controllers\MatchesController::class, 'factory']);
@@ -51,6 +56,11 @@ Route::post('teams/factory/{count}', [\App\Http\Controllers\TeamsController::cla
 Route::post('vetoes/factory/{count}', [\App\Http\Controllers\VetoesController::class, 'factory']);
 Route::post('tournaments/factory/{count}', [\App\Http\Controllers\TournamentsController::class, 'factory']);
 
+
+Route::get('refs/sex', [\App\Http\Controllers\ReferenceController::class, 'sex']);
+Route::get('refs/countries', [\App\Http\Controllers\ReferenceController::class, 'country']);
+Route::get('refs/cities', [\App\Http\Controllers\ReferenceController::class, 'city']);
+Route::get('refs/maps', [\App\Http\Controllers\ReferenceController::class, 'maps']);
 /*Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });*/

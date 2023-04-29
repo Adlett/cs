@@ -363,7 +363,7 @@
                             "application/json": {
                                 "schema": {
                                     "properties": {
-                                        "status": {
+                                        "success": {
                                             "type": "boolean"
                                         }
                                     },
@@ -396,6 +396,67 @@
                 }
             }
         },
+        "/api/login": {
+            "get": {
+                "tags": [
+                    "Авторизация"
+                ],
+                "summary": "Авторизация",
+                "description": "Принимает все переменные в query, полученные через редирект из STEAM",
+                "operationId": "f92b215cbaead1b556685a787b063ce3",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "token": "token"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Не удалось получить steam_id",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "Не удалось получить steam_id",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Переданы некорректные данные",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "Переданы некорректные данные",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/players": {
             "get": {
                 "tags": [
@@ -417,12 +478,113 @@
                                 }
                             }
                         }
-                    },
-                    "401": {
-                        "description": "Unauthenticated"
-                    },
-                    "403": {
-                        "description": "Forbidden"
+                    }
+                }
+            }
+        },
+        "/api/players/{id}": {
+            "get": {
+                "tags": [
+                    "Игроки"
+                ],
+                "summary": "Полная информация о игроке",
+                "description": "Полная информация о игроке",
+                "operationId": "0971523eb3163938f5d3b64222696241",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "data": {
+                                                "profile": {
+                                                    "id": 3,
+                                                    "registration_date": "2023-04-25T23:10:45.000000Z",
+                                                    "name": null,
+                                                    "nickname": "1212",
+                                                    "surname": null,
+                                                    "birth_date": null,
+                                                    "country_id": null,
+                                                    "city_id": null,
+                                                    "top_place": 1,
+                                                    "rating": 1,
+                                                    "win_rate": null,
+                                                    "steam_id": "76561198140777850",
+                                                    "sex": 1
+                                                },
+                                                "matches": [
+                                                    {
+                                                        "map_id": 5,
+                                                        "mode": "5 vs 5",
+                                                        "kda": "2/16/0",
+                                                        "winner": 0
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Игроки"
+                ],
+                "summary": "Список игроков ТОП",
+                "description": "Список игроков ТОП",
+                "operationId": "4136bfc887b6c4cdce789b0afd805cad",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Player"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/players/top": {
+            "get": {
+                "tags": [
+                    "Игроки"
+                ],
+                "summary": "Список игроков ТОП",
+                "description": "Список игроков ТОП",
+                "operationId": "5ca415cf1ad0010f42fb666d0a00099f",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Player"
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1142,8 +1304,26 @@
                         "description": "Команда",
                         "type": "integer"
                     },
-                    "leagues": {
-                        "$ref": "#components/schemas/League"
+                    "name": {
+                        "description": "Имя",
+                        "type": "string"
+                    },
+                    "surname": {
+                        "description": "Фамилия",
+                        "type": "string"
+                    },
+                    "birth_date": {
+                        "description": "Дата рождения",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sex": {
+                        "description": "Пол",
+                        "type": "integer"
+                    },
+                    "avatar_id": {
+                        "description": "Аватар",
+                        "type": "integer"
                     }
                 },
                 "type": "object"

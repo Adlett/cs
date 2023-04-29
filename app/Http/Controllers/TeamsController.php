@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Team\CreateTeamRequest;
 use App\Models\Team;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class TeamsController extends Controller
 {
@@ -35,6 +36,7 @@ class TeamsController extends Controller
      */
     public function index()
     {
+        return \Auth::user();
         return Team::all()->append('players');
     }
 
