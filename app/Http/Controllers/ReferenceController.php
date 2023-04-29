@@ -12,6 +12,22 @@ use Illuminate\Support\Facades\Http;
 class ReferenceController extends Controller
 {
 
+    /**
+     * @OA\Get(
+     *      path="/api/refs/sex",
+     *      tags={"Справочники"},
+     *      summary="Список полов",
+     *      description="Список полов",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *          )
+     *     )
+     *     )
+     */
     public function sex()
     {
         $collection = new Collection();
@@ -20,23 +36,71 @@ class ReferenceController extends Controller
             $collection->push((object)['id' => $id, 'name' => $item]);
         }
 
-        return ReferenceResource::collection($collection)->toJson();
+        return ReferenceResource::collection($collection);
     }
 
+    /**
+     * @OA\Get(
+     *      path="/api/refs/countries",
+     *      tags={"Справочники"},
+     *      summary="Список стран",
+     *      description="Список стран",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *          )
+     *     )
+     *     )
+     */
     public function country()
     {
         $l = Country::where('status', Country::STATUS_ACTIVE)->get();
 
-        return ReferenceResource::collection($l)->toJson();
+        return ReferenceResource::collection($l);
     }
 
+    /**
+     * @OA\Get(
+     *      path="/api/refs/cities",
+     *      tags={"Справочники"},
+     *      summary="Список городов",
+     *      description="Список городов",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *          )
+     *     )
+     *     )
+     */
     public function city()
     {
         $l = City::where('status', Country::STATUS_ACTIVE)->get();
 
-        return ReferenceResource::collection($l)->toJson();
+        return ReferenceResource::collection($l);
     }
 
+    /**
+     * @OA\Get(
+     *      path="/api/refs/maps",
+     *      tags={"Справочники"},
+     *      summary="Список карт",
+     *      description="Список карт",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"data":{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}, summary="An result object."),
+     *          )
+     *     )
+     *     )
+     */
     public function maps()
     {
         $userApi = env('SERVER_USER_API');
@@ -62,6 +126,6 @@ class ReferenceController extends Controller
         }
 
         return $maps;
-        return ReferenceResource::collection($maps)->toJson();
+        return ReferenceResource::collection($maps);
     }
 }

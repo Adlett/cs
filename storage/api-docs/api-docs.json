@@ -470,10 +470,39 @@
                         "description": "Success",
                         "content": {
                             "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/Player"
+                                "schema": {},
+                                "examples": {
+                                    "afsdf": {
+                                        "summary": "Список игроков",
+                                        "value": {
+                                            "data": [
+                                                {
+                                                    "profile": {
+                                                        "id": 3,
+                                                        "registration_date": "2023-04-25T23:10:45.000000Z",
+                                                        "name": null,
+                                                        "nickname": "1212",
+                                                        "surname": null,
+                                                        "birth_date": null,
+                                                        "country_id": null,
+                                                        "city_id": null,
+                                                        "top_place": 1,
+                                                        "rating": 1,
+                                                        "win_rate": null,
+                                                        "steam_id": "76561198140777850",
+                                                        "sex": 1
+                                                    },
+                                                    "matches": [
+                                                        {
+                                                            "map_id": 5,
+                                                            "mode": "5 vs 5",
+                                                            "kda": "2/16/0",
+                                                            "winner": 0
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
                                     }
                                 }
                             }
@@ -581,6 +610,146 @@
                                     "type": "array",
                                     "items": {
                                         "$ref": "#/components/schemas/Player"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/refs/sex": {
+            "get": {
+                "tags": [
+                    "Справочники"
+                ],
+                "summary": "Список полов",
+                "description": "Список полов",
+                "operationId": "27c29b78c9fb829e4d855336d31bae7b",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "data": {
+                                                "id": 1,
+                                                "name": "name1"
+                                            },
+                                            "0": {
+                                                "id": 2,
+                                                "name": "name2"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/refs/countries": {
+            "get": {
+                "tags": [
+                    "Справочники"
+                ],
+                "summary": "Список стран",
+                "description": "Список стран",
+                "operationId": "f90c6137b607429ce50373c517fedc1f",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "data": {
+                                                "id": 1,
+                                                "name": "name1"
+                                            },
+                                            "0": {
+                                                "id": 2,
+                                                "name": "name2"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/refs/cities": {
+            "get": {
+                "tags": [
+                    "Справочники"
+                ],
+                "summary": "Список городов",
+                "description": "Список городов",
+                "operationId": "c759fa1fe8a598b5ee01add8679cd7cd",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "data": {
+                                                "id": 1,
+                                                "name": "name1"
+                                            },
+                                            "0": {
+                                                "id": 2,
+                                                "name": "name2"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/refs/maps": {
+            "get": {
+                "tags": [
+                    "Справочники"
+                ],
+                "summary": "Список карт",
+                "description": "Список карт",
+                "operationId": "7df0e400a3355ef4531d68184e848fd3",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "data": {
+                                                "id": 1,
+                                                "name": "name1"
+                                            },
+                                            "0": {
+                                                "id": 2,
+                                                "name": "name2"
+                                            }
+                                        }
                                     }
                                 }
                             }

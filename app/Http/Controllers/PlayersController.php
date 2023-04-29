@@ -7,6 +7,7 @@ use App\Http\Resources\PlayerResource;
 use App\Http\Responses\SuccessResponse;
 use App\Models\Player;
 use Illuminate\Http\Request;
+use OpenApi\Annotations as OA;
 
 class PlayersController extends Controller
 {
@@ -22,7 +23,35 @@ class PlayersController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              type="array", @OA\Items(ref="#/components/schemas/Player"),
+     *     @OA\Examples(example="afsdf", value={
+    "data": {
+    {
+    "profile": {
+    "id": 3,
+    "registration_date": "2023-04-25T23:10:45.000000Z",
+    "name": null,
+    "nickname": "1212",
+    "surname": null,
+    "birth_date": null,
+    "country_id": null,
+    "city_id": null,
+    "top_place": 1,
+    "rating": 1,
+    "win_rate": null,
+    "steam_id": "76561198140777850",
+    "sex": 1
+    },
+    "matches": {
+    {
+    "map_id": 5,
+    "mode": "5 vs 5",
+    "kda": "2/16/0",
+    "winner": 0
+    }
+    }
+    }
+    }
+    }, summary="Список игроков")
      *          ),
      *     )
      *     )
