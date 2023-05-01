@@ -107,7 +107,7 @@ class PassportController extends Controller
             preg_match('#^https://steamcommunity.com/openid/id/([0-9]{17,25})#', \request()->get('openid_claimed_id'), $matches);
             $steamID64 = is_numeric($matches[1]) ? $matches[1] : 0;
             if($steamID64 == 0){
-                return \response()->json(['success' => false], 422);
+                return \response()->json(['success' => false, 'message' => 'Не обнаружил steam_id'], 422);
             }
 
             $apiKey = env('STEAM_API_KEY', '');
@@ -131,7 +131,7 @@ class PassportController extends Controller
             ]);
 
         }else{
-            return \response()->json(['success' => false], 401);
+            return \response()->json(['success' => false, 'message' => 'не смог пройти валидацию переданных параметров'], 422);
         }
     }
 
