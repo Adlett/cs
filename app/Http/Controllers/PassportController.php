@@ -79,7 +79,9 @@ class PassportController extends Controller
             'openid.mode' => 'check_authentication',
         ];
         Log::error($params);
+        Log::error(\request()->query());
         Log::error(\request()->all());
+        Log::error(\request()->getQueryString());
 
         $signed = explode(',', \request()->get('openid_signed'));
 
