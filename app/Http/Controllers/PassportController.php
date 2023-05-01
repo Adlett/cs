@@ -60,7 +60,7 @@ class PassportController extends Controller
      *          )
      *     ),
      *     @OA\Response(
-     *          response=401,
+     *          response=422,
      *          description="Переданы некорректные данные",
      *          @OA\JsonContent(
      *
@@ -79,6 +79,7 @@ class PassportController extends Controller
             'openid.mode' => 'check_authentication',
         ];
         Log::error($params);
+        Log::error(\request()->all());
 
         $signed = explode(',', \request()->get('openid_signed'));
 
@@ -89,6 +90,8 @@ class PassportController extends Controller
         }
 
         $data = http_build_query($params);
+
+        Log::error($data);
 //data prep
         $context = stream_context_create([
             'http' => [
@@ -103,6 +106,7 @@ class PassportController extends Controller
 //get the data
         $result = file_get_contents('https://steamcommunity.com/openid/login', false, $context);
 
+        Log::error($result);
         if(preg_match("#is_valid\s*:\s*true#i", $result)){
             preg_match('#^https://steamcommunity.com/openid/id/([0-9]{17,25})#', \request()->get('openid_claimed_id'), $matches);
             $steamID64 = is_numeric($matches[1]) ? $matches[1] : 0;
