@@ -117,7 +117,7 @@ class PassportController extends Controller
             }
 
             $apiKey = env('STEAM_API_KEY', '');
-            $url = "http://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=$apiKey&steamids=$steamID64";
+            $url = "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=$apiKey&steamids=$steamID64";
             $json_object= file_get_contents($url);
 
             $d = json_decode($json_object);
