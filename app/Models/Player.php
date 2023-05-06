@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
- * @OA\Schema(
+ * App\Models\Player
+ *
+ * @OA\Schema (
  *     schema="Player",
  *     @OA\Property(
  *      property="id",
@@ -33,18 +35,17 @@ use Laravel\Sanctum\HasApiTokens;
  *      type="float",
  *     description="Процент побед"
  *  ),
- * @OA\Property(
+ * @OA\Property (
  *      property="country_id",
  *      type="integer",
  *     description="Страна"
  *  ),
- *
- * @OA\Property(
+ * @OA\Property (
  *      property="city_id",
  *      type="integer",
  *     description="Город"
  *  ),
- * @OA\Property(
+ * @OA\Property (
  *      property="steam_id",
  *      type="string",
  *     description="Steam ID"
@@ -79,8 +80,49 @@ use Laravel\Sanctum\HasApiTokens;
  *      type="integer",
  *     description="Аватар"
  *  ),
- *
- *)
+ * 
+ * )
+ * @property int $id
+ * @property int|null $user_id
+ * @property string $nickname
+ * @property int|null $rating MMR
+ * @property float|null $win_rate Процент побед
+ * @property int|null $country_id Страна
+ * @property int|null $city_id Город
+ * @property string $steam_id Steam ID
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int|null $team_id
+ * @property string|null $name
+ * @property string|null $surname
+ * @property int $sex
+ * @property string|null $birth_date
+ * @property int|null $avatar_id
+ * @property-read mixed $leagues
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
+ * @property-read int|null $tokens_count
+ * @method static \Illuminate\Database\Eloquent\Builder|Player newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder|Player newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder|Player query()
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereAvatarId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereBirthDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereCityId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereCountryId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereNickname($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereRating($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereSex($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereSteamId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereSurname($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereTeamId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Player whereWinRate($value)
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
+ * @mixin \Eloquent
  */
 class Player extends \Illuminate\Foundation\Auth\User
 {

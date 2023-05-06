@@ -182,41 +182,19 @@ class PassportController extends Controller
     /**
      * @return JsonResponse
      */
-    public function logout(): JsonResponse
-    {
-        if (Auth::user()) {
-            /* @noinspection PhpUndefinedMethodInspection */
-            $user = Auth::user()->token();
-            $user->revoke();
-
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Logout successfully'
-            ]);
-        }
-
-        return response()->json([
-            'status' => 'error',
-            'message' => 'Unable to Logout'
-        ]);
-    }
-
-    /**
-     * @return JsonResponse
-     */
     public function checkLogin()
     {
 //        return \Auth::user();
         if (Auth::guard()->check()) {
             return response()->json([
-                'status' => 'success',
-                'player' => new PlayerResource(Auth::user()),
+                'success' => true,
+                'nickname' => Auth::user()->nickname,
             ]);
         }
 
         return response()->json([
-            'status' => 'error',
-            'user' => null
+            'success' => false,
+            'nickname' => null
         ]);
     }
 

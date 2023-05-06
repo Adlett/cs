@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\StatusHelper;
 use App\Http\Requests\Match\CreateMatchRequest;
+use App\Http\Requests\Match\FindMatchRequest;
 use App\Models\Matches;
+use App\Models\TempMatch;
+use App\Models\TempTeam;
+use App\Models\TempTeamPlayer;
 
 class MatchesController extends Controller
 {
@@ -188,5 +193,117 @@ class MatchesController extends Controller
     {
         Matches::factory($count)->create();
         return ['success' => true];
+    }
+
+    public function find(FindMatchRequest $request)
+    {
+        $currentPlayerId = \Auth::user()->id;
+        $searchingMatch = TempMatch::where('status', StatusHelper::MATCH_STATUS_SEARCH)->first();
+        if($searchingMatch){
+            $tempTeam1Id = $searchingMatch->temp_team1_id;
+            $tempTeam2Id = $searchingMatch->temp_team2_id;
+
+            $allPlayers = TempTeamPlayer::where('temp_team_id', 'in', [$tempTeam1Id, $tempTeam2Id])->get();
+
+            if($allPlayers->count() >=9){
+                $this->createMatch($request);
+            } else {
+                $team1Count = $team2Count = 0;
+                foreach ($allPlayers as $player){
+                    if($player->temp_team_id == $tempTeam1Id){
+                        $team1Count++;
+                    } else {
+                        $team2Count++;
+                    }
+                }
+                $friends = [];
+                if($request->get('friends')){
+                    foreach ($request->get('friends') as $friend){
+                        $friends[] = $friend;
+                    }
+                }
+
+                $currentCount = count($friends) + 1;
+
+                if(($team1Count + $currentCount) <= 5){
+                    $team2Player = new TempTeamPlayer();
+                    $team2Player->player_id = $currentPlayerId;
+                    $team2Player->temp_team_id = $tempTeam2Id;
+                    $team2Player->save();
+
+                    $team1Count++;
+
+                    foreach ($friends as $friend){
+                        $team1Player = new TempTeamPlayer();
+                        $team1Player->player_id = $friend;
+                        $team1Player->temp_team_id = $tempTeam1Id;
+                        $team1Player->save();
+                        $team1Count++;
+                    }
+                } else {
+                    if(($team2Count + $currentCount) <= 5){
+                        if(!$tempTeam2Id){
+                            $tempTeam2 = new TempTeam();
+                            $tempTeam2->save();
+
+                            $searchingMatch->temp_team2_id = $tempTeam2->id;
+                            $searchingMatch->save();
+
+                            $tempTeam2Id = $tempTeam2->id;
+                        }
+
+                        $team2Player = new TempTeamPlayer();
+                        $team2Player->player_id = $currentPlayerId;
+                        $team2Player->temp_team_id = $tempTeam2Id;
+                        $team2Player->save();
+
+                        $team2Count++;
+
+                        foreach ($friends as $friend){
+                            $team2Player = new TempTeamPlayer();
+                            $team2Player->player_id = $friend;
+                            $team2Player->temp_team_id = $tempTeam2Id;
+                            $team2Player->save();
+                            $team2Count++;
+                        }
+
+                    } else {
+                        //todo shuffle
+                    }
+                }
+                if($team1Count + $team2Count == 10){
+                    //todo create request for create teams, match (if available server exists)
+                }
+            }
+
+        } else {
+            $this->createMatch($request);
+        }
+    }
+
+    protected function createMatch($request){
+        $currentPlayerId = \Auth::user()->id;
+        $team1 = new TempTeam();
+        $team1->save();
+        $searchingMatch = new TempMatch(['status' => StatusHelper::MATCH_STATUS_SEARCH]);
+        $searchingMatch->temp_team1_id = $team1->id;
+        $searchingMatch->save();
+
+        $team1Player = new TempTeamPlayer();
+        $team1Player->player_id = $currentPlayerId;
+        $team1Player->temp_team_id = $team1->id;
+        $team1Player->save();
+
+        foreach ($request->get('friends') as $friend){
+            $teamPlayer = new TempTeamPlayer();
+            $teamPlayer->player_id = $friend;
+            $teamPlayer->administrator_id = $currentPlayerId;
+            $teamPlayer->temp_team_id = $team1->id;
+            $teamPlayer->save();
+        }
+    }
+
+    protected function addPlayerToTeam(){
+
     }
 }
