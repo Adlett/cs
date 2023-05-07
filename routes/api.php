@@ -61,6 +61,7 @@ Route::get('refs/sex', [\App\Http\Controllers\ReferenceController::class, 'sex']
 Route::get('refs/countries', [\App\Http\Controllers\ReferenceController::class, 'country']);
 Route::get('refs/cities', [\App\Http\Controllers\ReferenceController::class, 'city']);
 Route::get('refs/maps', [\App\Http\Controllers\ReferenceController::class, 'maps']);
+Route::get('refs/invite-statuses', [\App\Http\Controllers\ReferenceController::class, 'inviteStatus']);
 
 Route::apiResource('leagues', \App\Http\Controllers\LeaguesController::class);
 /*Route::middleware('auth:sanctum')->get('/user', function (Request $request) {

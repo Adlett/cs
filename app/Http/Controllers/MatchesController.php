@@ -226,10 +226,12 @@ class MatchesController extends Controller
                 $currentCount = count($friends) + 1;
 
                 if(($team1Count + $currentCount) <= 5){
-                    $team2Player = new TempTeamPlayer();
-                    $team2Player->player_id = $currentPlayerId;
-                    $team2Player->temp_team_id = $tempTeam2Id;
-                    $team2Player->save();
+                    $team1Player = new TempTeamPlayer();
+                    $team1Player->player_id = $currentPlayerId;
+                    $team1Player->temp_team_id = $tempTeam2Id;
+                    $team1Player->status = StatusHelper::MATCH_STATUS_SEARCH;
+                    $team1Player->temp_match_id = $searchingMatch->id;
+                    $team1Player->save();
 
                     $team1Count++;
 
@@ -237,6 +239,8 @@ class MatchesController extends Controller
                         $team1Player = new TempTeamPlayer();
                         $team1Player->player_id = $friend;
                         $team1Player->temp_team_id = $tempTeam1Id;
+                        $team1Player->status = StatusHelper::MATCH_STATUS_SEARCH;
+                        $team1Player->temp_match_id = $searchingMatch->id;
                         $team1Player->save();
                         $team1Count++;
                     }
@@ -255,6 +259,8 @@ class MatchesController extends Controller
                         $team2Player = new TempTeamPlayer();
                         $team2Player->player_id = $currentPlayerId;
                         $team2Player->temp_team_id = $tempTeam2Id;
+                        $team2Player->status = StatusHelper::MATCH_STATUS_SEARCH;
+                        $team2Player->temp_match_id = $searchingMatch->id;
                         $team2Player->save();
 
                         $team2Count++;
@@ -263,6 +269,8 @@ class MatchesController extends Controller
                             $team2Player = new TempTeamPlayer();
                             $team2Player->player_id = $friend;
                             $team2Player->temp_team_id = $tempTeam2Id;
+                            $team2Player->status = StatusHelper::MATCH_STATUS_SEARCH;
+                            $team2Player->temp_match_id = $searchingMatch->id;
                             $team2Player->save();
                             $team2Count++;
                         }
@@ -285,6 +293,7 @@ class MatchesController extends Controller
         $currentPlayerId = \Auth::user()->id;
         $team1 = new TempTeam();
         $team1->save();
+
         $searchingMatch = new TempMatch(['status' => StatusHelper::MATCH_STATUS_SEARCH]);
         $searchingMatch->temp_team1_id = $team1->id;
         $searchingMatch->save();
@@ -292,6 +301,8 @@ class MatchesController extends Controller
         $team1Player = new TempTeamPlayer();
         $team1Player->player_id = $currentPlayerId;
         $team1Player->temp_team_id = $team1->id;
+        $team1Player->status = StatusHelper::MATCH_STATUS_SEARCH;
+        $team1Player->temp_match_id = $searchingMatch->id;
         $team1Player->save();
 
         foreach ($request->get('friends') as $friend){
@@ -299,6 +310,8 @@ class MatchesController extends Controller
             $teamPlayer->player_id = $friend;
             $teamPlayer->administrator_id = $currentPlayerId;
             $teamPlayer->temp_team_id = $team1->id;
+            $team1Player->status = StatusHelper::MATCH_STATUS_SEARCH;
+            $team1Player->temp_match_id = $searchingMatch->id;
             $teamPlayer->save();
         }
     }

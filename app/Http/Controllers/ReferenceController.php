@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\ReferenceResource;
 use App\Models\City;
 use App\Models\Country;
+use App\Models\Invite;
 use App\Models\Player;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
@@ -127,5 +128,32 @@ class ReferenceController extends Controller
 
         return $maps;
         return ReferenceResource::collection($maps);
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/refs/invite-statuses",
+     *      tags={"Справочники"},
+     *      summary="Список статусов приглашения",
+     *      description="Список статусов приглашения",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"data":{{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}}, summary="An result object."),
+     *          )
+     *     )
+     *     )
+     */
+    public function inviteStatus()
+    {
+        $collection = new Collection();
+        $items = Invite::statusList();
+        foreach ($items as $id => $item) {
+            $collection->push((object)['id' => $id, 'name' => $item]);
+        }
+
+        return ReferenceResource::collection($collection);
     }
 }

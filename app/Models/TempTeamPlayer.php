@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $temp_team_id
  * @property int $player_id
  * @property int|null $administrator_id ID игрока, который пригласил
+ * @property int $status
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer newModelQuery()
@@ -23,6 +24,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer wherePlayerId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereTempTeamId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereUpdatedAt($value)
+ * @property int $temp_match_id
+ * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereTempMatchId($value)
  * @mixin \Eloquent
  */
 class TempTeamPlayer extends Model

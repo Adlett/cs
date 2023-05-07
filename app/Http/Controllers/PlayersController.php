@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\StatusHelper;
 use App\Http\Requests\PlayerRequest;
 use App\Http\Resources\PlayerResource;
-use App\Http\Responses\SuccessResponse;
+use App\Http\Responses\FailedResponse;
+use App\Models\Invite;
 use App\Models\Player;
+use App\Models\TempMatch;
+use App\Models\TempTeamPlayer;
 use Illuminate\Http\Request;
 use OpenApi\Annotations as OA;
 
@@ -118,15 +122,19 @@ class PlayersController extends Controller
      * @OA\Post(
      *      path="/api/players/{id}",
      *      tags={"Игроки"},
-     *      summary="Список игроков ТОП",
-     *      description="Список игроков ТОП",
-     *
+     *      summary="Редактирование профиля игрока",
+     *      description="Редактирование профиля игрока",
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json"
+     *         )
+     *      ),
      *
      *      @OA\Response(
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              type="array", @OA\Items(ref="#/components/schemas/Player"),
+     *              @OA\Examples(example="result", value={"success":true}, summary="An result object.")
      *          ),
      *     )
      *     )
@@ -160,7 +168,7 @@ class PlayersController extends Controller
     public function top()
     {
         $limit = 5;
-        if(\request()->get('limit')){
+        if (\request()->get('limit')) {
             $limit = \request()->get('limit');
         }
 
@@ -172,22 +180,116 @@ class PlayersController extends Controller
         /* @var $player Player */
         $player = \Auth::user();
 
+        $invite = Invite::where('player_id', '=', $player->id)->where('status', '=', StatusHelper::INVITE_STATUS_NEW)->first();
+
+        $inviteInfo = [];
+        if ($invite) {
+            $inviteInfo = [
+                'id' => $invite->id,
+                'inviter' => data_get($invite, 'inviter.nickname'),
+                'inviter_id' => $invite->inviter_id,
+            ];
+        }
+
+
+        $searchInfo = [];
+
+        $searchMatchPlayer = TempTeamPlayer::where('player_id', '=', $player->id)
+            ->where('status', '=', StatusHelper::MATCH_STATUS_SEARCH)
+            ->first();
+
+        if ($searchMatchPlayer) {
+            $searchInfo = ['start_time' => $searchMatchPlayer->created_at];
+            $otherPlayers = TempTeamPlayer::where('temp_match_id', '=', $searchMatchPlayer->temp_match_id)->get();
+            foreach ($otherPlayers as $player) {
+                $searchInfo['players'][] = data_get($player, 'player.nickname');
+            }
+        }
+
+        $myInvites = Invite::where('inviter_id', '=', $player->id)->get();
+
         return [
-            'search' => [
-                'players' => [],
-                'start_time' => time(),
-            ],
-            'invites' => [
-                'id' => 1,
-                'administrator' => 3,
-                'nickname' => 'acdssdf',
-            ],
-            'accept_game' => true
+            'search' => $searchInfo,
+            'invites' => $inviteInfo,
+            'accept_game' => $searchMatchPlayer->exists(),
+            'accept_game_id' => data_get($searchMatchPlayer, 'temp_match_id'),
+            'my_invites' => $myInvites->mapWithKeys(function ($item) {
+                return [$item->player_id => $item->status];
+            })
         ];
     }
 
-    public function startSearch()
+    public function invite(Request $request)
     {
+        $playerId = $request->get('player_id');
 
+        if (!Player::canPlay($playerId)) {
+            return FailedResponse::make('Данный игрок не может сейчас принять игру');
+        }
+
+        if (Invite::where('status', '=', StatusHelper::INVITE_STATUS_NEW)->exists()) {
+            return FailedResponse::make('Данный игрок уже приглашен');
+        }
+
+        $model = new Invite([
+            'player_id' => $playerId,
+            'inviter_id' => \Auth::user()->id,
+            'status' => StatusHelper::INVITE_STATUS_NEW
+        ]);
+
+        $model->save();
+
+        return response()->json([
+            'success' => true,
+            'id' => $model->id,
+        ]);
+    }
+
+    public function acceptGame($id)
+    {
+        $model = TempMatch::findOrFail($id);
+
+        $playerId = \Auth::user()->id;
+
+        $tempPlayer = TempTeamPlayer::where('player_id', '=', $playerId)
+            ->where('temp_match_id', '=', $model->id)
+            ->first();
+        $tempPlayer->status = StatusHelper::TEMP_PLAYER_STATUS_APPROVED;
+        $tempPlayer->save();
+
+        $approvedCount = TempTeamPlayer::where('temp_match_id', '=', $model->id)
+            ->where('status', '=', StatusHelper::TEMP_PLAYER_STATUS_APPROVED)
+            ->count();
+
+        if ($approvedCount == 10) {
+            //todo create teams in server
+            //todo create match in server
+        }
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+    public function acceptInvite($id)
+    {
+        $playerId = \Auth::user()->id;
+        $model = Invite::where('id', '=', $id)->where('player_id', '=', $playerId)->firstOrFail();
+        $model->status = StatusHelper::INVITE_STATUS_APPROVED;
+
+        return response()->json([
+            'success' => $model->save(),
+        ]);
+    }
+
+    public function declineInvite($id)
+    {
+        $playerId = \Auth::user()->id;
+        $model = Invite::where('id', '=', $id)->where('player_id', '=', $playerId)->firstOrFail();
+        $model->status = StatusHelper::INVITE_STATUS_DECLINED;
+
+        return response()->json([
+            'success' => $model->save(),
+        ]);
     }
 }

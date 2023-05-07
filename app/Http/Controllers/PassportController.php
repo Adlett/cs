@@ -56,15 +56,8 @@ class PassportController extends Controller
      *          description="Не удалось получить steam_id",
      *          @OA\JsonContent(
      *
-     *              @OA\Examples(example="result", value={"success":false}, summary="Не удалось получить steam_id"),
-     *          )
-     *     ),
-     *     @OA\Response(
-     *          response=422,
-     *          description="Переданы некорректные данные",
-     *          @OA\JsonContent(
-     *
-     *              @OA\Examples(example="result", value={"success":false}, summary="Переданы некорректные данные"),
+     *              @OA\Examples(example="result1", value={"success":false}, summary="Не удалось получить steam_id"),
+     *              @OA\Examples(example="result2", value={"success":false}, summary="Переданы некорректные данные"),
      *          )
      *     )
  *     )
@@ -141,46 +134,27 @@ class PassportController extends Controller
         }
     }
 
-    /**
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function register(StoreUserRequest $request): JsonResponse
-    {
-        $input = $request->all();
-
-        $input['password'] = Hash::make($input['password']);
-
-        try {
-            DB::beginTransaction();
-
-            /* @noinspection PhpUndefinedMethodInspection */
-            $user = User::create($input);
-
-            $input[PlayerContract::FIELD_USER_ID] = $user->id;
-
-            Player::create($input);
-
-            DB::commit();
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-            Log::error($e->getMessage());
-            return response()->json([
-                'status' => 'error',
-                'errors' => 'internal server error',
-            ]);
-        }
-
-        return response()->json([
-            'status' => 'success',
-            'token' => $user->createToken('appToken')->accessToken,
-            'user' => new UserResource(data_get($user, 'profile'))
-        ]);
-    }
 
     /**
-     * @return JsonResponse
+     * @OA\Get(
+     *      path="/api/check-login",
+     *      tags={"Игроки"},
+     *      summary="Получения никнейма текущего игрока",
+     *      description="Для проверки токена",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result1", value={"success":true, "nickname":"nickname"}, summary="An result object."),
+     *              @OA\Examples(example="result2", value={"success":false, "nickname":null}, summary="An result object.22"),
+     *          )
+     *     ),
+     *     @OA\Response(
+     *          response=401,
+     *          description="Anauhorized",
+     *     )
+     *     )
      */
     public function checkLogin()
     {

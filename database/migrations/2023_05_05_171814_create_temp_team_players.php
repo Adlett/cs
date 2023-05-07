@@ -17,8 +17,10 @@ return new class extends Migration
             $table->id();
 
             $table->integer('temp_team_id');
+            $table->integer('temp_match_id');
             $table->integer('player_id');
             $table->integer('administrator_id')->nullable()->comment('ID игрока, который пригласил');
+            $table->integer('status')->default(\App\Helpers\StatusHelper::MATCH_STATUS_SEARCH);
 
             $table->timestamps();
         });

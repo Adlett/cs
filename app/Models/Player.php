@@ -80,7 +80,7 @@ use Laravel\Sanctum\HasApiTokens;
  *      type="integer",
  *     description="Аватар"
  *  ),
- * 
+ *
  * )
  * @property int $id
  * @property int|null $user_id
@@ -99,7 +99,6 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string|null $birth_date
  * @property int|null $avatar_id
  * @property-read mixed $leagues
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
  * @property-read int|null $tokens_count
  * @method static \Illuminate\Database\Eloquent\Builder|Player newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Player newQuery()
@@ -120,7 +119,6 @@ use Laravel\Sanctum\HasApiTokens;
  * @method static \Illuminate\Database\Eloquent\Builder|Player whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Player whereUserId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Player whereWinRate($value)
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
  * @mixin \Eloquent
  */
@@ -175,5 +173,11 @@ class Player extends \Illuminate\Foundation\Auth\User
             self::SEX_MAN => 'Мужской',
             self::SEX_WOMAN => 'Женский',
         ];
+    }
+
+    public static function canPlay($id)
+    {
+        return true;
+        //todo add check for ban, in game and online
     }
 }
