@@ -626,14 +626,14 @@
                                                     "11123"
                                                 ]
                                             },
-                                            "invites": {
+                                            "received_invites": {
                                                 "id": 1,
                                                 "inviter": "1212",
                                                 "inviter_id": 3
                                             },
                                             "accept_game": false,
                                             "accept_game_id": 10,
-                                            "my_invites": []
+                                            "sent_invites": []
                                         }
                                     }
                                 }
