@@ -20,9 +20,16 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeam whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeam whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeam whereUpdatedAt($value)
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\TempTeamPlayer> $players
+ * @property-read int|null $players_count
  * @mixin \Eloquent
  */
 class TempTeam extends Model
 {
     use HasFactory;
+
+    public function players()
+    {
+        return $this->hasMany(TempTeamPlayer::class, 'temp_team_id', 'id');
+    }
 }

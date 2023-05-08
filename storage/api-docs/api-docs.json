@@ -266,6 +266,75 @@
                 }
             }
         },
+        "/api/matches/find": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Начать поиск игры",
+                "description": "Начать поиск игры",
+                "operationId": "6ec8994874d3e1a016a39d65a3f5af25",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "friends": {
+                                        "description": "ID игроков, которые ищут вместе",
+                                        "type": "array",
+                                        "items": {
+                                            "description": "ID игрока, которого пригласили",
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "Ответ с ID созданного поиск-матча",
+                                        "value": {
+                                            "success": true,
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Если данный игрок по каким-либо причниам не может принять приглашение",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/api/login": {
             "get": {
                 "tags": [
@@ -467,17 +536,23 @@
                         }
                     }
                 }
-            },
+            }
+        },
+        "/api/players/": {
             "post": {
                 "tags": [
                     "Игроки"
                 ],
                 "summary": "Редактирование профиля игрока",
                 "description": "Редактирование профиля игрока",
-                "operationId": "4136bfc887b6c4cdce789b0afd805cad",
+                "operationId": "1abfb2e52e039b74f0abba3f31609f2c",
                 "requestBody": {
                     "content": {
-                        "application/json": {}
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PlayerUpdate"
+                            }
+                        }
                     }
                 },
                 "responses": {
@@ -523,6 +598,217 @@
                         }
                     }
                 }
+            }
+        },
+        "/api/players/current-data": {
+            "get": {
+                "tags": [
+                    "Игроки"
+                ],
+                "summary": "Получение инфо о приглашениях, поиске игры и т.д.",
+                "description": "Получение инфо о приглашениях, поиске игры и т.д.",
+                "operationId": "5107e37ad2eb51b8f71cbcc6772c5849",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "search": {
+                                                "start_time": "2023-05-08T10:24:07.000000Z",
+                                                "players": [
+                                                    "Super D",
+                                                    "1212",
+                                                    "11123"
+                                                ]
+                                            },
+                                            "invites": {
+                                                "id": 1,
+                                                "inviter": "1212",
+                                                "inviter_id": 3
+                                            },
+                                            "accept_game": false,
+                                            "accept_game_id": 10,
+                                            "my_invites": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/players/invite": {
+            "post": {
+                "tags": [
+                    "Игроки"
+                ],
+                "summary": "Пригласить игрока",
+                "description": "Пригласить игрока",
+                "operationId": "eef75431e07b952c775eea5bb8d30813",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "player_id": {
+                                        "description": "ID игрока, которого приглашают",
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "Ответ с ID созданного приглашения",
+                                        "value": {
+                                            "success": true,
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Если данный игрок по каким-либо причниам не может принять приглашение",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/players/accept-invite/{id}": {
+            "post": {
+                "tags": [
+                    "Приглашения"
+                ],
+                "summary": "Принять",
+                "description": "Принять",
+                "operationId": "86278efdb6296ed57c0405cb856cd61d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно принято",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при принятии приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/players/decline-invite/{id}": {
+            "post": {
+                "tags": [
+                    "Приглашения"
+                ],
+                "summary": "Отклонить",
+                "description": "Отклонить",
+                "operationId": "8990721a8c93b21148360d43ed069e18",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
             }
         },
         "/api/refs/sex": {
@@ -1253,6 +1539,51 @@
     },
     "components": {
         "schemas": {
+            "PlayerUpdate": {
+                "required": [
+                    "rating"
+                ],
+                "properties": {
+                    "nickname": {
+                        "description": "Ник",
+                        "type": "string"
+                    },
+                    "country_id": {
+                        "description": "Страна",
+                        "type": "integer"
+                    },
+                    "city_id": {
+                        "description": "Город",
+                        "type": "integer"
+                    },
+                    "team_id": {
+                        "description": "Команда",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Имя",
+                        "type": "string"
+                    },
+                    "surname": {
+                        "description": "Фамилия",
+                        "type": "string"
+                    },
+                    "birth_date": {
+                        "description": "Дата рождения",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sex": {
+                        "description": "Пол",
+                        "type": "integer"
+                    },
+                    "avatar_id": {
+                        "description": "Аватар",
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
             "ValidationErrors": {
                 "properties": {
                     "status": {

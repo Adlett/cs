@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\RemoteTeamHelper;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\PlayerRequest;
 use App\Http\Resources\PlayerResource;
@@ -11,6 +12,7 @@ use App\Models\Player;
 use App\Models\TempMatch;
 use App\Models\TempTeamPlayer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use OpenApi\Annotations as OA;
 
 class PlayersController extends Controller
@@ -120,13 +122,16 @@ class PlayersController extends Controller
 
     /**
      * @OA\Post(
-     *      path="/api/players/{id}",
+     *      path="/api/players/",
      *      tags={"Игроки"},
      *      summary="Редактирование профиля игрока",
      *      description="Редактирование профиля игрока",
      *      @OA\RequestBody(
      *          @OA\MediaType(
-     *             mediaType="application/json"
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 ref="#/components/schemas/PlayerUpdate"
+     *             )
      *         )
      *      ),
      *
@@ -175,12 +180,49 @@ class PlayersController extends Controller
         return Player::orderBy('rating', 'desc')->take($limit)->get();
     }
 
+
+    /**
+     * @OA\Get(
+     *      path="/api/players/current-data",
+     *      tags={"Игроки"},
+     *      summary="Получение инфо о приглашениях, поиске игры и т.д.",
+     *      description="Получение инфо о приглашениях, поиске игры и т.д.",
+     *      security={ {"Bearer": {} }},
+     *
+     *       @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *
+     *              @OA\Examples(example="result", value={
+    "search": {
+    "start_time": "2023-05-08T10:24:07.000000Z",
+    "players": {
+    "Super D",
+    "1212",
+    "11123"
+    }
+    },
+    "received_invites": {
+    "id": 1,
+    "inviter": "1212",
+    "inviter_id": 3
+    },
+    "accept_game": false,
+    "accept_game_id": 10,
+    "sent_invites": {}
+    },
+     *      summary="An result object."),
+     *     )
+     *     )
+     *     )
+     */
     public function currentData()
     {
         /* @var $player Player */
-        $player = \Auth::user();
+        $currentPlayer = \Auth::user();
 
-        $invite = Invite::where('player_id', '=', $player->id)->where('status', '=', StatusHelper::INVITE_STATUS_NEW)->first();
+        $invite = Invite::where('player_id', $currentPlayer->id)->where('status', StatusHelper::INVITE_STATUS_NEW)->first();
 
         $inviteInfo = [];
         if ($invite) {
@@ -194,31 +236,73 @@ class PlayersController extends Controller
 
         $searchInfo = [];
 
-        $searchMatchPlayer = TempTeamPlayer::where('player_id', '=', $player->id)
+        $searchMatchPlayer = TempTeamPlayer::where('player_id', '=', $currentPlayer->id)
             ->where('status', '=', StatusHelper::MATCH_STATUS_SEARCH)
             ->first();
 
+        Log::error(RemoteTeamHelper::create($searchMatchPlayer->team));
+
+        $acceptGame = false;
         if ($searchMatchPlayer) {
             $searchInfo = ['start_time' => $searchMatchPlayer->created_at];
-            $otherPlayers = TempTeamPlayer::where('temp_match_id', '=', $searchMatchPlayer->temp_match_id)->get();
+            $otherPlayers = TempTeamPlayer::where('temp_match_id', $searchMatchPlayer->temp_match_id)->with('player')->get();
             foreach ($otherPlayers as $player) {
                 $searchInfo['players'][] = data_get($player, 'player.nickname');
             }
+
+            $acceptGame = data_get($searchMatchPlayer, 'tempMatch.status') == StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
         }
 
-        $myInvites = Invite::where('inviter_id', '=', $player->id)->get();
+        $myInvites = Invite::where('inviter_id', $currentPlayer->id)->where('status', StatusHelper::INVITE_STATUS_NEW)->get();
 
-        return [
+        return response()->json([
             'search' => $searchInfo,
-            'invites' => $inviteInfo,
-            'accept_game' => $searchMatchPlayer->exists(),
+            'received_invites' => $inviteInfo,
+            'accept_game' => $acceptGame,
             'accept_game_id' => data_get($searchMatchPlayer, 'temp_match_id'),
-            'my_invites' => $myInvites->mapWithKeys(function ($item) {
+            'sent_invites' => $myInvites->mapWithKeys(function ($item) {
                 return [$item->player_id => $item->status];
             })
-        ];
+        ]);
     }
 
+
+    /**
+     * @OA\Post(
+     *      path="/api/players/invite",
+     *      tags={"Игроки"},
+     *      summary="Пригласить игрока",
+     *      description="Пригласить игрока",
+     *     security={ {"Bearer": {} }},
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+             *           description="ID игрока, которого приглашают",
+             *           property="player_id",
+             *           type="integer"
+             *         )
+     *             )
+     *         )
+     *      ),
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"success":true, "id":1}, summary="Ответ с ID созданного приглашения")
+     *          ),
+     *     ),
+     * @OA\Response(
+     *          response=422,
+     *          description="Если данный игрок по каким-либо причниам не может принять приглашение",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"success":true}, summary="An result object.")
+     *          ),
+     *     )
+     *     )
+     */
     public function invite(Request $request)
     {
         $playerId = $request->get('player_id');
@@ -233,9 +317,9 @@ class PlayersController extends Controller
 
         $model = new Invite([
             'player_id' => $playerId,
-            'inviter_id' => \Auth::user()->id,
-            'status' => StatusHelper::INVITE_STATUS_NEW
         ]);
+        $model->inviter_id = \Auth::user()->id;
+        $model->status = StatusHelper::INVITE_STATUS_NEW;
 
         $model->save();
 
@@ -251,14 +335,14 @@ class PlayersController extends Controller
 
         $playerId = \Auth::user()->id;
 
-        $tempPlayer = TempTeamPlayer::where('player_id', '=', $playerId)
-            ->where('temp_match_id', '=', $model->id)
+        $tempPlayer = TempTeamPlayer::where('player_id', $playerId)
+            ->where('temp_match_id', $model->id)
             ->first();
         $tempPlayer->status = StatusHelper::TEMP_PLAYER_STATUS_APPROVED;
         $tempPlayer->save();
 
-        $approvedCount = TempTeamPlayer::where('temp_match_id', '=', $model->id)
-            ->where('status', '=', StatusHelper::TEMP_PLAYER_STATUS_APPROVED)
+        $approvedCount = TempTeamPlayer::where('temp_match_id', $model->id)
+            ->where('status', StatusHelper::TEMP_PLAYER_STATUS_APPROVED)
             ->count();
 
         if ($approvedCount == 10) {
@@ -271,10 +355,39 @@ class PlayersController extends Controller
         ]);
     }
 
+
+    /**
+     * @OA\Post(
+     *      path="/api/players/accept-invite/{id}",
+     *      tags={"Приглашения"},
+     *      summary="Принять",
+     *      description="Принять",
+     *     security={ {"Bearer": {} }},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Приглашение успешно принято"),
+     *              @OA\Examples(example="Неудачно", value={"success":false}, summary="Ошибка при принятии приглашения")
+     *          ),
+     *     ),
+     * @OA\Response(
+     *          response=404,
+     *          description="Не найдено приглашение со стасусом {Ожидает}",
+     *     )
+     *     )
+     */
     public function acceptInvite($id)
     {
         $playerId = \Auth::user()->id;
-        $model = Invite::where('id', '=', $id)->where('player_id', '=', $playerId)->firstOrFail();
+        $model = Invite::where('id', $id)->where('player_id', $playerId)
+            ->where('status', StatusHelper::INVITE_STATUS_NEW)->firstOrFail();
         $model->status = StatusHelper::INVITE_STATUS_APPROVED;
 
         return response()->json([
@@ -282,10 +395,38 @@ class PlayersController extends Controller
         ]);
     }
 
+    /**
+     * @OA\Post(
+     *      path="/api/players/decline-invite/{id}",
+     *      tags={"Приглашения"},
+     *      summary="Отклонить",
+     *      description="Отклонить",
+     *     security={ {"Bearer": {} }},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Приглашение успешно отклонено"),
+     *              @OA\Examples(example="Неудачно", value={"success":false}, summary="Ошибка при отклонении приглашения")
+     *          ),
+     *     ),
+     * @OA\Response(
+     *          response=404,
+     *          description="Не найдено приглашение со стасусом {Ожидает}",
+     *     )
+     *     )
+     */
     public function declineInvite($id)
     {
         $playerId = \Auth::user()->id;
-        $model = Invite::where('id', '=', $id)->where('player_id', '=', $playerId)->firstOrFail();
+        $model = Invite::where('id', $id)->where('player_id', $playerId)
+            ->where('status', StatusHelper::INVITE_STATUS_NEW)->firstOrFail();
         $model->status = StatusHelper::INVITE_STATUS_DECLINED;
 
         return response()->json([

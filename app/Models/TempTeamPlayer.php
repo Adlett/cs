@@ -27,9 +27,26 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $temp_match_id
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereTempMatchId($value)
+ * @property-read \App\Models\Player|null $player
+ * @property-read \App\Models\TempMatch|null $tempMatch
  * @mixin \Eloquent
  */
 class TempTeamPlayer extends Model
 {
     use HasFactory;
+
+    public function tempMatch()
+    {
+        return $this->hasOne(TempMatch::class, 'id', 'temp_match_id');
+    }
+
+    public function player()
+    {
+        return $this->hasOne(Player::class, 'id', 'player_id');
+    }
+
+    public function team()
+    {
+        return $this->hasOne(TempTeam::class, 'id', 'temp_team_id');
+    }
 }

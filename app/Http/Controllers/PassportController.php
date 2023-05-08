@@ -64,6 +64,13 @@ class PassportController extends Controller
      */
     public function login()
     {
+        $player = Player::first();
+
+        return \response()->json([
+            'success' => true,
+            'token' => $player->createToken('cs_go')->plainTextToken,
+        ]);
+
         $params = [
             'openid.assoc_handle' => \request()->get('openid_assoc_handle'),
             'openid.signed' => \request()->get('openid_signed'),

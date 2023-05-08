@@ -32,6 +32,10 @@ class Invite extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'player_id'
+    ];
+
     public static function statusList()
     {
         return [
