@@ -2,14 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\RemoteMatchHelper;
+use App\Helpers\RemoteServerHelper;
+use App\Helpers\RemoteTeamHelper;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\Match\CreateMatchRequest;
 use App\Http\Requests\Match\FindMatchRequest;
 use App\Http\Responses\FailedResponse;
+use App\Http\Responses\SuccessResponse;
 use App\Models\Matches;
 use App\Models\TempMatch;
 use App\Models\TempTeam;
 use App\Models\TempTeamPlayer;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Request;
 use OpenApi\Annotations as OA;
 
 class MatchesController extends Controller
@@ -70,9 +76,10 @@ class MatchesController extends Controller
      */
     public function store(CreateMatchRequest $request)
     {
-        $model = new Matches();
+        $model = new TempMatch();
 
         $model->fill($request->all());
+        $model->owner_player_id = \Auth::user()->id;
         if (!$model->save()) {
             return ['success' => false];//todo
         }
@@ -239,36 +246,40 @@ class MatchesController extends Controller
      */
     public function find(FindMatchRequest $request)
     {
+        $availableServers = RemoteServerHelper::available();
+        if(empty($availableServers)){
+            return FailedResponse::make('Нет доступных серверов');
+        }
         $currentPlayerId = \Auth::user()->id;
 
-        if(TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::MATCH_STATUS_SEARCH)->exists()){
+        if (TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::MATCH_STATUS_SEARCH)->exists()) {
             return FailedResponse::make('Вы уже ищете игру');
         }
 
-        $searchingMatch = TempMatch::where('status', StatusHelper::MATCH_STATUS_SEARCH)->first();
-        if($searchingMatch){
+        $searchingMatch = TempMatch::where('map_id', $request->get('map_id'))->where('status', StatusHelper::MATCH_STATUS_SEARCH)->first();
+        if ($searchingMatch) {
             $tempTeam1Id = $searchingMatch->temp_team1_id;
             $tempTeam2Id = $searchingMatch->temp_team2_id;
 
 
-            $allPlayers = TempTeamPlayer::whereIn('temp_team_id', [$tempTeam1Id, $tempTeam2Id] )->get();
+            $allPlayers = TempTeamPlayer::whereIn('temp_team_id', [$tempTeam1Id, $tempTeam2Id])->get();
 
 //            return $allPlayers;
 
-            if($allPlayers->count() >=9){
+            if ($allPlayers->count() >= 9) {
                 $this->createMatch($request);
             } else {
                 $team1Count = $team2Count = 0;
-                foreach ($allPlayers as $player){
-                    if($player->temp_team_id == $tempTeam1Id){
+                foreach ($allPlayers as $player) {
+                    if ($player->temp_team_id == $tempTeam1Id) {
                         $team1Count++;
                     } else {
                         $team2Count++;
                     }
                 }
                 $friends = [];
-                if($request->get('friends')){
-                    foreach ($request->get('friends') as $friend){
+                if ($request->get('friends')) {
+                    foreach ($request->get('friends') as $friend) {
                         $friends[] = $friend;
                     }
                 }
@@ -277,7 +288,7 @@ class MatchesController extends Controller
 
                 $currentCount = count($friends) + 1;
 
-                if(($team1Count + $currentCount) <= 5){
+                if (($team1Count + $currentCount) <= 5) {
                     $team1Player = new TempTeamPlayer();
                     $team1Player->player_id = $currentPlayerId;
                     $team1Player->temp_team_id = $tempTeam1Id;
@@ -287,7 +298,7 @@ class MatchesController extends Controller
 
                     $team1Count++;
 
-                    foreach ($friends as $friend){
+                    foreach ($friends as $friend) {
                         $team1Player = new TempTeamPlayer();
                         $team1Player->player_id = $friend;
                         $team1Player->temp_team_id = $tempTeam1Id;
@@ -298,12 +309,22 @@ class MatchesController extends Controller
                         $team1Count++;
                     }
                 } else {
-                    if(($team2Count + $currentCount) <= 5){
-                        if(!$tempTeam2Id){
+                    if (($team2Count + $currentCount) <= 5) {
+                        if (!$tempTeam2Id) {
                             $tempTeam2 = new TempTeam();
+
+                            $remoteTeamId = RemoteTeamHelper::create()['id'];
+                            if(!$remoteTeamId){
+                                Log::error("cannot create remote team");
+                            }
+                            $tempTeam2->remote_id = $remoteTeamId;
+
                             $tempTeam2->save();
 
                             $searchingMatch->temp_team2_id = $tempTeam2->id;
+                            $searchingMatch->save();
+
+                            $searchingMatch->remote_id = RemoteMatchHelper::create($searchingMatch)['id'];
                             $searchingMatch->save();
 
                             $tempTeam2Id = $tempTeam2->id;
@@ -318,7 +339,7 @@ class MatchesController extends Controller
 
                         $team2Count++;
 
-                        foreach ($friends as $friend){
+                        foreach ($friends as $friend) {
                             $team2Player = new TempTeamPlayer();
                             $team2Player->player_id = $friend;
                             $team2Player->temp_team_id = $tempTeam2Id;
@@ -333,12 +354,34 @@ class MatchesController extends Controller
                         //todo shuffle
                     }
                 }
-                if($team1Count + $team2Count == 10){
+                if ($team1Count + $team2Count == 10) {
                     $searchingMatch->status = StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
                     $searchingMatch->save();
 
                     TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->update(['status' => StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME]);
-                    //todo create request for create teams, match (if available server exists)
+
+                    if(!$searchingMatch->server_id){
+
+                        RemoteTeamHelper::delete($searchingMatch->team1->remote_id);
+                        RemoteTeamHelper::delete($searchingMatch->team2->remote_id);
+                        $team1Id = $searchingMatch->temp_team1_id;
+                        $team2Id = $searchingMatch->temp_team2_id;
+
+                        TempTeamPlayer::whereTempMatchId($searchingMatch->id)->delete();
+                        TempTeam::whereIn('id', [$team1Id, $team2Id])->delete();
+
+
+                        RemoteMatchHelper::cancel($searchingMatch->remote_id);
+                        $searchingMatch->delete();
+
+                        return FailedResponse::make('Нет доступных серверов');
+                    } else {
+                        $team1PlayerIds = TempTeamPlayer::where('temp_team_id', $searchingMatch->temp_team1_id)->pluck('player_id')->toArray();
+                        RemoteTeamHelper::addUser($searchingMatch->team1->remote_id, $team1PlayerIds);
+
+                        $team2PlayerIds = TempTeamPlayer::where('temp_team_id', $searchingMatch->temp_team2_id)->pluck('player_id')->toArray();
+                        RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
+                    }
                 }
             }
 
@@ -352,9 +395,16 @@ class MatchesController extends Controller
         ]);
     }
 
-    protected function createMatch($request){
+    protected function createMatch($request)
+    {
         $currentPlayerId = \Auth::user()->id;
         $team1 = new TempTeam();
+
+        $remoteTeamId = RemoteTeamHelper::create()['id'];
+        if(!$remoteTeamId){
+            Log::error("cannot create remote team");
+        }
+        $team1->remote_id = $remoteTeamId;
         $team1->save();
 
         $searchingMatch = new TempMatch();
@@ -369,7 +419,7 @@ class MatchesController extends Controller
         $team1Player->temp_match_id = $searchingMatch->id;
         $team1Player->save();
 
-        foreach ($request->get('friends') as $friend){
+        foreach ($request->get('friends') as $friend) {
 //            dd($friend);
             $team1Player = new TempTeamPlayer();
             $team1Player->player_id = $friend;
@@ -383,7 +433,36 @@ class MatchesController extends Controller
         return $searchingMatch;
     }
 
-    protected function addPlayerToTeam(){
+    public function room(Request $request)
+    {
+        $password = $request->get('password');
+        $matchId = $request->get('match_id');
 
+        $match = TempMatch::findOrFail($matchId);
+
+        if($match->password != $password){
+            return FailedResponse::make('Неверный пароль');
+        }
+
+        return $match;
+    }
+
+    public function dropPlayer(Request $request)
+    {
+        $matchId = $request->get('match_id');
+
+        $match = TempMatch::findOrFail($matchId);
+
+        $currentPlayerId = \Auth::user()->id;
+
+        if($currentPlayerId != $match->owner_player_id){
+            return FailedResponse::make('Вы не являетесь создателем этого матча');
+        }
+
+        $playerId = $request->get('player_id');
+
+        $tempTeam = TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $playerId)->delete();
+
+        return SuccessResponse::make('Игрок удален');
     }
 }

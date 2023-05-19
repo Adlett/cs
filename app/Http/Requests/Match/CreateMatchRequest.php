@@ -17,10 +17,11 @@ class CreateMatchRequest extends FormRequest
             'mode' => 'integer',
             'region_id' => 'integer',
             'format' => 'integer',
-            'ip_address' => 'string|max:30',
-            'status' => 'integer',
-            'team1_id' => 'integer',
-            'team2_id' => 'integer',
+            'password' => 'string',
+//            'ip_address' => 'string|max:30',
+//            'status' => 'integer',
+            'map_id' => 'integer|required',
+            'name' => 'string|max:255'
         ];
     }
 }

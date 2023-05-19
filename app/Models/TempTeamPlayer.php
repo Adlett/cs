@@ -29,6 +29,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereTempMatchId($value)
  * @property-read \App\Models\Player|null $player
  * @property-read \App\Models\TempMatch|null $tempMatch
+ * @property-read \App\Models\TempTeam|null $team
  * @mixin \Eloquent
  */
 class TempTeamPlayer extends Model

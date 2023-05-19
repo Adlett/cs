@@ -15,6 +15,8 @@ class FindMatchRequest extends FormRequest
     {
         return [
             'friends.*' => 'integer',
+            'is_rate' => 'integer',
+            'map_id' => 'integer|required',
         ];
     }
 }
