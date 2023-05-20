@@ -40,8 +40,8 @@ use Illuminate\Database\Eloquent\Model;
  * @OA\Property (
  *      property="ban_or_pick",
  *      type="string",
- *     description="Запрет или голосование ('BAN', 'PICK')",
- *     enum={"BAN", "PICK"}
+ *     description="Запрет или голосование ('ban', 'pick')",
+ *     enum={"ban", "pick"}
  *  ),
  * )
  * @property int $id
@@ -68,5 +68,11 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Vetoe extends Model
 {
+
+    protected $fillable = [
+        'match_id',
+        'ban_or_pick',
+
+    ];
     use HasFactory;
 }

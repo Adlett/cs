@@ -5,14 +5,21 @@ namespace App\Http\Controllers;
 use App\Helpers\RemoteTeamHelper;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\PlayerRequest;
+use App\Http\Resources\FileResource;
+use App\Http\Resources\PlayerListResource;
 use App\Http\Resources\PlayerResource;
 use App\Http\Responses\FailedResponse;
+use App\Http\Responses\SuccessResponse;
+use App\Models\Files;
 use App\Models\Invite;
 use App\Models\Player;
 use App\Models\TempMatch;
 use App\Models\TempTeamPlayer;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Facades\Image;
 use OpenApi\Annotations as OA;
 
 class PlayersController extends Controller
@@ -240,7 +247,7 @@ class PlayersController extends Controller
             ->where('status', '=', StatusHelper::MATCH_STATUS_SEARCH)
             ->first();
 
-        Log::error(RemoteTeamHelper::create($searchMatchPlayer->team));
+//        Log::error(RemoteTeamHelper::create($searchMatchPlayer->team));
 
         $acceptGame = false;
         if ($searchMatchPlayer) {
@@ -431,6 +438,140 @@ class PlayersController extends Controller
 
         return response()->json([
             'success' => $model->save(),
+        ]);
+    }
+
+
+    /**
+     * @OA\Get(
+     *      path="/api/players/available",
+     *      tags={"Игроки"},
+     *      summary="Доступные для приглашения",
+     *      description="Доступные для приглашения",
+     *     security={ {"Bearer": {} }},
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"data":{{"id":1, "nickname":"test nick1", "avatar":"some_url"}, {"id":2, "nickname":"test nick2", "avatar":null}}}, summary="Приглашение успешно отклонено")
+     *          ),
+     *     )
+     *     )
+     */
+    public function availableForGame()
+    {
+        $busyPlayerIds = TempTeamPlayer::whereIn('status', [StatusHelper::TEMP_PLAYER_STATUS_APPROVED])
+            ->pluck('player_id');
+        $list = Player::whereNotIn('id', $busyPlayerIds)->with('avatarModel')->get();
+        return PlayerListResource::collection($list);
+    }
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/images",
+     *      tags={"Изображения"},
+     *      summary="Создание фото",
+     *     security={ {"Bearer": {} }},
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"map_id"},
+     *                 @OA\Property(
+     *                     property="file",
+     *                     type="file",
+     *                     description="изображение"
+     *                 )
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *
+     *      ),
+     *)
+     */
+    public function saveImage(Request $request)
+    {
+        $file = $request->file('file');
+
+        $fileName = $file->hashName();
+
+        Storage::disk('public')->putFileAs(Files::ORIGIN_DIR, $file, $fileName);
+
+        $image = Image::make($file)->resize(null, 100, function ($constraint) {
+            $constraint->aspectRatio();
+        });
+
+        Storage::disk('public')->put(Files::THUMBNAIL_DIR . $fileName, $image->encode());
+
+        $model = new Files();
+        $model->file_name = $fileName;
+        $model->origin_name = $file->getClientOriginalName();
+
+        if ($model->save()) {
+            return SuccessResponse::make(trans('label.store_succeed'))->setData([
+                'data' => FileResource::make($model),
+            ]);
+        } else {
+            return FailedResponse::make(trans('label.error.internal_error'), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/images/delete/{id}",
+     *      tags={"Изображения"},
+     *      summary="Удаление",
+     *     security={ {"Bearer": {} }},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *
+     *      ),
+     *)
+     */
+    public function deleteImage($id)
+    {
+        $model = Files::findOrFail($id);
+
+        $avatarId = \Auth::user()->avatar_id;
+
+        if($avatarId != $id){
+            return FailedResponse::make('Не получилось)');
+        }
+
+        $storageNames = $model->getStorageNames();
+
+        foreach ($storageNames as $name) {
+            Storage::disk('public')->delete([
+                $name . $model->file_name,
+            ]);
+        }
+
+        $model->delete();
+
+        return response()->json([
+            'success' => true,
         ]);
     }
 }

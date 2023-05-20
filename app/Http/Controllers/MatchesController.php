@@ -7,15 +7,19 @@ use App\Helpers\RemoteServerHelper;
 use App\Helpers\RemoteTeamHelper;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\Match\CreateMatchRequest;
+use App\Http\Requests\Match\DropPlayerRequest;
 use App\Http\Requests\Match\FindMatchRequest;
+use App\Http\Resources\MatchInfoResource;
+use App\Http\Resources\MatchListResource;
 use App\Http\Responses\FailedResponse;
-use App\Http\Responses\SuccessResponse;
 use App\Models\Matches;
+use App\Models\Player;
 use App\Models\TempMatch;
 use App\Models\TempTeam;
 use App\Models\TempTeamPlayer;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Request;
 use OpenApi\Annotations as OA;
 
 class MatchesController extends Controller
@@ -45,7 +49,8 @@ class MatchesController extends Controller
      */
     public function index()
     {
-        return Matches::all();
+        $l = TempMatch::where('status', StatusHelper::MATCH_STATUS_CREATED)->get();
+        return MatchListResource::collection($l);
     }
 
 
@@ -54,11 +59,45 @@ class MatchesController extends Controller
      *      path="/api/matches",
      *      tags={"Матчи"},
      *      summary="Создание матча",
+     *     security={ {"Bearer": {} }},
      *      @OA\RequestBody(
      *          @OA\MediaType(
      *             mediaType="application/json",
      *             @OA\Schema(
-     *                 ref="#/components/schemas/Match"
+     *                 required={"map_id"},
+     *                 @OA\Property(
+     *                     property="map_id",
+     *                     type="integer",
+     *                     description="ID карты"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="name",
+     *                     type="string",
+     *                     description="Название"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="format",
+     *                     type="integer",
+     *                     description="Best of"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="mode",
+     *                     type="integer",
+     *                     description="Режим"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="password",
+     *                     type="string",
+     *                     description="Пароль"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="friends",
+     *                     type="array",
+     *                     description="Приглашенные игроки",
+     *                     @OA\Items(
+ *                              type="integer",
+     *                     )
+     *                 ),
      *             )
      *         )
      *      ),
@@ -80,10 +119,50 @@ class MatchesController extends Controller
 
         $model->fill($request->all());
         $model->owner_player_id = \Auth::user()->id;
-        if (!$model->save()) {
-            return ['success' => false];//todo
+        $model->status = StatusHelper::MATCH_STATUS_CREATED;
+
+        $team1 = new TempTeam();
+
+        $remoteTeamId = RemoteTeamHelper::create()['id'];
+        if (!$remoteTeamId) {
+            Log::error("cannot create remote team");
         }
-        return ['success' => true];
+        $team1->remote_id = $remoteTeamId;
+        $team1->save();
+
+        $team2 = new TempTeam();
+
+        $remoteTeam2Id = RemoteTeamHelper::create()['id'];
+        if (!$remoteTeam2Id) {
+            Log::error("cannot create remote team");
+        }
+        $team2->remote_id = $remoteTeam2Id;
+        $team2->save();
+
+        $model->temp_team1_id = $team1->id;
+        $model->temp_team2_id = $team2->id;
+
+        if (!$model->save()) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
+
+        $friends = $request->get('friends', []);
+
+        foreach ($friends as $friend){
+            $teamPlayer = new TempTeamPlayer();
+            $teamPlayer->status = StatusHelper::MATCH_STATUS_CREATED;
+            $teamPlayer->player_id = $friend;
+            $teamPlayer->temp_team_id = $team1->id;
+            $teamPlayer->temp_match_id = $model->id;
+            $teamPlayer->save();
+        }
+
+        return response()->json([
+            'success' => true,
+            'id' => $model->id,
+        ]);
     }
 
     /**
@@ -108,7 +187,7 @@ class MatchesController extends Controller
      *
      *)
      */
-    public function show(Matches $match)
+    public function show(TempMatch $match)
     {
         return $match;
     }
@@ -247,7 +326,7 @@ class MatchesController extends Controller
     public function find(FindMatchRequest $request)
     {
         $availableServers = RemoteServerHelper::available();
-        if(empty($availableServers)){
+        if (empty($availableServers)) {
             return FailedResponse::make('Нет доступных серверов');
         }
         $currentPlayerId = \Auth::user()->id;
@@ -266,7 +345,18 @@ class MatchesController extends Controller
 
 //            return $allPlayers;
 
-            if ($allPlayers->count() >= 9) {
+            $friends = [];
+            if ($request->get('friends')) {
+                foreach ($request->get('friends') as $friend) {
+                    $friends[] = $friend;
+                }
+            }
+
+//                return [$team1Count, $team2Count];
+
+            $currentCount = count($friends) + 1;
+
+            if ($allPlayers->count() + $currentCount >= 10) {
                 $this->createMatch($request);
             } else {
                 $team1Count = $team2Count = 0;
@@ -277,16 +367,6 @@ class MatchesController extends Controller
                         $team2Count++;
                     }
                 }
-                $friends = [];
-                if ($request->get('friends')) {
-                    foreach ($request->get('friends') as $friend) {
-                        $friends[] = $friend;
-                    }
-                }
-
-//                return [$team1Count, $team2Count];
-
-                $currentCount = count($friends) + 1;
 
                 if (($team1Count + $currentCount) <= 5) {
                     $team1Player = new TempTeamPlayer();
@@ -314,7 +394,7 @@ class MatchesController extends Controller
                             $tempTeam2 = new TempTeam();
 
                             $remoteTeamId = RemoteTeamHelper::create()['id'];
-                            if(!$remoteTeamId){
+                            if (!$remoteTeamId) {
                                 Log::error("cannot create remote team");
                             }
                             $tempTeam2->remote_id = $remoteTeamId;
@@ -360,7 +440,7 @@ class MatchesController extends Controller
 
                     TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->update(['status' => StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME]);
 
-                    if(!$searchingMatch->server_id){
+                    if (!$searchingMatch->server_id) {
 
                         RemoteTeamHelper::delete($searchingMatch->team1->remote_id);
                         RemoteTeamHelper::delete($searchingMatch->team2->remote_id);
@@ -377,9 +457,13 @@ class MatchesController extends Controller
                         return FailedResponse::make('Нет доступных серверов');
                     } else {
                         $team1PlayerIds = TempTeamPlayer::where('temp_team_id', $searchingMatch->temp_team1_id)->pluck('player_id')->toArray();
+                        $captain1Id = Player::whereIn('id', $team1PlayerIds)->orderBy('rating', 'desc')->value('id');
+                        TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->where('player_id', $captain1Id)->update(['is_captain' => 1]);
                         RemoteTeamHelper::addUser($searchingMatch->team1->remote_id, $team1PlayerIds);
 
                         $team2PlayerIds = TempTeamPlayer::where('temp_team_id', $searchingMatch->temp_team2_id)->pluck('player_id')->toArray();
+                        $captain2Id = Player::whereIn('id', $team2PlayerIds)->orderBy('rating', 'desc')->value('id');
+                        TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->where('player_id', $captain2Id)->update(['is_captain' => 1]);
                         RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
                     }
                 }
@@ -401,7 +485,7 @@ class MatchesController extends Controller
         $team1 = new TempTeam();
 
         $remoteTeamId = RemoteTeamHelper::create()['id'];
-        if(!$remoteTeamId){
+        if (!$remoteTeamId) {
             Log::error("cannot create remote team");
         }
         $team1->remote_id = $remoteTeamId;
@@ -410,6 +494,7 @@ class MatchesController extends Controller
         $searchingMatch = new TempMatch();
         $searchingMatch->status = StatusHelper::MATCH_STATUS_SEARCH;
         $searchingMatch->temp_team1_id = $team1->id;
+        $searchingMatch->map_id = $request->get('map_id');
         $searchingMatch->save();
 
         $team1Player = new TempTeamPlayer();
@@ -420,7 +505,6 @@ class MatchesController extends Controller
         $team1Player->save();
 
         foreach ($request->get('friends') as $friend) {
-//            dd($friend);
             $team1Player = new TempTeamPlayer();
             $team1Player->player_id = $friend;
             $team1Player->administrator_id = $currentPlayerId;
@@ -433,6 +517,227 @@ class MatchesController extends Controller
         return $searchingMatch;
     }
 
+    /**
+     * @OA\Post(
+     *      path="/api/matches/room",
+     *      tags={"Матчи"},
+     *      summary="Комната матча",
+     *      description="Комната матча, тут есть информация касательно самого матча, список игроков и принадлежность к команде, карты с информацией о голосовании и информация, говорящая может ли данный пользователь проголосовать в данный момент",
+     *     security={ {"Bearer": {} }},
+     *
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"match_id"},
+     *                 @OA\Property(
+     *                     property="match_id",
+     *                     type="integer",
+     *                     description="ID матча"
+     *                 ),
+     *                  @OA\Property(
+     *                     property="password",
+     *                     type="integer",
+     *                     description="Пароль матча, обязателен если установлен пароль и игрок ранее не вводил его"
+     *                 ),
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={
+    "data": {
+    "info": {
+    "mode": 10,
+    "format": 1,
+    "name": null,
+    "ip": null,
+    "port": null,
+    "ping": 175
+    },
+    "team1": {
+    {
+    "player_id": 2,
+    "nickname": "Super D",
+    "avatar": "url"
+    },
+    {
+    "player_id": 3,
+    "nickname": "1212",
+    "avatar": "url"
+    },
+    {
+    "player_id": 4,
+    "nickname": "11123",
+    "avatar": "url"
+    }
+    },
+    "team2": {
+    {
+    "player_id": 2,
+    "nickname": "Super D",
+    "avatar": "url"
+    },
+    {
+    "player_id": 3,
+    "nickname": "1212",
+    "avatar": "url"
+    },
+    {
+    "player_id": 4,
+    "nickname": "11123",
+    "avatar": "url"
+    }
+    },
+    "maps": {
+    {
+    "name": "de_inferno",
+    "display_name": "Inferno",
+    "veto": null
+    },
+    {
+    "name": "de_ancient",
+    "display_name": "Ancient",
+    "veto": null
+    },
+    {
+    "name": "de_mirage",
+    "display_name": "Mirage",
+    "veto": null
+    },
+    {
+    "name": "de_nuke",
+    "display_name": "Nuke",
+    "veto": "ban"
+    },
+    {
+    "name": "de_overpass",
+    "display_name": "Overpass",
+    "veto": "pick"
+    },
+    {
+    "name": "de_dust2",
+    "display_name": "Dust II",
+    "veto": null
+    },
+    {
+    "name": "de_vertigo",
+    "display_name": "Vertigo",
+    "veto": null
+    }
+    }
+    }
+    }, summary="Не может голосовать"),
+    @OA\Examples(example="Может голосовать", value={
+    "data": {
+    "info": {
+    "mode": 10,
+    "format": 1,
+    "name": null,
+    "ip": null,
+    "port": null,
+    "ping": 175
+    },
+    "team1": {
+    {
+    "player_id": 2,
+    "nickname": "Super D",
+    "avatar": "url"
+    },
+    {
+    "player_id": 3,
+    "nickname": "1212",
+    "avatar": "url"
+    },
+    {
+    "player_id": 4,
+    "nickname": "11123",
+    "avatar": "url"
+    }
+    },
+    "team2": {
+    {
+    "player_id": 2,
+    "nickname": "Super D",
+    "avatar": "url"
+    },
+    {
+    "player_id": 3,
+    "nickname": "1212",
+    "avatar": "url"
+    },
+    {
+    "player_id": 4,
+    "nickname": "11123",
+    "avatar": "url"
+    }
+    },
+    "maps": {
+    {
+    "name": "de_inferno",
+    "display_name": "Inferno",
+    "veto": null
+    },
+    {
+    "name": "de_ancient",
+    "display_name": "Ancient",
+    "veto": null
+    },
+    {
+    "name": "de_mirage",
+    "display_name": "Mirage",
+    "veto": null
+    },
+    {
+    "name": "de_nuke",
+    "display_name": "Nuke",
+    "veto": "ban"
+    },
+    {
+    "name": "de_overpass",
+    "display_name": "Overpass",
+    "veto": "pick"
+    },
+    {
+    "name": "de_dust2",
+    "display_name": "Dust II",
+    "veto": null
+    },
+    {
+    "name": "de_vertigo",
+    "display_name": "Vertigo",
+    "veto": null
+    }
+    },
+    "veto": {
+    "player_id": 1,
+    "type":"ban"
+    }
+    }
+    }, summary="Может голосовать")
+     *          ),
+     *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Не успешно",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Не прошел валидацию", value={"alert": {"message": "Неверный пароль"},
+    "errors": {}}, summary="Неверный пароль"
+     *              )
+     *          ),
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Не найден матч",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Нет такого матча", value={"error":"Not found"}, summary="Нет матча"),
+     *          ),
+     *     )
+     *
+     *     )
+     */
     public function room(Request $request)
     {
         $password = $request->get('password');
@@ -440,14 +745,70 @@ class MatchesController extends Controller
 
         $match = TempMatch::findOrFail($matchId);
 
-        if($match->password != $password){
+        $currentPlayerId = Auth::user()->id;
+
+        $playerExists = TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $currentPlayerId)->exists();
+
+        if (!$playerExists && $match->password && $match->password != $password) {
             return FailedResponse::make('Неверный пароль');
         }
 
-        return $match;
+        return MatchInfoResource::make($match);
     }
 
-    public function dropPlayer(Request $request)
+    /**
+     * @OA\Post(
+     *      path="/api/matches/drop-player",
+     *      tags={"Матчи"},
+     *      summary="Выгнать игрока",
+     *      description="Выгнать игрока",
+     *     security={ {"Bearer": {} }},
+     *
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"match_id", "player_id"},
+     *                 @OA\Property(
+     *                     property="match_id",
+     *                     type="integer",
+     *                     description="ID матча"
+     *                 ),
+     *                  @OA\Property(
+     *                     property="player_id",
+     *                     type="integer",
+     *                     description="ID игрока"
+     *                 ),
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="успешно")
+     *          ),
+     *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Не успешно",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Не прошел валидацию", value={"alert": {"message": "Вы не являетесь создателем этого матча"},
+    "errors": {}}, summary="Вы не являетесь создателем этого матча"
+     *              )
+     *          ),
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Не найден матч",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Нет такого матча", value={"error":"Not found"}, summary="Нет матча"),
+     *          ),
+     *     )
+     *
+     *     )
+     */
+    public function dropPlayer(DropPlayerRequest $request)
     {
         $matchId = $request->get('match_id');
 
@@ -455,14 +816,145 @@ class MatchesController extends Controller
 
         $currentPlayerId = \Auth::user()->id;
 
-        if($currentPlayerId != $match->owner_player_id){
+        if ($currentPlayerId != $match->owner_player_id) {
             return FailedResponse::make('Вы не являетесь создателем этого матча');
         }
 
         $playerId = $request->get('player_id');
 
-        $tempTeam = TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $playerId)->delete();
+        TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $playerId)->delete();
 
-        return SuccessResponse::make('Игрок удален');
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+    /**
+     * @OA\Post(
+     *      path="/api/matches/turn-side",
+     *      tags={"Матчи"},
+     *      summary="Выход из матча",
+     *      description="Выход из матча",
+     *     security={ {"Bearer": {} }},
+     *
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"match_id", "team_type"},
+     *                 @OA\Property(
+     *                     property="match_id",
+     *                     type="integer",
+     *                     description="ID матча"
+     *                 ),
+     *                  @OA\Property(
+     *                     property="team_type",
+     *                     type="string",
+     *                     enum={"team1", "team2"},
+     *                     description="Какая команда"
+     *                 ),
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="успешно")
+     *          ),
+     *      ),
+     *     @OA\Response(
+     *          response=422,
+     *          description="Не успешно",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Не прошел валидацию", value={"alert": {"message": "Неверное значение team_type"},
+    "errors": {}}, summary="Неверное значение team_type"),
+     *              @OA\Examples(example="Неудачно", value={"alert": {"message": "Все места уже заняты"},
+    "errors": {}}, summary="Нет мест")
+     *          ),
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Не найден матч",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Нет такого матча", value={"error":"Not found"}, summary="Нет матча"),
+     *          ),
+     *     )
+     *
+     *     )
+     */
+    public function turnSide(Request $request)
+    {
+        $currentPlayerId = Auth::user()->id;
+        $side = $request->get('team_type');
+        $matchId = $request->get('match_id');
+
+        $match = TempMatch::findOrFail($matchId);
+
+        if ($side != 'team1' && $side != 'team2') {
+            return FailedResponse::make('Неверное значение team_type');
+        }
+        if ($side == 'team1') {
+            $teamId = $match->temp_team1_id;
+        } else {
+            $teamId = $match->temp_team2_id;
+        }
+
+        if (TempTeamPlayer::where('temp_match_id', $matchId)->where('temp_team_id', $teamId)->count() >= 5) {
+            return FailedResponse::make('Все места уже заняты');
+        }
+
+        $teamPlayer = new TempTeamPlayer();
+        $teamPlayer->player_id = $currentPlayerId;
+        $teamPlayer->temp_team_id = $teamId;
+        $teamPlayer->temp_match_id = $matchId;
+        $teamPlayer->save();
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/matches/exit-room",
+     *      tags={"Матчи"},
+     *      summary="Выход из матча",
+     *      description="Выход из матча",
+     *     security={ {"Bearer": {} }},
+     *
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                  required={"match_id"},
+     *     @OA\Property(
+     *      property="match_id",
+     *      type="integer",
+     *     description="ID матча"
+     *  ),
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="успешно")
+     *          ),
+     *     )
+     *     )
+     */
+    public function exitRoom(Request $request)
+    {
+        $currentPlayerId = Auth::user()->id;
+        $matchId = $request->get('match_id');
+
+        TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $currentPlayerId)->delete();
+
+        return response()->json([
+            'success' => true,
+        ]);
     }
 }

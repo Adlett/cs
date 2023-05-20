@@ -19,9 +19,11 @@ class RemoteMatchHelper
             throw new InvalidArgumentException('available servers not found');
         }
 
+        $serverInfo = $availableServers[0];
+
         $array = [
             "match_id" => 11,
-            "server_id" => $availableServers[0]['id'],
+            "server_id" => $serverInfo['id'],
             "name" => "test match11 " . 11,
             "team1_id" => $match->team1->remote_id ?? null,
             "team2_id" => $match->team2->remote_id ?? null,
@@ -63,6 +65,9 @@ class RemoteMatchHelper
 
         $remoteId = null;
         if ($success) {
+            $match->server_ip = $serverInfo['ip_string'];
+            $match->server_port = $serverInfo['port'];
+            $match->server_id = $serverInfo['id'];
             $remoteId = $createTeamResult->json('id');
         }
 

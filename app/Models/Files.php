@@ -29,5 +29,16 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Files extends Model
 {
+    const THUMBNAIL_DIR = 'thumbnails/';
+    const ORIGIN_DIR = 'images/';
+
     use HasFactory;
+
+    public function getStorageNames()
+    {
+        return [
+            'origin' => self::ORIGIN_DIR,
+            'thumbnail' => self::THUMBNAIL_DIR,
+        ];
+    }
 }

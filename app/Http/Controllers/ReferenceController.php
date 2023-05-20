@@ -6,6 +6,7 @@ use App\Http\Resources\ReferenceResource;
 use App\Models\City;
 use App\Models\Country;
 use App\Models\Invite;
+use App\Models\Map;
 use App\Models\Player;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
@@ -104,29 +105,8 @@ class ReferenceController extends Controller
      */
     public function maps()
     {
-        $userApi = env('SERVER_USER_API');
+        $maps = Map::all();
 
-        $url = 'https://api.igl.kz/api/maps';
-
-        $playerstats = Http::withHeaders([
-            'user-api' => $userApi,
-        ])->get($url);
-
-//        return $playerstats;
-
-        $maps = new Collection();
-        if($playerstats->status() == 200){
-            $maps = $playerstats->json('maplist');
-
-            array_walk($maps, function(&$item){
-                $item = [
-                    'id' => $item['id'],
-                    'name' => $item['map_display_name'],
-                ];
-            });
-        }
-
-        return $maps;
         return ReferenceResource::collection($maps);
     }
 

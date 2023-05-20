@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Vetoe\CreateVetoeRequest;
+use App\Http\Responses\FailedResponse;
+use App\Models\TempMatch;
+use App\Models\TempTeamPlayer;
 use App\Models\Vetoe;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class VetoesController extends Controller
 {
@@ -73,10 +76,57 @@ class VetoesController extends Controller
      */
     public function store(CreateVetoeRequest $request)
     {
+        $currentPlayerId = Auth::user()->id;
+
+        $matchId = $request->get('match_id');
+
+        $teamPlayerModel = TempTeamPlayer::where('player_id', $currentPlayerId)->where('is_captain', 1)
+            ->where('temp_match_id', $matchId);
+        if (!$teamPlayerModel) {
+            return FailedResponse::make('Вы не можете голосовать');
+        }
+
+        $match = TempMatch::findOrFail($matchId);
+        $vetoes = Vetoe::where('match_id', $matchId)->orderBy('id', 'desc')->get();
+
+        $teamType = $teamPlayerModel->temp_team_id == $match->temp_team1_id ? 'team1' : 'team2';
+        $currentTeamId = $teamPlayerModel->temp_team_id;
+
+
+        $vetoesCount = $vetoes->count();
+        if ($vetoesCount < 6 && (($vetoesCount == 0 && $teamType == 'team1') || $vetoes->first()->team_id != $currentTeamId)) {
+            if ($match->format == TempMatch::FORMAT_BEST_OF_5) {
+                if ($vetoesCount > 1) {
+                    $pickType = 'pick';
+                } else {
+                    $pickType = 'ban';
+                }
+            } else {
+                if ($vetoesCount < 2) {
+                    $pickType = 'ban';
+                } elseif ($vetoesCount < 4) {
+                    $pickType = 'pick';
+                } else {
+                    $pickType = 'ban';
+                }
+            }
+
+        } else {
+            return FailedResponse::make('Сейчас не ваша очередь');
+        }
+
+        if ($request->get('ban_or_pick') != $pickType) {
+            return FailedResponse::make('Неверный голос, ожидается: ' . $pickType);
+        }
+
+
         $model = new Vetoe();
         $model->fill($request->all());
 
-        if(!$model->save()){
+        $model->team_id = $currentTeamId;
+        $model->player_id = $currentPlayerId;
+
+        if (!$model->save()) {
             return ['success' => false];//todo
         }
         return ['success' => true];

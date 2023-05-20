@@ -46,6 +46,11 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('matches/find', [\App\Http\Controllers\MatchesController::class, 'find']);
     Route::post('players/accept-invite/{id}', [\App\Http\Controllers\PlayersController::class, 'acceptInvite']);
     Route::post('players/decline-invite/{id}', [\App\Http\Controllers\PlayersController::class, 'declineInvite']);
+    Route::post('matches/room', [\App\Http\Controllers\MatchesController::class, 'room']);
+    Route::post('matches/exit-room', [\App\Http\Controllers\MatchesController::class, 'exitRoom']);
+    Route::get('players/available', [\App\Http\Controllers\PlayersController::class, 'availableForGame']);
+    Route::post('matches/turn-side', [\App\Http\Controllers\MatchesController::class, 'turnSide']);
+    Route::post('matches/drop-player', [\App\Http\Controllers\MatchesController::class, 'dropPlayer']);
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });

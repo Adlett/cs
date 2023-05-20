@@ -30,6 +30,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property-read \App\Models\Player|null $player
  * @property-read \App\Models\TempMatch|null $tempMatch
  * @property-read \App\Models\TempTeam|null $team
+ * @property int $is_captain
+ * @method static \Illuminate\Database\Eloquent\Builder|TempTeamPlayer whereIsCaptain($value)
  * @mixin \Eloquent
  */
 class TempTeamPlayer extends Model

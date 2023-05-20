@@ -127,7 +127,39 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/Match"
+                                "required": [
+                                    "map_id"
+                                ],
+                                "properties": {
+                                    "map_id": {
+                                        "description": "ID карты",
+                                        "type": "integer"
+                                    },
+                                    "name": {
+                                        "description": "Название",
+                                        "type": "string"
+                                    },
+                                    "format": {
+                                        "description": "Best of",
+                                        "type": "integer"
+                                    },
+                                    "mode": {
+                                        "description": "Режим",
+                                        "type": "integer"
+                                    },
+                                    "password": {
+                                        "description": "Пароль",
+                                        "type": "string"
+                                    },
+                                    "friends": {
+                                        "description": "Приглашенные игроки",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "type": "object"
                             }
                         }
                     }
@@ -148,7 +180,12 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
             }
         },
         "/api/matches/{id}": {
@@ -319,6 +356,512 @@
                                 "examples": {
                                     "result": {
                                         "summary": "An result object.",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/matches/room": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Комната матча",
+                "description": "Комната матча, тут есть информация касательно самого матча, список игроков и принадлежность к команде, карты с информацией о голосовании и информация, говорящая может ли данный пользователь проголосовать в данный момент",
+                "operationId": "5729d1394e8fd6d569d5fb82abaf9a91",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "match_id"
+                                ],
+                                "properties": {
+                                    "match_id": {
+                                        "description": "ID матча",
+                                        "type": "integer"
+                                    },
+                                    "password": {
+                                        "description": "Пароль матча, обязателен если установлен пароль и игрок ранее не вводил его",
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Не может голосовать",
+                                        "value": {
+                                            "data": {
+                                                "info": {
+                                                    "mode": 10,
+                                                    "format": 1,
+                                                    "name": null,
+                                                    "ip": null,
+                                                    "port": null,
+                                                    "ping": 175
+                                                },
+                                                "team1": [
+                                                    {
+                                                        "player_id": 2,
+                                                        "nickname": "Super D",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 3,
+                                                        "nickname": "1212",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 4,
+                                                        "nickname": "11123",
+                                                        "avatar": "url"
+                                                    }
+                                                ],
+                                                "team2": [
+                                                    {
+                                                        "player_id": 2,
+                                                        "nickname": "Super D",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 3,
+                                                        "nickname": "1212",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 4,
+                                                        "nickname": "11123",
+                                                        "avatar": "url"
+                                                    }
+                                                ],
+                                                "maps": [
+                                                    {
+                                                        "name": "de_inferno",
+                                                        "display_name": "Inferno",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_ancient",
+                                                        "display_name": "Ancient",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_mirage",
+                                                        "display_name": "Mirage",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_nuke",
+                                                        "display_name": "Nuke",
+                                                        "veto": "ban"
+                                                    },
+                                                    {
+                                                        "name": "de_overpass",
+                                                        "display_name": "Overpass",
+                                                        "veto": "pick"
+                                                    },
+                                                    {
+                                                        "name": "de_dust2",
+                                                        "display_name": "Dust II",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_vertigo",
+                                                        "display_name": "Vertigo",
+                                                        "veto": null
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "Может голосовать": {
+                                        "summary": "Может голосовать",
+                                        "value": {
+                                            "data": {
+                                                "info": {
+                                                    "mode": 10,
+                                                    "format": 1,
+                                                    "name": null,
+                                                    "ip": null,
+                                                    "port": null,
+                                                    "ping": 175
+                                                },
+                                                "team1": [
+                                                    {
+                                                        "player_id": 2,
+                                                        "nickname": "Super D",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 3,
+                                                        "nickname": "1212",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 4,
+                                                        "nickname": "11123",
+                                                        "avatar": "url"
+                                                    }
+                                                ],
+                                                "team2": [
+                                                    {
+                                                        "player_id": 2,
+                                                        "nickname": "Super D",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 3,
+                                                        "nickname": "1212",
+                                                        "avatar": "url"
+                                                    },
+                                                    {
+                                                        "player_id": 4,
+                                                        "nickname": "11123",
+                                                        "avatar": "url"
+                                                    }
+                                                ],
+                                                "maps": [
+                                                    {
+                                                        "name": "de_inferno",
+                                                        "display_name": "Inferno",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_ancient",
+                                                        "display_name": "Ancient",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_mirage",
+                                                        "display_name": "Mirage",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_nuke",
+                                                        "display_name": "Nuke",
+                                                        "veto": "ban"
+                                                    },
+                                                    {
+                                                        "name": "de_overpass",
+                                                        "display_name": "Overpass",
+                                                        "veto": "pick"
+                                                    },
+                                                    {
+                                                        "name": "de_dust2",
+                                                        "display_name": "Dust II",
+                                                        "veto": null
+                                                    },
+                                                    {
+                                                        "name": "de_vertigo",
+                                                        "display_name": "Vertigo",
+                                                        "veto": null
+                                                    }
+                                                ],
+                                                "veto": {
+                                                    "player_id": 1,
+                                                    "type": "ban"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Не успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Не прошел валидацию": {
+                                        "summary": "Неверный пароль",
+                                        "value": {
+                                            "alert": {
+                                                "message": "Неверный пароль"
+                                            },
+                                            "errors": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найден матч",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Нет такого матча": {
+                                        "summary": "Нет матча",
+                                        "value": {
+                                            "error": "Not found"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/matches/drop-player": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Выгнать игрока",
+                "description": "Выгнать игрока",
+                "operationId": "2eae56e33d76747c4286fe83d80edcef",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "match_id",
+                                    "player_id"
+                                ],
+                                "properties": {
+                                    "match_id": {
+                                        "description": "ID матча",
+                                        "type": "integer"
+                                    },
+                                    "player_id": {
+                                        "description": "ID игрока",
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "успешно",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Не успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Не прошел валидацию": {
+                                        "summary": "Вы не являетесь создателем этого матча",
+                                        "value": {
+                                            "alert": {
+                                                "message": "Вы не являетесь создателем этого матча"
+                                            },
+                                            "errors": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найден матч",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Нет такого матча": {
+                                        "summary": "Нет матча",
+                                        "value": {
+                                            "error": "Not found"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/matches/turn-side": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Выход из матча",
+                "description": "Выход из матча",
+                "operationId": "3fc1f59c306f6634f242f9516ca7ec6f",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "match_id",
+                                    "team_type"
+                                ],
+                                "properties": {
+                                    "match_id": {
+                                        "description": "ID матча",
+                                        "type": "integer"
+                                    },
+                                    "team_type": {
+                                        "description": "Какая команда",
+                                        "type": "string",
+                                        "enum": [
+                                            "team1",
+                                            "team2"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "успешно",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Не успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Не прошел валидацию": {
+                                        "summary": "Неверное значение team_type",
+                                        "value": {
+                                            "alert": {
+                                                "message": "Неверное значение team_type"
+                                            },
+                                            "errors": []
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Нет мест",
+                                        "value": {
+                                            "alert": {
+                                                "message": "Все места уже заняты"
+                                            },
+                                            "errors": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найден матч",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Нет такого матча": {
+                                        "summary": "Нет матча",
+                                        "value": {
+                                            "error": "Not found"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/matches/exit-room": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Выход из матча",
+                "description": "Выход из матча",
+                "operationId": "f9508be90799273c83fc8488fe4eaaa2",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "match_id"
+                                ],
+                                "properties": {
+                                    "match_id": {
+                                        "description": "ID матча",
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "успешно",
                                         "value": {
                                             "success": true
                                         }
@@ -802,6 +1345,137 @@
                     },
                     "404": {
                         "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/players/available": {
+            "get": {
+                "tags": [
+                    "Игроки"
+                ],
+                "summary": "Доступные для приглашения",
+                "description": "Доступные для приглашения",
+                "operationId": "e7c720ee0281b485b2f5044dc15d1f7d",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "data": [
+                                                {
+                                                    "id": 1,
+                                                    "nickname": "test nick1",
+                                                    "avatar": "some_url"
+                                                },
+                                                {
+                                                    "id": 2,
+                                                    "nickname": "test nick2",
+                                                    "avatar": null
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/images": {
+            "post": {
+                "tags": [
+                    "Изображения"
+                ],
+                "summary": "Создание фото",
+                "operationId": "7fd3a9d7cda20e9480205f829ccca470",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "map_id"
+                                ],
+                                "properties": {
+                                    "file": {
+                                        "description": "изображение",
+                                        "type": "file"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/images/delete/{id}": {
+            "post": {
+                "tags": [
+                    "Изображения"
+                ],
+                "summary": "Удаление",
+                "operationId": "aaab489e52d49f79105f6e5d8693a8d6",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
                     }
                 },
                 "security": [
@@ -1883,11 +2557,11 @@
                         "type": "string"
                     },
                     "ban_or_pick": {
-                        "description": "Запрет или голосование ('BAN', 'PICK')",
+                        "description": "Запрет или голосование ('ban', 'pick')",
                         "type": "string",
                         "enum": [
-                            "BAN",
-                            "PICK"
+                            "ban",
+                            "pick"
                         ]
                     }
                 },

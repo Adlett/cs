@@ -26,9 +26,9 @@ class CreateVetoeRequest extends FormRequest
         return [
             'team_id' => 'integer',
             'player_id' => 'integer',
-            'match_id' => 'integer',
-            'map' => 'string|max:100',
-            'ban_or_pick' => 'string',
+            'match_id' => 'integer|required',
+            'map' => 'string|max:100|required',
+            'ban_or_pick' => 'string|required',
         ];
     }
 }

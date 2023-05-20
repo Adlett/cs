@@ -5,16 +5,17 @@
     "keywords": ["framework", "laravel"],
     "license": "MIT",
     "require": {
-        "php": "^8.0.2",
+        "php": "^8.1",
         "darkaonline/l5-swagger": "^8.5",
+        "encore/laravel-admin": "^1.8",
         "guzzlehttp/guzzle": "^7.2",
+        "intervention/image": "^2.7",
         "laravel/framework": "^9.19",
         "laravel/passport": "^11.8",
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
         "mezatsong/laravel-swagger-docs": "^1.2",
-        "zircote/swagger-php": "^4.7",
-        "encore/laravel-admin": "^1.8"
+        "zircote/swagger-php": "^4.7"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.8",

@@ -41,12 +41,25 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|TempMatch whereRemoteId($value)
  * @property-read \App\Models\TempTeam|null $team1
  * @property-read \App\Models\TempTeam|null $team2
+ * @property-read \App\Models\Player|null $ownerPlayer
  * @property int|null $server_id
  * @method static \Illuminate\Database\Eloquent\Builder|TempMatch whereServerId($value)
+ * @property string|null $server_ip
+ * @property string|null $server_port
+ * @method static \Illuminate\Database\Eloquent\Builder|TempMatch whereServerIp($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|TempMatch whereServerPort($value)
  * @mixin \Eloquent
  */
 class TempMatch extends Model
 {
+
+    protected $fillable = [
+        'name',
+        'mode',
+        'format',
+        'password',
+        'is_rate',
+    ];
 
     const FORMAT_BEST_OF_1 = 1;
     const FORMAT_BEST_OF_3 = 3;
@@ -66,5 +79,10 @@ class TempMatch extends Model
     public function team2()
     {
         return $this->hasOne(TempTeam::class, 'id', 'temp_team2_id');
+    }
+
+    public function ownerPlayer()
+    {
+        return $this->hasOne(Player::class, 'id', 'owner_player_id');
     }
 }

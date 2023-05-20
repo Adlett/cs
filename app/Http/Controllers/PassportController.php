@@ -64,12 +64,12 @@ class PassportController extends Controller
      */
     public function login()
     {
-        $player = Player::first();
-
-        return \response()->json([
-            'success' => true,
-            'token' => $player->createToken('cs_go')->plainTextToken,
-        ]);
+//        $player = Player::first();
+//
+//        return \response()->json([
+//            'success' => true,
+//            'token' => $player->createToken('cs_go')->plainTextToken,
+//        ]);
 
         $params = [
             'openid.assoc_handle' => \request()->get('openid_assoc_handle'),
@@ -78,10 +78,10 @@ class PassportController extends Controller
             'openid.ns' => 'http://specs.openid.net/auth/2.0',
             'openid.mode' => 'check_authentication',
         ];
-        Log::error($params);
-        Log::error(\request()->query());
-        Log::error(\request()->all());
-        Log::error(\request()->getQueryString());
+//        Log::error($params);
+//        Log::error(\request()->query());
+//        Log::error(\request()->all());
+//        Log::error(\request()->getQueryString());
 
         $signed = explode(',', \request()->get('openid_signed'));
 
