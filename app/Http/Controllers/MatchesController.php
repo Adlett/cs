@@ -833,8 +833,8 @@ class MatchesController extends Controller
      * @OA\Post(
      *      path="/api/matches/turn-side",
      *      tags={"Матчи"},
-     *      summary="Выход из матча",
-     *      description="Выход из матча",
+     *      summary="Выбор команды при входе в комнату",
+     *      description="Выбор команды при входе в комнату",
      *     security={ {"Bearer": {} }},
      *
      *      @OA\RequestBody(

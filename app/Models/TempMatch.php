@@ -85,4 +85,22 @@ class TempMatch extends Model
     {
         return $this->hasOne(Player::class, 'id', 'owner_player_id');
     }
+
+    public static function formatList()
+    {
+        return [
+            self::FORMAT_BEST_OF_1 => 1,
+            self::FORMAT_BEST_OF_3 => 3,
+            self::FORMAT_BEST_OF_5 => 5,
+        ];
+    }
+
+    public static function modeList()
+    {
+        return [
+            self::MODE_1_VS_1 => '1 VS 1',
+            self::MODE_3_VS_3 => '3 VS 3',
+            self::MODE_5_VS_5 => '5 VS 5',
+        ];
+    }
 }

@@ -8,6 +8,7 @@ use App\Models\Country;
 use App\Models\Invite;
 use App\Models\Map;
 use App\Models\Player;
+use App\Models\TempMatch;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 
@@ -130,6 +131,60 @@ class ReferenceController extends Controller
     {
         $collection = new Collection();
         $items = Invite::statusList();
+        foreach ($items as $id => $item) {
+            $collection->push((object)['id' => $id, 'name' => $item]);
+        }
+
+        return ReferenceResource::collection($collection);
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/refs/mode",
+     *      tags={"Справочники"},
+     *      summary="Список режимов",
+     *      description="Список режимов",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"data":{{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}}, summary="An result object."),
+     *          )
+     *     )
+     *     )
+     */
+    public function mode()
+    {
+        $collection = new Collection();
+        $items = TempMatch::modeList();
+        foreach ($items as $id => $item) {
+            $collection->push((object)['id' => $id, 'name' => $item]);
+        }
+
+        return ReferenceResource::collection($collection);
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/refs/format",
+     *      tags={"Справочники"},
+     *      summary="Список Best of",
+     *      description="Список Best of",
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="result", value={"data":{{"id":1,"name":"name1"}, {"id":2,"name":"name2"}}}, summary="An result object."),
+     *          )
+     *     )
+     *     )
+     */
+    public function format()
+    {
+        $collection = new Collection();
+        $items = TempMatch::formatList();
         foreach ($items as $id => $item) {
             $collection->push((object)['id' => $id, 'name' => $item]);
         }

@@ -728,8 +728,8 @@
                 "tags": [
                     "Матчи"
                 ],
-                "summary": "Выход из матча",
-                "description": "Выход из матча",
+                "summary": "Выбор команды при входе в комнату",
+                "description": "Выбор команды при входе в комнату",
                 "operationId": "3fc1f59c306f6634f242f9516ca7ec6f",
                 "requestBody": {
                     "content": {
@@ -1641,6 +1641,80 @@
                 "summary": "Список статусов приглашения",
                 "description": "Список статусов приглашения",
                 "operationId": "3db1bdbac19a4337ce1cd2f8a8ad6465",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "data": [
+                                                {
+                                                    "id": 1,
+                                                    "name": "name1"
+                                                },
+                                                {
+                                                    "id": 2,
+                                                    "name": "name2"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/refs/mode": {
+            "get": {
+                "tags": [
+                    "Справочники"
+                ],
+                "summary": "Список режимов",
+                "description": "Список режимов",
+                "operationId": "ad5ec4469e3f8ade047f0c105cabc7a6",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "data": [
+                                                {
+                                                    "id": 1,
+                                                    "name": "name1"
+                                                },
+                                                {
+                                                    "id": 2,
+                                                    "name": "name2"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/refs/format": {
+            "get": {
+                "tags": [
+                    "Справочники"
+                ],
+                "summary": "Список Best of",
+                "description": "Список Best of",
+                "operationId": "466fe2a04a9cb79c316185f98a622499",
                 "responses": {
                     "200": {
                         "description": "Success",

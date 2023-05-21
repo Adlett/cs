@@ -12,5 +12,10 @@ Route::group([
 ], function (Router $router) {
 
     $router->get('/', 'HomeController@index')->name('home');
+    $router->resource('/countries', 'CountryController');
+    $router->resource('/cities', 'CityController');
+    $router->get('/matches', 'MatchController@index');
+    $router->get('/matches/create', 'MatchController@create');
+    $router->post('/matches', 'MatchController@store');
 
 });
