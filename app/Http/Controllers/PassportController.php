@@ -10,6 +10,7 @@ use App\Http\Resources\PlayerResource;
 use App\Http\Resources\UserResource;
 use App\Http\Responses\FailedResponse;
 use App\Http\Responses\SuccessResponse;
+use App\Models\Files;
 use App\Models\Player;
 use App\Models\Profile;
 use App\Models\User;
@@ -28,6 +29,7 @@ use Illuminate\Support\Facades\Hash;
 //use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -153,8 +155,8 @@ class PassportController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="result1", value={"success":true, "nickname":"nickname"}, summary="An result object."),
-     *              @OA\Examples(example="result2", value={"success":false, "nickname":null}, summary="An result object.22"),
+     *              @OA\Examples(example="result1", value={"success":true, "id":1, "nickname":"nickname", "avatar":"some_url"}, summary="An result object."),
+     *              @OA\Examples(example="result2", value={"success":false, "nickname":null, "id": null}, summary="An result object.22"),
      *          )
      *     ),
      *     @OA\Response(
@@ -167,15 +169,26 @@ class PassportController extends Controller
     {
 //        return \Auth::user();
         if (Auth::guard()->check()) {
+            $player = Auth::user();
+            $avatar = null;
+            if($player->avatar_id){
+                $file = Files::where('id', $player->avatar_id)->first();
+                if($file){
+                    $avatar = Storage::disk('public')->url(Files::ORIGIN_DIR . $file->file_name);
+                }
+            }
             return response()->json([
                 'success' => true,
-                'nickname' => Auth::user()->nickname,
+                'nickname' => $player->nickname,
+                'id' => $player->id,
+                'avatar' => $avatar,
             ]);
         }
 
         return response()->json([
             'success' => false,
-            'nickname' => null
+            'nickname' => null,
+            'id' => null,
         ]);
     }
 

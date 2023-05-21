@@ -948,14 +948,17 @@
                                         "summary": "An result object.",
                                         "value": {
                                             "success": true,
-                                            "nickname": "nickname"
+                                            "id": 1,
+                                            "nickname": "nickname",
+                                            "avatar": "some_url"
                                         }
                                     },
                                     "result2": {
                                         "summary": "An result object.22",
                                         "value": {
                                             "success": false,
-                                            "nickname": null
+                                            "nickname": null,
+                                            "id": null
                                         }
                                     }
                                 }
