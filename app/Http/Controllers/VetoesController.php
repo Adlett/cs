@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\RemoteVetoHelper;
 use App\Http\Requests\Vetoe\CreateVetoeRequest;
 use App\Http\Responses\FailedResponse;
 use App\Models\TempMatch;
@@ -90,7 +91,9 @@ class VetoesController extends Controller
         $vetoes = Vetoe::where('match_id', $matchId)->orderBy('id', 'desc')->get();
 
         $teamType = $teamPlayerModel->temp_team_id == $match->temp_team1_id ? 'team1' : 'team2';
-        $currentTeamId = $teamPlayerModel->temp_team_id;
+
+        $currentTeam = $teamPlayerModel->team;
+        $currentTeamId = $currentTeam->id ?? null;
 
 
         $vetoesCount = $vetoes->count();
@@ -125,6 +128,7 @@ class VetoesController extends Controller
 
         $model->team_id = $currentTeamId;
         $model->player_id = $currentPlayerId;
+        $model->remote_id = RemoteVetoHelper::create($matchId, $currentTeam->name, $request->get('map'), $pickType);
 
         if (!$model->save()) {
             return ['success' => false];//todo

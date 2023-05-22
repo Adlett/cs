@@ -64,6 +64,8 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|Vetoe wherePlayerId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Vetoe whereTeamId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Vetoe whereUpdatedAt($value)
+ * @property int|null $remote_id
+ * @method static \Illuminate\Database\Eloquent\Builder|Vetoe whereRemoteId($value)
  * @mixin \Eloquent
  */
 class Vetoe extends Model
