@@ -315,6 +315,9 @@
                     "content": {
                         "application/json": {
                             "schema": {
+                                "required": [
+                                    "map_id"
+                                ],
                                 "properties": {
                                     "friends": {
                                         "description": "ID игроков, которые ищут вместе",
@@ -323,6 +326,10 @@
                                             "description": "ID игрока, которого пригласили",
                                             "type": "integer"
                                         }
+                                    },
+                                    "map_id": {
+                                        "description": "ID карты",
+                                        "type": "integer"
                                     }
                                 },
                                 "type": "object"

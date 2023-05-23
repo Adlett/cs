@@ -295,14 +295,20 @@ class MatchesController extends Controller
      *          @OA\MediaType(
      *             mediaType="application/json",
      *             @OA\Schema(
+     *                 required={"map_id"},
      *                 @OA\Property(
-     *           description="ID игроков, которые ищут вместе",
-     *           property="friends",
-     *           type="array",
-     *           @OA\Items(
-     *              type="integer", description="ID игрока, которого пригласили",
-     * )
-     *         )
+     *                     description="ID игроков, которые ищут вместе",
+     *                     property="friends",
+     *                     type="array",
+     *                     @OA\Items(
+     *                         type="integer", description="ID игрока, которого пригласили",
+     *                     )
+     *                 ),
+     *                 @OA\Property(
+     *                     description="ID карты",
+     *                     property="map_id",
+     *                     type="integer"
+     *                 )
      *             )
      *         )
      *      ),
@@ -346,10 +352,8 @@ class MatchesController extends Controller
 //            return $allPlayers;
 
             $friends = [];
-            if ($request->get('friends')) {
-                foreach ($request->get('friends') as $friend) {
-                    $friends[] = $friend;
-                }
+            foreach ($request->get('friends', []) as $friend) {
+                $friends[] = $friend;
             }
 
 //                return [$team1Count, $team2Count];
@@ -504,7 +508,7 @@ class MatchesController extends Controller
         $team1Player->temp_match_id = $searchingMatch->id;
         $team1Player->save();
 
-        foreach ($request->get('friends') as $friend) {
+        foreach ($request->get('friends', []) as $friend) {
             $team1Player = new TempTeamPlayer();
             $team1Player->player_id = $friend;
             $team1Player->administrator_id = $currentPlayerId;
