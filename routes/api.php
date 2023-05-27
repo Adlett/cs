@@ -51,6 +51,9 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('players/available', [\App\Http\Controllers\PlayersController::class, 'availableForGame']);
     Route::post('matches/turn-side', [\App\Http\Controllers\MatchesController::class, 'turnSide']);
     Route::post('matches/drop-player', [\App\Http\Controllers\MatchesController::class, 'dropPlayer']);
+
+    Route::post('images', [\App\Http\Controllers\PlayersController::class, 'saveImage']);
+    Route::post('images/delete/{id}', [\App\Http\Controllers\PlayersController::class, 'deleteImage']);
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });

@@ -25,7 +25,7 @@ use Illuminate\Routing\Controller as BaseController;
  *     ),
  *     @OA\Info(
  *         version="2.0.2",
- *         title="API модуля продаж",
+ *         title="API бэкенда IGL",
  *         description="Api description...",
  *         termsOfService="",
  *         @OA\Contact(

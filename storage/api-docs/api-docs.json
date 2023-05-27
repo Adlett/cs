@@ -1,7 +1,7 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "API модуля продаж",
+        "title": "API бэкенда IGL",
         "description": "Api description...",
         "termsOfService": "",
         "contact": {
@@ -1420,7 +1420,7 @@
                         "application/json": {
                             "schema": {
                                 "required": [
-                                    "map_id"
+                                    "file"
                                 ],
                                 "properties": {
                                     "file": {

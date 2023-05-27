@@ -478,7 +478,7 @@ class PlayersController extends Controller
      *          @OA\MediaType(
      *             mediaType="application/json",
      *             @OA\Schema(
-     *                 required={"map_id"},
+     *                 required={"file"},
      *                 @OA\Property(
      *                     property="file",
      *                     type="file",
@@ -501,6 +501,7 @@ class PlayersController extends Controller
      */
     public function saveImage(Request $request)
     {
+        $request->validate(['file' => 'required|image'], ['file.required' => 'Не отправлен файл', 'file.image' => 'Файл должен быть изображением']);
         $file = $request->file('file');
 
         $fileName = $file->hashName();
