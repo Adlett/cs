@@ -27,7 +27,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 //            'players' => \App\Http\Controllers\PlayersController::class,
             'teams' => \App\Http\Controllers\TeamsController::class,
             'tournaments' => \App\Http\Controllers\TournamentsController::class,
-            'matches' => \App\Http\Controllers\MatchesController::class,
+//            'matches' => \App\Http\Controllers\MatchesController::class,
             'vetoes' => \App\Http\Controllers\VetoesController::class,
         ],
         /*[
@@ -79,6 +79,8 @@ Route::get('refs/mode', [\App\Http\Controllers\ReferenceController::class, 'mode
 Route::get('refs/format', [\App\Http\Controllers\ReferenceController::class, 'format']);
 
 Route::apiResource('leagues', \App\Http\Controllers\LeaguesController::class);
+
+Route::get('/matches', [\App\Http\Controllers\MatchesController::class, 'index']);
 /*Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });*/

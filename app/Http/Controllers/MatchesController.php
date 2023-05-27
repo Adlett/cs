@@ -32,11 +32,41 @@ class MatchesController extends Controller
      *      summary="Список матчей",
      *      @OA\Response(
      *          response=200,
-     *         description="Success",
-     *              @OA\JsonContent(
-     *                   type="array", @OA\Items(ref="#/components/schemas/Match"),
-     *              )
-     *       ),
+     *          description="Success",
+     *          @OA\JsonContent(
+     *
+     *              @OA\Examples(example="result", value=
+     *     {
+     *          "data": {
+     *              {
+     *                  "map": null,
+     *                  "owner": "Super D",
+     *                  "mode": 0,
+     *                  "region_id": null,
+     *                  "created_at": "2023-05-20T22:05:18.000000Z",
+     *                  "has_password": true
+     *              },
+     *              {
+     *                  "map": null,
+     *                  "owner": "Super D",
+     *                  "mode": 0,
+     *                  "region_id": null,
+     *                  "created_at": "2023-05-20T22:05:27.000000Z",
+     *                  "has_password": true
+     *              },
+     *              {
+     *                  "map": null,
+     *                  "owner": "",
+     *                  "mode": 20,
+     *                  "region_id": null,
+     *                  "created_at": "2023-05-21T00:01:04.000000Z",
+     *                  "has_password": true
+     *              }
+     *          }
+     *     },
+     *      summary="An result object."),
+     *     )
+     *     ),
      *      @OA\Response(
      *          response=401,
      *          description="Unauthenticated",
@@ -95,7 +125,7 @@ class MatchesController extends Controller
      *                     type="array",
      *                     description="Приглашенные игроки",
      *                     @OA\Items(
- *                              type="integer",
+     *                              type="integer",
      *                     )
      *                 ),
      *             )
@@ -150,7 +180,7 @@ class MatchesController extends Controller
 
         $friends = $request->get('friends', []);
 
-        foreach ($friends as $friend){
+        foreach ($friends as $friend) {
             $teamPlayer = new TempTeamPlayer();
             $teamPlayer->status = StatusHelper::MATCH_STATUS_CREATED;
             $teamPlayer->player_id = $friend;

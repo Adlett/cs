@@ -22,7 +22,10 @@ class MatchListResource extends JsonResource
      */
     public function toArray($request): array
     {
-        $currentPlayerId = Auth::user()->id;
+        $currentPlayerId = 0;
+        if(Auth::check()){
+            $currentPlayerId = Auth::user()->id;
+        }
 
         $playerExists = TempTeamPlayer::where('temp_match_id', $this->id)->where('player_id', $currentPlayerId)->exists();
 
