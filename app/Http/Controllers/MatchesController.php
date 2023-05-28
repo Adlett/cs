@@ -180,6 +180,8 @@ class MatchesController extends Controller
 
         $friends = $request->get('friends', []);
 
+        $friends = $friends + [Auth::user()->id];
+
         foreach ($friends as $friend) {
             $teamPlayer = new TempTeamPlayer();
             $teamPlayer->status = StatusHelper::MATCH_STATUS_CREATED;

@@ -33,6 +33,7 @@ class MatchListResource extends JsonResource
             'map' => $this->map_id,
             'owner' => $this->ownerPlayer->nickname ?? '',
             'mode' => $this->mode,
+            'name' => $this->name,
             'region_id' => null,
             'created_at' => $this->created_at,
             'has_password' => !$playerExists && $this->password !== null,

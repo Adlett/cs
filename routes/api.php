@@ -54,6 +54,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('images', [\App\Http\Controllers\PlayersController::class, 'saveImage']);
     Route::post('images/delete/{id}', [\App\Http\Controllers\PlayersController::class, 'deleteImage']);
+    Route::post('matches', [\App\Http\Controllers\MatchesController::class, 'store']);
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });
@@ -81,6 +82,7 @@ Route::get('refs/format', [\App\Http\Controllers\ReferenceController::class, 'fo
 Route::apiResource('leagues', \App\Http\Controllers\LeaguesController::class);
 
 Route::get('/matches', [\App\Http\Controllers\MatchesController::class, 'index']);
+Route::get('/matches/{match}', [\App\Http\Controllers\MatchesController::class, 'show']);
 /*Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });*/

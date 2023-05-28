@@ -59,6 +59,7 @@ class TempMatch extends Model
         'format',
         'password',
         'is_rate',
+        'map_id',
     ];
 
     const FORMAT_BEST_OF_1 = 1;

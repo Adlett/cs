@@ -48,7 +48,7 @@ class MatchInfoResource extends JsonResource
             $result['team1'][] = [
                 'player_id' => $player->player_id,
                 'nickname' => $player->player->nickname,
-                'avatar' => 'url',//todo
+                'avatar' => $player->player->avatarUrl(),
             ];
         }
 
@@ -60,7 +60,7 @@ class MatchInfoResource extends JsonResource
             $result['team2'][] = [
                 'player_id' => $player->player_id,
                 'nickname' => $player->player->nickname,
-                'avatar' => 'url',//todo
+                'avatar' => $player->player->avatarUrl(),
             ];
         }
 

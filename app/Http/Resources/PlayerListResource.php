@@ -24,18 +24,10 @@ class PlayerListResource extends JsonResource
      */
     public function toArray($request): array
     {
-        $avatar = null;
-        if($this->avatar_id){
-            $file = Files::where('id', $this->avatar_id)->first();
-            if($file){
-                $avatar = Storage::disk('public')->url(Files::ORIGIN_DIR . $file->file_name);
-            }
-        }
-
         return [
             'id' => $this->{PlayerContract::FIELD_ID},
             'nickname' => $this->{PlayerContract::FIELD_NICKNAME},
-            'avatar' => $avatar,
+            'avatar' => $this->avatarUrl(),
         ];
     }
 }

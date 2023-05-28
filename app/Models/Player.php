@@ -7,6 +7,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
@@ -195,5 +196,15 @@ class Player extends \Illuminate\Foundation\Auth\User
     public function avatarModel()
     {
         return $this->hasOne(Files::class, 'id', 'avatar_id');
+    }
+
+    public function avatarUrl()
+    {
+        $avatar = null;
+        if($this->avatarModel){
+            $avatar = Storage::disk('public')->url(Files::ORIGIN_DIR . $this->avatarModel->file_name);
+        }
+
+        return $avatar;
     }
 }
