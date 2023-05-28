@@ -993,4 +993,32 @@ class MatchesController extends Controller
             'success' => true,
         ]);
     }
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/matches/stop-search",
+     *      tags={"Матчи"},
+     *      summary="Остановить поиск",
+     *      description="Остановить поиск",
+     *     security={ {"Bearer": {} }},
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="успешно")
+     *          ),
+     *     )
+     *     )
+     */
+    public function stopSearch()
+    {
+        $currentPlayerId = Auth::user()->id;
+
+        TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)->delete();
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
 }

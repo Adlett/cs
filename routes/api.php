@@ -46,6 +46,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('matches/find', [\App\Http\Controllers\MatchesController::class, 'find']);
     Route::post('players/accept-invite/{id}', [\App\Http\Controllers\PlayersController::class, 'acceptInvite']);
     Route::post('players/decline-invite/{id}', [\App\Http\Controllers\PlayersController::class, 'declineInvite']);
+    Route::post('players/revoke-invite/{id}', [\App\Http\Controllers\PlayersController::class, 'revokeInvite']);
     Route::post('matches/room', [\App\Http\Controllers\MatchesController::class, 'room']);
     Route::post('matches/exit-room', [\App\Http\Controllers\MatchesController::class, 'exitRoom']);
     Route::get('players/available', [\App\Http\Controllers\PlayersController::class, 'availableForGame']);
@@ -55,6 +56,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('images', [\App\Http\Controllers\PlayersController::class, 'saveImage']);
     Route::post('images/delete/{id}', [\App\Http\Controllers\PlayersController::class, 'deleteImage']);
     Route::post('matches', [\App\Http\Controllers\MatchesController::class, 'store']);
+    Route::post('matches/stop-search', [\App\Http\Controllers\MatchesController::class, 'stopSearch']);
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });

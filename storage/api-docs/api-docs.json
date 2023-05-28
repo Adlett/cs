@@ -913,6 +913,39 @@
                 ]
             }
         },
+        "/api/matches/stop-search": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Остановить поиск",
+                "description": "Остановить поиск",
+                "operationId": "4a61adb2f7158da7f29896ad27311380",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "успешно",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/api/login": {
             "get": {
                 "tags": [
@@ -1187,7 +1220,7 @@
                     "Игроки"
                 ],
                 "summary": "Получение инфо о приглашениях, поиске игры и т.д.",
-                "description": "Получение инфо о приглашениях, поиске игры и т.д.",
+                "description": "<b>sent_invites</b> - отправленные МНОЙ приглашения <br>\n               <b>received_invites</b> - отправленные МНЕ приглашения <br>\n               <b>search</b> - Информация о поиске игры\n          ",
                 "operationId": "5107e37ad2eb51b8f71cbcc6772c5849",
                 "responses": {
                     "200": {
@@ -1514,6 +1547,55 @@
                                 }
                             }
                         }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/players/revoke-invite/{id}": {
+            "post": {
+                "tags": [
+                    "Приглашения"
+                ],
+                "summary": "Отклонить",
+                "description": "Отклонить",
+                "operationId": "3046da0ac15e7fd71d1b3edcbdd2778f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
                     }
                 },
                 "security": [

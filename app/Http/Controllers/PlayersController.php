@@ -193,7 +193,10 @@ class PlayersController extends Controller
      *      path="/api/players/current-data",
      *      tags={"Игроки"},
      *      summary="Получение инфо о приглашениях, поиске игры и т.д.",
-     *      description="Получение инфо о приглашениях, поиске игры и т.д.",
+     *      description="<b>sent_invites</b> - отправленные МНОЙ приглашения <br>
+               <b>received_invites</b> - отправленные МНЕ приглашения <br>
+               <b>search</b> - Информация о поиске игры
+          ",
      *      security={ {"Bearer": {} }},
      *
      *       @OA\Response(
@@ -570,6 +573,46 @@ class PlayersController extends Controller
         }
 
         $model->delete();
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+
+
+    /**
+     * @OA\Post(
+     *      path="/api/players/revoke-invite/{id}",
+     *      tags={"Приглашения"},
+     *      summary="Отклонить",
+     *      description="Отклонить",
+     *     security={ {"Bearer": {} }},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Приглашение успешно отклонено"),
+     *              @OA\Examples(example="Неудачно", value={"success":false}, summary="Ошибка при отклонении приглашения")
+     *          ),
+     *     ),
+     * @OA\Response(
+     *          response=404,
+     *          description="Не найдено приглашение со стасусом {Ожидает}",
+     *     )
+     *     )
+     */
+    public function revokeInvite($id)
+    {
+        $playerId = \Auth::user()->id;
+        Invite::where('id', $id)->where('inviter_id', $playerId)
+            ->where('status', StatusHelper::INVITE_STATUS_NEW)->delete();
 
         return response()->json([
             'success' => true,
