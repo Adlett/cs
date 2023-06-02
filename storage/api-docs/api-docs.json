@@ -1561,8 +1561,8 @@
                 "tags": [
                     "Приглашения"
                 ],
-                "summary": "Отклонить",
-                "description": "Отклонить",
+                "summary": "Отозвать",
+                "description": "Отозвать",
                 "operationId": "3046da0ac15e7fd71d1b3edcbdd2778f",
                 "parameters": [
                     {

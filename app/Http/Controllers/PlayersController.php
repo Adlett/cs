@@ -590,8 +590,8 @@ class PlayersController extends Controller
      * @OA\Post(
      *      path="/api/players/revoke-invite/{id}",
      *      tags={"Приглашения"},
-     *      summary="Отклонить",
-     *      description="Отклонить",
+     *      summary="Отозвать",
+     *      description="Отозвать",
      *     security={ {"Bearer": {} }},
      *     @OA\Parameter(
      *         name="id",
