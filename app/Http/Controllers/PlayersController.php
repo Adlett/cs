@@ -234,7 +234,7 @@ class PlayersController extends Controller
 
         $invite = Invite::where('player_id', $currentPlayer->id)->where('status', StatusHelper::INVITE_STATUS_NEW)->first();
 
-        $inviteInfo = [];
+        $inviteInfo = null;
         if ($invite) {
             $inviteInfo = [
                 'id' => $invite->id,
@@ -244,7 +244,7 @@ class PlayersController extends Controller
         }
 
 
-        $searchInfo = [];
+        $searchInfo = null;
 
         $searchMatchPlayer = TempTeamPlayer::where('player_id', '=', $currentPlayer->id)
             ->where('status', '=', StatusHelper::MATCH_STATUS_SEARCH)
@@ -265,14 +265,19 @@ class PlayersController extends Controller
 
         $myInvites = Invite::where('inviter_id', $currentPlayer->id)->where('status', StatusHelper::INVITE_STATUS_NEW)->get();
 
+        $myInvites2 = null;
+
+        if($myInvites->count()){
+            $myInvites2 = $myInvites->mapWithKeys(function ($item) {
+                return [$item->player_id => $item->status];
+            });
+        }
         return response()->json([
             'search' => $searchInfo,
             'received_invites' => $inviteInfo,
             'accept_game' => $acceptGame,
             'accept_game_id' => data_get($searchMatchPlayer, 'temp_match_id'),
-            'sent_invites' => $myInvites->mapWithKeys(function ($item) {
-                return [$item->player_id => $item->status];
-            })
+            'sent_invites' => $myInvites2
         ]);
     }
 
