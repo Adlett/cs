@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\GameAccepted;
+use App\Events\GameFoundEvent;
 use App\Http\Resources\ReferenceResource;
 use App\Models\City;
 use App\Models\Country;
@@ -183,6 +185,10 @@ class ReferenceController extends Controller
      */
     public function format()
     {
+//        return 'qweqwe';
+//        dd(env('BROADCAST_DRIVER'));
+        event(new GameAccepted(1, 2));
+//        dd('qwe');
         $collection = new Collection();
         $items = TempMatch::formatList();
         foreach ($items as $id => $item) {

@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\DropPlayer;
+use App\Events\GameFoundEvent;
+use App\Events\PlayerEnterIntoRoom;
+use App\Events\PlayerExitedFromRoom;
 use App\Helpers\RemoteMatchHelper;
 use App\Helpers\RemoteServerHelper;
 use App\Helpers\RemoteTeamHelper;
@@ -197,123 +201,123 @@ class MatchesController extends Controller
         ]);
     }
 
-    /**
-     * @OA\Get(
-     *      path="/api/matches/{id}",
-     *      tags={"Матчи"},
-     *      summary="Просмотр матча",
-     *      @OA\Parameter(
-     *         name="id",
-     *         in="path",
-     *         required=true,
-     *     ),
-     *      @OA\Response(
-     *          response=200,
-     *         description="Success",
-     *              @OA\JsonContent(
-     *                  ref="#components/schemas/Match",
-     *              )
-     *          ),
-     *       ),
-     *
-     *
-     *)
-     */
-    public function show(TempMatch $match)
-    {
-        return $match;
-    }
+//    /**
+//     * @OA\Get(
+//     *      path="/api/matches/{id}",
+//     *      tags={"Матчи"},
+//     *      summary="Просмотр матча",
+//     *      @OA\Parameter(
+//     *         name="id",
+//     *         in="path",
+//     *         required=true,
+//     *     ),
+//     *      @OA\Response(
+//     *          response=200,
+//     *         description="Success",
+//     *              @OA\JsonContent(
+//     *                  ref="#components/schemas/Match",
+//     *              )
+//     *          ),
+//     *       ),
+//     *
+//     *
+//     *)
+//     */
+//    public function show(TempMatch $match)
+//    {
+//        return $match;
+//    }
 
 
-    /**
-     * @OA\Put(
-     *      path="/api/matches/{id}",
-     *      tags={"Матчи"},
-     *      summary="редактирование матча",
-     *      @OA\Parameter(
-     *         name="id",
-     *         in="path",
-     *         required=true,
-     *     ),
-     *     @OA\RequestBody(
-     *          @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 ref="#/components/schemas/Match"
-     *             )
-     *         )
-     *      ),
-     *      @OA\Response(
-     *          response=200,
-     *         description="Success",
-     *              @OA\JsonContent(
-     *                  ref="#components/schemas/Match",
-     *              )
-     *          ),
-     *       ),
-     * @OA\Response(
-     *          response="422",
-     *          description="Неверный логин или пароль, не прошел валидацию",
-     *
-     *
-     *      ),
-     *)
-     */
-    public function update(CreateMatchRequest $request, Matches $match)
-    {
-        $match->fill($request->all());
-        $match->update();
-        return $match;
-    }
+//    /**
+//     * @OA\Put(
+//     *      path="/api/matches/{id}",
+//     *      tags={"Матчи"},
+//     *      summary="редактирование матча",
+//     *      @OA\Parameter(
+//     *         name="id",
+//     *         in="path",
+//     *         required=true,
+//     *     ),
+//     *     @OA\RequestBody(
+//     *          @OA\MediaType(
+//     *             mediaType="application/json",
+//     *             @OA\Schema(
+//     *                 ref="#/components/schemas/Match"
+//     *             )
+//     *         )
+//     *      ),
+//     *      @OA\Response(
+//     *          response=200,
+//     *         description="Success",
+//     *              @OA\JsonContent(
+//     *                  ref="#components/schemas/Match",
+//     *              )
+//     *          ),
+//     *       ),
+//     * @OA\Response(
+//     *          response="422",
+//     *          description="Неверный логин или пароль, не прошел валидацию",
+//     *
+//     *
+//     *      ),
+//     *)
+//     */
+//    public function update(CreateMatchRequest $request, Matches $match)
+//    {
+//        $match->fill($request->all());
+//        $match->update();
+//        return $match;
+//    }
 
-    /**
-     * @OA\Delete(
-     *      path="/api/matches/{id}",
-     *      tags={"Матчи"},
-     *      summary="удаление матча",
-     *      @OA\Parameter(
-     *         name="id",
-     *         in="path",
-     *         required=true,
-     *     ),
-     *      @OA\Response(
-     *          response=200,
-     *         description="Success",
-     *              @OA\JsonContent(
-     *                  @OA\Property(property="success", type="boolean"),
-     *              )
-     *          ),
-     *       ),
-     *)
-     */
-    public function destroy(Matches $match)
-    {
-        $match->delete();
-        return ['success' => true];
-    }
+//    /**
+//     * @OA\Delete(
+//     *      path="/api/matches/{id}",
+//     *      tags={"Матчи"},
+//     *      summary="удаление матча",
+//     *      @OA\Parameter(
+//     *         name="id",
+//     *         in="path",
+//     *         required=true,
+//     *     ),
+//     *      @OA\Response(
+//     *          response=200,
+//     *         description="Success",
+//     *              @OA\JsonContent(
+//     *                  @OA\Property(property="success", type="boolean"),
+//     *              )
+//     *          ),
+//     *       ),
+//     *)
+//     */
+//    public function destroy(Matches $match)
+//    {
+//        $match->delete();
+//        return ['success' => true];
+//    }
 
 
-    /**
-     * @OA\Post(
-     *      path="/api/matches/factory/{count}",
-     *      tags={"Матчи"},
-     *      summary="Создание матчей с рандомными данными",
-     *      @OA\Parameter(
-     *         name="count",
-     *         in="path",
-     *         required=true,
-     *     ),
-     *      @OA\Response(
-     *          response=200,
-     *          description="Успешное создание",
-     *      )
-     *)
-     */
-    public function factory($count)
-    {
-        Matches::factory($count)->create();
-        return ['success' => true];
-    }
+//    /**
+//     * @OA\Post(
+//     *      path="/api/matches/factory/{count}",
+//     *      tags={"Матчи"},
+//     *      summary="Создание матчей с рандомными данными",
+//     *      @OA\Parameter(
+//     *         name="count",
+//     *         in="path",
+//     *         required=true,
+//     *     ),
+//     *      @OA\Response(
+//     *          response=200,
+//     *          description="Успешное создание",
+//     *      )
+//     *)
+//     */
+//    public function factory($count)
+//    {
+//        Matches::factory($count)->create();
+//        return ['success' => true];
+//    }
 
 
     /**
@@ -502,6 +506,9 @@ class MatchesController extends Controller
                         TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->where('player_id', $captain2Id)->update(['is_captain' => 1]);
                         RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
                     }
+
+                    event(new GameFoundEvent($searchingMatch->id));
+                    //todo начать отсчет времени, чтобы забанить игрока, если он не примет
                 }
             }
 
@@ -860,6 +867,8 @@ class MatchesController extends Controller
 
         TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $playerId)->delete();
 
+        broadcast(new DropPlayer($playerId, $matchId))->toOthers();
+
         return response()->json([
             'success' => true,
         ]);
@@ -921,7 +930,8 @@ class MatchesController extends Controller
      */
     public function turnSide(Request $request)
     {
-        $currentPlayerId = Auth::user()->id;
+        $currentPlayer = Auth::user();
+        $currentPlayerId = $currentPlayer->id;
         $side = $request->get('team_type');
         $matchId = $request->get('match_id');
 
@@ -945,6 +955,8 @@ class MatchesController extends Controller
         $teamPlayer->temp_team_id = $teamId;
         $teamPlayer->temp_match_id = $matchId;
         $teamPlayer->save();
+
+        broadcast(new PlayerEnterIntoRoom($matchId, $currentPlayer, $side))->toOthers();
 
         return response()->json([
             'success' => true,
@@ -988,6 +1000,8 @@ class MatchesController extends Controller
         $matchId = $request->get('match_id');
 
         TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $currentPlayerId)->delete();
+
+        broadcast(new PlayerExitedFromRoom($matchId, $currentPlayerId))->toOthers();
 
         return response()->json([
             'success' => true,

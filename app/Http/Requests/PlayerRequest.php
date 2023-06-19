@@ -10,7 +10,7 @@ class PlayerRequest extends BaseRequest
     {
         return [
             'name' => 'max:255',
-            'nickname' => 'max:255',
+            'nickname' => 'required|max:255',
             'surname' => 'max:255',
             'country_id' => 'integer',
             'city_id' => 'integer',

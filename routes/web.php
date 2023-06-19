@@ -36,4 +36,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/{id}', function ($id) {
+    return view('welcome', ['id' => $id]);
+});
+
 Route::get('login', [\App\Http\Controllers\PassportController::class, 'login']);

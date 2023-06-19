@@ -25,8 +25,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         [
 //            'leagues' => \App\Http\Controllers\LeaguesController::class,
 //            'players' => \App\Http\Controllers\PlayersController::class,
-            'teams' => \App\Http\Controllers\TeamsController::class,
-            'tournaments' => \App\Http\Controllers\TournamentsController::class,
+//            'teams' => \App\Http\Controllers\TeamsController::class,
+//            'tournaments' => \App\Http\Controllers\TournamentsController::class,
 //            'matches' => \App\Http\Controllers\MatchesController::class,
             'vetoes' => \App\Http\Controllers\VetoesController::class,
         ],

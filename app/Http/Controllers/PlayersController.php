@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\GameAccepted;
+use App\Events\InviteCreated;
+use App\Events\InviteProcessed;
 use App\Helpers\RemoteTeamHelper;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\PlayerRequest;
@@ -338,6 +341,8 @@ class PlayersController extends Controller
 
         $model->save();
 
+        event(new InviteCreated($model));
+
         return response()->json([
             'success' => true,
             'id' => $model->id,
@@ -359,6 +364,8 @@ class PlayersController extends Controller
         $approvedCount = TempTeamPlayer::where('temp_match_id', $model->id)
             ->where('status', StatusHelper::TEMP_PLAYER_STATUS_APPROVED)
             ->count();
+
+        broadcast(new GameAccepted($model->id, $playerId))->toOthers();
 
         if ($approvedCount == 10) {
             //todo create teams in server
@@ -405,8 +412,12 @@ class PlayersController extends Controller
             ->where('status', StatusHelper::INVITE_STATUS_NEW)->firstOrFail();
         $model->status = StatusHelper::INVITE_STATUS_APPROVED;
 
+        $success = $model->save();
+
+        event(new InviteProcessed($model, true));
+
         return response()->json([
-            'success' => $model->save(),
+            'success' => $success,
         ]);
     }
 
@@ -443,9 +454,12 @@ class PlayersController extends Controller
         $model = Invite::where('id', $id)->where('player_id', $playerId)
             ->where('status', StatusHelper::INVITE_STATUS_NEW)->firstOrFail();
         $model->status = StatusHelper::INVITE_STATUS_DECLINED;
+        $success = $model->save();
+
+        event(new InviteProcessed($model, false));
 
         return response()->json([
-            'success' => $model->save(),
+            'success' => $success,
         ]);
     }
 

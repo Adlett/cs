@@ -40,6 +40,19 @@ class FinishTest extends Command
      */
     public function handle()
     {
+
+        $val = 7;
+        var_dump($val % 4);
+        var_dump($val / 4);
+
+
+
+        return;
+        $array = [1,1,1,1,3,4,2,2,3,5,1];
+
+
+
+
         Leagues::factory(4)->create();
         return true;
     }

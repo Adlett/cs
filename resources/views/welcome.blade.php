@@ -63,6 +63,33 @@
                     </a>
                 </div>
 
+                <script src="https://js.pusher.com/7.0/pusher.min.js"></script>
+                <script>
+                    // Enable pusher logging - don't include this in production
+                    Pusher.logToConsole = true;
+
+                    let backendBaseUrl = "http://cs.local";
+
+                    var pusher = new Pusher('6b71c928e38fef0ea630', {
+                        cluster: 'ap2',
+                        authEndpoint: `${backendBaseUrl}/broadcasting/auth`,
+                        auth: {
+                            headers: {
+                                "Authorization": "Bearer 13|iF0vatLS2tVEZir80aPqVIWOfEUB5WTIyIwyelyD",
+                            }
+                        }
+                    });
+
+                    var channel = pusher.subscribe('private-game.accepted.' + {{$id ?? 1}});
+                    console.log(channel)
+                    channel.bind('.game.accepted', function(data) {
+                        // console.log(data)
+                        // console.log('11111')
+                        // alert(JSON.stringify(data))
+                        // app.messages.push(JSON.stringify(data)); //Data assignment
+                    });
+                </script>
+
                 <div class="mt-8 bg-white dark:bg-gray-800 overflow-hidden shadow sm:rounded-lg">
                     <div class="grid grid-cols-1 md:grid-cols-2">
                         <div class="p-6">

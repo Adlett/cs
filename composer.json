@@ -11,10 +11,13 @@
         "guzzlehttp/guzzle": "^7.2",
         "intervention/image": "^2.7",
         "laravel/framework": "^9.19",
+        "laravel/horizon": "^5.16",
         "laravel/passport": "^11.8",
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
         "mezatsong/laravel-swagger-docs": "^1.2",
+        "predis/predis": "~1.0",
+        "pusher/pusher-php-server": "^7.2",
         "zircote/swagger-php": "^4.7"
     },
     "require-dev": {

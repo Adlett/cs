@@ -104,4 +104,50 @@ class TempMatch extends Model
             self::MODE_5_VS_5 => '5 VS 5',
         ];
     }
+
+    /**
+     * returns [$playerId => $pickType]
+     * @return array|string[]
+     */
+    public function getNextVetoePlayerIdAndPickType(): array
+    {
+        $vetoes = Vetoe::where('match_id', $this->id)->orderBy('id', 'desc')->get();
+
+        $vetoesCount = $vetoes->count();
+
+        $team1Captain = TempTeamPlayer::whereTempTeamId($this->temp_team1_id)->where('is_captain', 1)
+            ->value('player_id');
+
+        $team2Captain = TempTeamPlayer::whereTempTeamId($this->temp_team2_id)->where('is_captain', 1)
+            ->value('player_id');
+        if ($vetoesCount == 0) {
+            $pickType = 'ban';
+            $playerId = $team1Captain;
+            return [$playerId => $pickType];
+        }
+
+        if ($vetoesCount < 2) {
+            $pickType = 'ban';
+            $playerId = $team2Captain;
+            return [$playerId => $pickType];
+        }
+
+        if ($this->format == TempMatch::FORMAT_BEST_OF_3) {
+            if ($vetoesCount < 4) {
+                $pickType = 'pick';
+                $playerId = $vetoesCount == 2 ? $team1Captain : $team2Captain;
+                return [$playerId => $pickType];
+            }
+            $pickType = 'ban';
+            $playerId = $vetoesCount == 2 ? $team1Captain : $team2Captain;
+            return [$playerId => $pickType];
+
+        } elseif ($this->format == TempMatch::FORMAT_BEST_OF_5) {
+            $pickType = 'pick';
+            $playerId = (($vetoesCount % 2) == 1) ? $team1Captain : $team2Captain;
+            return [$playerId => $pickType];
+        }
+
+        return [];
+    }
 }
