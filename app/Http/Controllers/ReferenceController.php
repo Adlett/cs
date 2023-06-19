@@ -187,7 +187,7 @@ class ReferenceController extends Controller
     {
 //        return 'qweqwe';
 //        dd(env('BROADCAST_DRIVER'));
-        event(new GameAccepted(1, 2));
+//        event(new GameAccepted(1, 2));
 //        dd('qwe');
         $collection = new Collection();
         $items = TempMatch::formatList();
