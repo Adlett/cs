@@ -9,9 +9,9 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class VetoeCreated implements ShouldBroadcastNow
+class VetoeCreated //implements ShouldBroadcastNow
 {
-    use Dispatchable, InteractsWithSockets, SerializesModels;
+    //use Dispatchable, InteractsWithSockets, SerializesModels;
 
 
     public Vetoe $vetoe;

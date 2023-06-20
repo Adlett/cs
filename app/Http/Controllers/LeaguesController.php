@@ -8,6 +8,190 @@ use App\Models\Leagues;
 class LeaguesController extends Controller
 {
 
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/invite-created",
+     *      tags={"Веб сокеты"},
+     *      summary="Создано приглашение",
+     *      description="Приходит игроку, которого пригласили в игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="example", value={"type":"invite_created", "data":{"invite_id":1,"inviter": "some_nickname","inviter_id": 2}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function inviteCreated()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/invite-processed",
+     *      tags={"Веб сокеты"},
+     *      summary="Приглашение принято или отклонено",
+     *      description="Приходит игроку, который отправил приглашение в игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Приняли", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": true}}, summary=""),
+     *              @OA\Examples(example="Отклонили", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": false}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function inviteProcessed()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/player-dropped",
+     *      tags={"Веб сокеты"},
+     *      summary="Выгнали игрока",
+     *      description="Приходит всем участникам матча, кроме того кто выгнал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="example", value={"type":"player_dropped", "data":{"match_id":1,"player_id": 2}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function playerDropped()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/game-accepted",
+     *      tags={"Веб сокеты"},
+     *      summary="Игрок принял игру, для отображения кол-ва принявших игру",
+     *      description="Приходит всем участникам матча, кроме того кто принял игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="example", value={"type":"game_accepted", "data":{"match_id":1,"player_id": 2}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function gameAccepted()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/player-exited-from-room",
+     *      tags={"Веб сокеты"},
+     *      summary="Игрок покинул матч",
+     *      description="Приходит всем участникам матча, кроме того кто покинул матч <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="example", value={"type":"player_exited_from_room", "data":{"match_id":1,"player_id": 2}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function playerExitedFromRoom()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/game-found",
+     *      tags={"Веб сокеты"},
+     *      summary="Для оповещения, что игра найдена и ее надо принять",
+     *      description="Приходит всем участникам матча <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="example", value={"type":"game_found", "data":{"match_id":1}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function gameFound()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/player-enter-into-room",
+     *      tags={"Веб сокеты"},
+     *      summary="Для оповещения, что игрок вошел в комнату и занял какую-то сторону",
+     *      description="Приходит всем участникам матча, кроме того кто вошел в комнату <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="team1", value={"type":"player_enter_into_room", "data":{"match_id":1,"player_id": 2, "nickname": "some_nickname", "side":"team1"}}, summary=""),
+     *              @OA\Examples(example="team2", value={"type":"player_enter_into_room", "data":{"match_id":1,"player_id": 2, "nickname": "some_nickname", "side":"team2"}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function playerEnterIntoRoom()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/vote-created",
+     *      tags={"Веб сокеты"},
+     *      summary="Для оповещения, что был создан голос против или за какую-либо карту",
+     *      description="Приходит всем участникам матча, кроме того кто проголосовал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="pick", value={"type":"vote_created", "data":{"vetoe_id":1,"map": "de_mirage","ban_or_pick": "pick"}}, summary=""),
+     *              @OA\Examples(example="ban", value={"type":"vote_created", "data":{"vetoe_id":1,"map": "de_dust2","ban_or_pick": "ban"}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function voteCreated()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/my_turn_to_vote",
+     *      tags={"Веб сокеты"},
+     *      summary="Для оповещения, что игрок должен проголосовать",
+     *      description="Приходит капитану, который должен сейчас проголосовать <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="pick", value={"type":"my_turn_to_vote", "data":{"player_id":1,"ban_or_pick": "pick"}}, summary=""),
+     *              @OA\Examples(example="ban", value={"type":"my_turn_to_vote", "data":{"player_id":1,"ban_or_pick": "ban"}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function my_turn_to_vote()
+    {
+
+    }
+
 //    /**
 //     * @OA\Get(
 //     *      path="/api/leagues",

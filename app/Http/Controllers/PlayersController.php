@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Events\GameAccepted;
 use App\Events\InviteCreated;
 use App\Events\InviteProcessed;
+use App\Events\MatchEvent;
+use App\Events\PlayerEvent;
 use App\Helpers\RemoteTeamHelper;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\PlayerRequest;
@@ -325,6 +327,8 @@ class PlayersController extends Controller
     {
         $playerId = $request->get('player_id');
 
+        $player = Player::findOrFail($playerId);
+
         if (!Player::canPlay($playerId)) {
             return FailedResponse::make('Данный игрок не может сейчас принять игру');
         }
@@ -341,7 +345,8 @@ class PlayersController extends Controller
 
         $model->save();
 
-        event(new InviteCreated($model));
+//        event(new InviteCreated($model));
+        broadcast(new PlayerEvent($player, $model, PlayerEvent::TYPE_INVITE_CREATED))->toOthers();
 
         return response()->json([
             'success' => true,
@@ -353,7 +358,8 @@ class PlayersController extends Controller
     {
         $model = TempMatch::findOrFail($id);
 
-        $playerId = \Auth::user()->id;
+        $player = \Auth::user();
+        $playerId = $player->id;
 
         $tempPlayer = TempTeamPlayer::where('player_id', $playerId)
             ->where('temp_match_id', $model->id)
@@ -365,9 +371,11 @@ class PlayersController extends Controller
             ->where('status', StatusHelper::TEMP_PLAYER_STATUS_APPROVED)
             ->count();
 
-        broadcast(new GameAccepted($model->id, $playerId))->toOthers();
+//        broadcast(new GameAccepted($model->id, $playerId))->toOthers();
+        broadcast(new MatchEvent($player, $model->id, MatchEvent::TYPE_GAME_ACCEPTED))->toOthers();
 
         if ($approvedCount == 10) {
+            //todo send server IP
             //todo create teams in server
             //todo create match in server
         }
@@ -414,7 +422,8 @@ class PlayersController extends Controller
 
         $success = $model->save();
 
-        event(new InviteProcessed($model, true));
+//        event(new InviteProcessed($model, true));
+        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_MY_INVITE_PROCESSED, true));
 
         return response()->json([
             'success' => $success,
@@ -456,8 +465,8 @@ class PlayersController extends Controller
         $model->status = StatusHelper::INVITE_STATUS_DECLINED;
         $success = $model->save();
 
-        event(new InviteProcessed($model, false));
-
+//        event(new InviteProcessed($model, false));
+        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_MY_INVITE_PROCESSED, false));
         return response()->json([
             'success' => $success,
         ]);

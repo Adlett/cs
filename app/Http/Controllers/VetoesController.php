@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\MatchEvent;
 use App\Events\MyTurnToVote;
 use App\Events\VetoeCreated;
 use App\Helpers\RemoteVetoHelper;
 use App\Http\Requests\Vetoe\CreateVetoeRequest;
 use App\Http\Responses\FailedResponse;
+use App\Models\Player;
 use App\Models\TempMatch;
 use App\Models\TempTeamPlayer;
 use App\Models\Vetoe;
@@ -79,7 +81,8 @@ class VetoesController extends Controller
      */
     public function store(CreateVetoeRequest $request)
     {
-        $currentPlayerId = Auth::user()->id;
+        $currentPlayer = Auth::user();
+        $currentPlayerId = $currentPlayer->id;
 
         $matchId = $request->get('match_id');
 
@@ -136,12 +139,15 @@ class VetoesController extends Controller
             return ['success' => false];//todo
         }
 
-        broadcast(new VetoeCreated($model))->toOthers();
+//        broadcast(new VetoeCreated($model))->toOthers();
+        broadcast(new MatchEvent($currentPlayer, $matchId, MatchEvent::TYPE_VOTE_CREATED, vetoe: $model))->toOthers();
 
         $nexVoteData = $match->getNextVetoePlayerIdAndPickType();
         if(!empty($nexVoteData)){
             foreach ($nexVoteData as $playerId => $pickType){
-                event(new MyTurnToVote($playerId, $pickType));
+                $player = Player::findOrNew($playerId);
+//                event(new MyTurnToVote($playerId, $pickType));
+                event(new MatchEvent($player, $matchId, MatchEvent::TYPE_MY_TURN_TO_VOTE, pickType: $pickType));
             }
         }
 

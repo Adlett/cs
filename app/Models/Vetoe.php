@@ -74,6 +74,7 @@ class Vetoe extends Model
     protected $fillable = [
         'match_id',
         'ban_or_pick',
+        'map'
 
     ];
     use HasFactory;

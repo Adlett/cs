@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Events;
+
+use App\Models\Invite;
+use App\Models\Player;
+use App\Models\Vetoe;
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class PlayerEvent implements ShouldBroadcastNow
+{
+    use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    const TYPE_INVITE_CREATED = 'invite_created';
+    const TYPE_MY_INVITE_PROCESSED = 'my_invite_processed';
+
+    /**
+     * Create a new event instance.
+     *
+     * @return void
+     */
+    public function __construct(public Player $player, public Invite $invite, public string $type, public bool $accepted = true)
+    {
+        //
+    }
+
+    /**
+     * Get the channels the event should broadcast on.
+     *
+     * @return \Illuminate\Broadcasting\Channel|array
+     */
+    public function broadcastOn()
+    {
+        return new PrivateChannel('player.' . $this->player->id);
+    }
+
+    public function broadcastAs()
+    {
+        return 'player.data';
+    }
+
+    public function broadcastWith()
+    {
+        return match ($this->type) {
+            self::TYPE_MY_INVITE_PROCESSED => [
+                'type' => $this->type,
+                'data' => [
+                    'invite_id' => $this->invite->id,
+                    'accepted' => $this->accepted,
+                ],
+            ],
+            self::TYPE_INVITE_CREATED => [
+                'type' => $this->type,
+                'data' => [
+                    'invite_id' => $this->invite->id,
+                    'inviter' => data_get($this->invite, 'inviter.nickname'),
+                    'inviter_id' => $this->invite->inviter_id,
+                ],
+            ],
+        };
+    }
+}

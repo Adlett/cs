@@ -14,6 +14,340 @@
         "version": "2.0.2"
     },
     "paths": {
+        "/api/sockets/invite-created": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Создано приглашение",
+                "description": "Приходит игроку, которого пригласили в игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+                "operationId": "e8d69fa64bff20021c7798c3a7d64eca",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "example": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "invite_created",
+                                            "data": {
+                                                "invite_id": 1,
+                                                "inviter": "some_nickname",
+                                                "inviter_id": 2
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/invite-processed": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Приглашение принято или отклонено",
+                "description": "Приходит игроку, который отправил приглашение в игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+                "operationId": "e95aa3d425a344121bfb035f5424380e",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Приняли": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "my_invite_processed",
+                                            "data": {
+                                                "invite_id": 1,
+                                                "accepted": true
+                                            }
+                                        }
+                                    },
+                                    "Отклонили": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "my_invite_processed",
+                                            "data": {
+                                                "invite_id": 1,
+                                                "accepted": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/player-dropped": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Выгнали игрока",
+                "description": "Приходит всем участникам матча, кроме того кто выгнал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "5aba28883b5e3b3503a10b0889e57c1f",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "example": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "player_dropped",
+                                            "data": {
+                                                "match_id": 1,
+                                                "player_id": 2
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/game-accepted": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Игрок принял игру, для отображения кол-ва принявших игру",
+                "description": "Приходит всем участникам матча, кроме того кто принял игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "48f4ad830be32d8445d9c8c53de165d9",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "example": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "game_accepted",
+                                            "data": {
+                                                "match_id": 1,
+                                                "player_id": 2
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/player-exited-from-room": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Игрок покинул матч",
+                "description": "Приходит всем участникам матча, кроме того кто покинул матч <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "035bdec1e1c2f27cce7edfb9b5ebfd92",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "example": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "player_exited_from_room",
+                                            "data": {
+                                                "match_id": 1,
+                                                "player_id": 2
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/game-found": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Для оповещения, что игра найдена и ее надо принять",
+                "description": "Приходит всем участникам матча <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "effae7b0d596434eb817e5ef3e9f9b1e",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "example": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "game_found",
+                                            "data": {
+                                                "match_id": 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/player-enter-into-room": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Для оповещения, что игрок вошел в комнату и занял какую-то сторону",
+                "description": "Приходит всем участникам матча, кроме того кто вошел в комнату <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "cd21a080120c4698d2ee10e64dff4af0",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "team1": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "player_enter_into_room",
+                                            "data": {
+                                                "match_id": 1,
+                                                "player_id": 2,
+                                                "nickname": "some_nickname",
+                                                "side": "team1"
+                                            }
+                                        }
+                                    },
+                                    "team2": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "player_enter_into_room",
+                                            "data": {
+                                                "match_id": 1,
+                                                "player_id": 2,
+                                                "nickname": "some_nickname",
+                                                "side": "team2"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/vote-created": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Для оповещения, что был создан голос против или за какую-либо карту",
+                "description": "Приходит всем участникам матча, кроме того кто проголосовал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "f029521bcc363550cdbf5006fbb21693",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "pick": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "vote_created",
+                                            "data": {
+                                                "vetoe_id": 1,
+                                                "map": "de_mirage",
+                                                "ban_or_pick": "pick"
+                                            }
+                                        }
+                                    },
+                                    "ban": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "vote_created",
+                                            "data": {
+                                                "vetoe_id": 1,
+                                                "map": "de_dust2",
+                                                "ban_or_pick": "ban"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/my_turn_to_vote": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Для оповещения, что игрок должен проголосовать",
+                "description": "Приходит капитану, который должен сейчас проголосовать <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "562ace894e3dfbb246f6e43a6a36e3fc",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "pick": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "my_turn_to_vote",
+                                            "data": {
+                                                "player_id": 1,
+                                                "ban_or_pick": "pick"
+                                            }
+                                        }
+                                    },
+                                    "ban": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "my_turn_to_vote",
+                                            "data": {
+                                                "player_id": 1,
+                                                "ban_or_pick": "ban"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/matches": {
             "get": {
                 "tags": [
@@ -546,12 +880,12 @@
                         }
                     },
                     "404": {
-                        "description": "Не найден матч",
+                        "description": "Не найден матч или игрок",
                         "content": {
                             "application/json": {
                                 "schema": {},
                                 "examples": {
-                                    "Нет такого матча": {
+                                    "Нет такого матча или игрока": {
                                         "summary": "Нет матча",
                                         "value": {
                                             "error": "Not found"
@@ -1738,6 +2072,68 @@
                     "country_id": {
                         "description": "Страна",
                         "type": "integer"
+                    },
+                    "city_id": {
+                        "description": "Город",
+                        "type": "integer"
+                    },
+                    "team_id": {
+                        "description": "Команда",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Имя",
+                        "type": "string"
+                    },
+                    "surname": {
+                        "description": "Фамилия",
+                        "type": "string"
+                    },
+                    "birth_date": {
+                        "description": "Дата рождения",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sex": {
+                        "description": "Пол",
+                        "type": "integer"
+                    },
+                    "avatar_id": {
+                        "description": "Аватар",
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "SocketInviteCreated": {
+                "description": "Приходит игроку, которого пригласили в игру",
+                "required": [
+                    "rating"
+                ],
+                "properties": {
+                    "type": {
+                        "description": "invite_created",
+                        "type": "string",
+                        "example": "invite_created"
+                    },
+                    "data": {
+                        "description": "Страна",
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "invite_id": {
+                                    "description": "invite_created",
+                                    "type": "string",
+                                    "example": "invite_created"
+                                },
+                                "type": {
+                                    "description": "invite_created",
+                                    "type": "string",
+                                    "example": "invite_created"
+                                }
+                            },
+                            "type": "object"
+                        }
                     },
                     "city_id": {
                         "description": "Город",

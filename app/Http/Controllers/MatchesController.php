@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\DropPlayer;
 use App\Events\GameFoundEvent;
+use App\Events\MatchEvent;
 use App\Events\PlayerEnterIntoRoom;
 use App\Events\PlayerExitedFromRoom;
 use App\Helpers\RemoteMatchHelper;
@@ -507,7 +508,8 @@ class MatchesController extends Controller
                         RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
                     }
 
-                    event(new GameFoundEvent($searchingMatch->id));
+//                    event(new GameFoundEvent($searchingMatch->id));
+                    event(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_GAME_FOUND));
                     //todo начать отсчет времени, чтобы забанить игрока, если он не примет
                 }
             }
@@ -843,9 +845,9 @@ class MatchesController extends Controller
      *     ),
      *     @OA\Response(
      *          response=404,
-     *          description="Не найден матч",
+     *          description="Не найден матч или игрок",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="Нет такого матча", value={"error":"Not found"}, summary="Нет матча"),
+     *              @OA\Examples(example="Нет такого матча или игрока", value={"error":"Not found"}, summary="Нет матча"),
      *          ),
      *     )
      *
@@ -864,10 +866,12 @@ class MatchesController extends Controller
         }
 
         $playerId = $request->get('player_id');
+        $player = Player::findOrFail($playerId);
 
         TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $playerId)->delete();
 
-        broadcast(new DropPlayer($playerId, $matchId))->toOthers();
+//        broadcast(new DropPlayer($playerId, $matchId))->toOthers();
+        broadcast(new MatchEvent($player, $matchId, MatchEvent::TYPE_PLAYER_DROPPED))->toOthers();
 
         return response()->json([
             'success' => true,
@@ -956,7 +960,8 @@ class MatchesController extends Controller
         $teamPlayer->temp_match_id = $matchId;
         $teamPlayer->save();
 
-        broadcast(new PlayerEnterIntoRoom($matchId, $currentPlayer, $side))->toOthers();
+//        broadcast(new PlayerEnterIntoRoom($matchId, $currentPlayer, $side))->toOthers();
+        broadcast(new MatchEvent($currentPlayer, $matchId, MatchEvent::TYPE_PLAYER_ENTER_INTO_ROOM, side: $side))->toOthers();
 
         return response()->json([
             'success' => true,
@@ -996,12 +1001,14 @@ class MatchesController extends Controller
      */
     public function exitRoom(Request $request)
     {
-        $currentPlayerId = Auth::user()->id;
+        $currentPlayer = Auth::user();
+        $currentPlayerId = $currentPlayer->id;
         $matchId = $request->get('match_id');
 
         TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $currentPlayerId)->delete();
 
-        broadcast(new PlayerExitedFromRoom($matchId, $currentPlayerId))->toOthers();
+//        broadcast(new PlayerExitedFromRoom($matchId, $currentPlayerId))->toOthers();
+        broadcast(new MatchEvent($currentPlayer, $matchId, MatchEvent::TYPE_PLAYER_EXITED_FROM_ROOM))->toOthers();
 
         return response()->json([
             'success' => true,

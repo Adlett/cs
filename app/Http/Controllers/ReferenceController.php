@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\GameAccepted;
 use App\Events\GameFoundEvent;
+use App\Events\PlayerEvent;
 use App\Http\Resources\ReferenceResource;
 use App\Models\City;
 use App\Models\Country;
