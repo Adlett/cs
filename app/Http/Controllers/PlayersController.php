@@ -288,7 +288,7 @@ class PlayersController extends Controller
     /**
      * @OA\Post(
      *      path="/api/players/invite",
-     *      tags={"Игроки"},
+     *      tags={"Приглашения"},
      *      summary="Пригласить игрока",
      *      description="Пригласить игрока",
      *     security={ {"Bearer": {} }},
@@ -485,7 +485,7 @@ class PlayersController extends Controller
     {
         $busyPlayerIds = TempTeamPlayer::whereIn('status', [StatusHelper::TEMP_PLAYER_STATUS_APPROVED])
             ->pluck('player_id');
-        $list = Player::whereNotIn('id', $busyPlayerIds)->with('avatarModel')->get();
+        $list = Player::whereNotIn('id', $busyPlayerIds)->whereNot('id', \Auth::user()->id)->with('avatarModel')->get();
         return PlayerListResource::collection($list);
     }
 
