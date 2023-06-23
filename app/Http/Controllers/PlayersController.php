@@ -333,7 +333,7 @@ class PlayersController extends Controller
             return FailedResponse::make('Данный игрок не может сейчас принять игру');
         }
 
-        if (Invite::where('status', '=', StatusHelper::INVITE_STATUS_NEW)->exists()) {
+        if (Invite::where('player_id', $playerId)->where('status', '=', StatusHelper::INVITE_STATUS_NEW)->exists()) {
             return FailedResponse::make('Данный игрок уже приглашен');
         }
 
