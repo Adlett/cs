@@ -348,6 +348,60 @@
                 }
             }
         },
+        "/api/sockets/player_search_game_with_you": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Для показа списка игроков, которые ищут игру по тем же параметрам",
+                "description": "Приходит всем участникам поиска игры <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "b7e2d33e2b3383318d6601a622349c5b",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "with normal nicknames": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "player_search_game_with_you",
+                                            "data": [
+                                                {
+                                                    "nickname": "some_nickname1",
+                                                    "country_id": 1
+                                                },
+                                                {
+                                                    "nickname": "some_nickname2",
+                                                    "country_id": null
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "with null nicknames": {
+                                        "summary": "",
+                                        "value": {
+                                            "type": "player_search_game_with_you",
+                                            "data": [
+                                                {
+                                                    "nickname": null,
+                                                    "country_id": 1
+                                                },
+                                                {
+                                                    "nickname": "some_nickname2",
+                                                    "country_id": null
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/matches": {
             "get": {
                 "tags": [
@@ -2072,68 +2126,6 @@
                     "country_id": {
                         "description": "Страна",
                         "type": "integer"
-                    },
-                    "city_id": {
-                        "description": "Город",
-                        "type": "integer"
-                    },
-                    "team_id": {
-                        "description": "Команда",
-                        "type": "integer"
-                    },
-                    "name": {
-                        "description": "Имя",
-                        "type": "string"
-                    },
-                    "surname": {
-                        "description": "Фамилия",
-                        "type": "string"
-                    },
-                    "birth_date": {
-                        "description": "Дата рождения",
-                        "type": "string",
-                        "format": "date"
-                    },
-                    "sex": {
-                        "description": "Пол",
-                        "type": "integer"
-                    },
-                    "avatar_id": {
-                        "description": "Аватар",
-                        "type": "integer"
-                    }
-                },
-                "type": "object"
-            },
-            "SocketInviteCreated": {
-                "description": "Приходит игроку, которого пригласили в игру",
-                "required": [
-                    "rating"
-                ],
-                "properties": {
-                    "type": {
-                        "description": "invite_created",
-                        "type": "string",
-                        "example": "invite_created"
-                    },
-                    "data": {
-                        "description": "Страна",
-                        "type": "array",
-                        "items": {
-                            "properties": {
-                                "invite_id": {
-                                    "description": "invite_created",
-                                    "type": "string",
-                                    "example": "invite_created"
-                                },
-                                "type": {
-                                    "description": "invite_created",
-                                    "type": "string",
-                                    "example": "invite_created"
-                                }
-                            },
-                            "type": "object"
-                        }
                     },
                     "city_id": {
                         "description": "Город",

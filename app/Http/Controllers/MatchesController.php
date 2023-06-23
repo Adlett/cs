@@ -511,6 +511,8 @@ class MatchesController extends Controller
 //                    event(new GameFoundEvent($searchingMatch->id));
                     event(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_GAME_FOUND));
                     //todo начать отсчет времени, чтобы забанить игрока, если он не примет
+                } else {
+                    event(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU));
                 }
             }
 

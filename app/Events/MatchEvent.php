@@ -3,6 +3,7 @@
 namespace App\Events;
 
 use App\Models\Player;
+use App\Models\TempTeamPlayer;
 use App\Models\Vetoe;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PrivateChannel;
@@ -21,6 +22,7 @@ class MatchEvent implements ShouldBroadcastNow
     const TYPE_PLAYER_DROPPED = 'player_dropped';
     const TYPE_VOTE_CREATED = 'vote_created';
     const TYPE_MY_TURN_TO_VOTE = 'my_turn_to_vote';
+    const TYPE_PLAYER_SEARCH_GAME_WITH_YOU = 'player_search_game_with_you';
 
     /**
      * Create a new event instance.
@@ -28,11 +30,11 @@ class MatchEvent implements ShouldBroadcastNow
      * @return void
      */
     public function __construct(
-        public Player $player,
-        public int $matchId,
-        public string $type,
+        public Player  $player,
+        public int     $matchId,
+        public string  $type,
         public ?string $side = null,
-        public ?Vetoe $vetoe = null,
+        public ?Vetoe  $vetoe = null,
         public ?string $pickType = null,
     )
     {
@@ -94,6 +96,23 @@ class MatchEvent implements ShouldBroadcastNow
                     'player_id' => $this->player->id,
                 ],
             ],
+            self::TYPE_PLAYER_SEARCH_GAME_WITH_YOU => [
+                'type' => $this->type,
+                'data' => $this->getOtherPlayers(),
+            ],
         };
+    }
+
+    protected function getOtherPlayers(): array
+    {
+        $players = TempTeamPlayer::where('temp_match_id', $this->matchId)->with('player')->get();
+        $result = [];
+        foreach ($players as $tempPlayer) {
+            $result[] = [
+                'nickname' => data_get($tempPlayer, 'player.nickname'),
+                'country_id' => data_get($tempPlayer, 'player.country_id'),
+            ];
+        }
+        return $result;
     }
 }

@@ -192,6 +192,27 @@ class LeaguesController extends Controller
 
     }
 
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/player_search_game_with_you",
+     *      tags={"Веб сокеты"},
+     *      summary="Для показа списка игроков, которые ищут игру по тем же параметрам",
+     *      description="Приходит всем участникам поиска игры, если только этот игрок не только что начал поиск <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="with normal nicknames", value={"type":"player_search_game_with_you", "data":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary=""),
+     *              @OA\Examples(example="with null nicknames", value={"type":"player_search_game_with_you", "data":{{"nickname":null, "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary=""),
+     *          ),
+     *     )
+     *     )
+     */
+    public function player_search_game_with_you()
+    {
+
+    }
+
 //    /**
 //     * @OA\Get(
 //     *      path="/api/leagues",
