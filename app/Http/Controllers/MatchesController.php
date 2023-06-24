@@ -368,10 +368,10 @@ class MatchesController extends Controller
      */
     public function find(FindMatchRequest $request)
     {
-        $availableServers = RemoteServerHelper::available();
+        /*$availableServers = RemoteServerHelper::available();
         if (empty($availableServers)) {
             return FailedResponse::make('Нет доступных серверов');
-        }
+        }*/
         $currentPlayerId = \Auth::user()->id;
 
         if (TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::MATCH_STATUS_SEARCH)->exists()) {
