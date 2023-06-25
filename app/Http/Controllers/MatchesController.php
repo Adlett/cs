@@ -354,7 +354,7 @@ class MatchesController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="result", value={"success":true, "id":1}, summary="Ответ с ID созданного поиск-матча")
+     *              @OA\Examples(example="result", value={"success":true, "id":1, "players":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary="Ответ с ID созданного поиск-матча")
      *          ),
      *     ),
      * @OA\Response(
@@ -368,10 +368,10 @@ class MatchesController extends Controller
      */
     public function find(FindMatchRequest $request)
     {
-        /*$availableServers = RemoteServerHelper::available();
+        $availableServers = RemoteServerHelper::available();
         if (empty($availableServers)) {
             return FailedResponse::make('Нет доступных серверов');
-        }*/
+        }
         $currentPlayerId = \Auth::user()->id;
 
         if (TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::MATCH_STATUS_SEARCH)->exists()) {
@@ -520,9 +520,19 @@ class MatchesController extends Controller
             $searchingMatch = $this->createMatch($request);
         }
 
+        $players = TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->with('player')->get();
+        $result = [];
+        foreach ($players as $tempPlayer) {
+            $result[] = [
+                'nickname' => data_get($tempPlayer, 'player.nickname'),
+                'country_id' => data_get($tempPlayer, 'player.country_id'),
+            ];
+        }
+
         return response()->json([
             'success' => true,
             'id' => $searchingMatch->id,
+            'players' => $result,
         ]);
     }
 

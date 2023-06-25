@@ -354,7 +354,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Для показа списка игроков, которые ищут игру по тем же параметрам",
-                "description": "Приходит всем участникам поиска игры <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам поиска игры, если только этот игрок не только что начал поиск <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "b7e2d33e2b3383318d6601a622349c5b",
                 "responses": {
                     "200": {
@@ -575,7 +575,17 @@
                                         "summary": "Ответ с ID созданного поиск-матча",
                                         "value": {
                                             "success": true,
-                                            "id": 1
+                                            "id": 1,
+                                            "players": [
+                                                {
+                                                    "nickname": "some_nickname1",
+                                                    "country_id": 1
+                                                },
+                                                {
+                                                    "nickname": "some_nickname2",
+                                                    "country_id": null
+                                                }
+                                            ]
                                         }
                                     }
                                 }
