@@ -38,8 +38,8 @@ class LeaguesController extends Controller
      *          response=200,
      *          description="Пример",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="Приняли", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": true}}, summary=""),
-     *              @OA\Examples(example="Отклонили", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": false}}, summary=""),
+     *              @OA\Examples(example="Приняли", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": true, "nickname": "some_nickname"}}, summary=""),
+     *              @OA\Examples(example="Отклонили", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": false, "nickname": "some_nickname"}}, summary=""),
      *          ),
      *     )
      *     )

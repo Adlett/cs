@@ -68,7 +68,8 @@
                                             "type": "my_invite_processed",
                                             "data": {
                                                 "invite_id": 1,
-                                                "accepted": true
+                                                "accepted": true,
+                                                "nickname": "some_nickname"
                                             }
                                         }
                                     },
@@ -78,7 +79,8 @@
                                             "type": "my_invite_processed",
                                             "data": {
                                                 "invite_id": 1,
-                                                "accepted": false
+                                                "accepted": false,
+                                                "nickname": "some_nickname"
                                             }
                                         }
                                     }
@@ -1561,13 +1563,33 @@
                                     "Успешно": {
                                         "summary": "Приглашение успешно принято",
                                         "value": {
-                                            "success": true
+                                            "success": true,
+                                            "players": [
+                                                {
+                                                    "nickname": "some_nickname1",
+                                                    "country_id": 1
+                                                },
+                                                {
+                                                    "nickname": "some_nickname2",
+                                                    "country_id": null
+                                                }
+                                            ]
                                         }
                                     },
                                     "Неудачно": {
                                         "summary": "Ошибка при принятии приглашения",
                                         "value": {
-                                            "success": false
+                                            "success": false,
+                                            "players": [
+                                                {
+                                                    "nickname": "some_nickname1",
+                                                    "country_id": 1
+                                                },
+                                                {
+                                                    "nickname": "some_nickname2",
+                                                    "country_id": null
+                                                }
+                                            ]
                                         }
                                     }
                                 }

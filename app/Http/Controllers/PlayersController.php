@@ -325,11 +325,12 @@ class PlayersController extends Controller
      */
     public function invite(Request $request)
     {
+        $currentPlayerId = \Auth::user()->id;
         $playerId = $request->get('player_id');
 
         $player = Player::findOrFail($playerId);
 
-        if (!Player::canPlay($playerId)) {
+        if (!Player::canPlay($playerId) || $currentPlayerId == $playerId) {
             return FailedResponse::make('Данный игрок не может сейчас принять игру');
         }
 
@@ -403,8 +404,8 @@ class PlayersController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Приглашение успешно принято"),
-     *              @OA\Examples(example="Неудачно", value={"success":false}, summary="Ошибка при принятии приглашения")
+     *              @OA\Examples(example="Успешно", value={"success":true, "players":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary="Приглашение успешно принято"),
+     *              @OA\Examples(example="Неудачно", value={"success":false, "players":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary="Ошибка при принятии приглашения")
      *          ),
      *     ),
      * @OA\Response(
@@ -425,8 +426,24 @@ class PlayersController extends Controller
 //        event(new InviteProcessed($model, true));
         event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_MY_INVITE_PROCESSED, true));
 
+        $otherInvites = Invite::where('inviter_id', $model->inviter_id)
+            ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+            ->with('player')->get();
+        $result = [];
+        foreach ($otherInvites as $invite) {
+            $result[] = [
+                'nickname' => data_get($invite, 'player.nickname'),
+                'country_id' => data_get($invite, 'player.country_id'),
+            ];
+        }
+        $result[] = [
+            'nickname' => data_get($model, 'inviter.nickname'),
+            'country_id' => data_get($model, 'inviter.country_id'),
+        ];
+
         return response()->json([
             'success' => $success,
+            'players' => $result,
         ]);
     }
 

@@ -19,6 +19,9 @@ interface StatusHelper
     const INVITE_STATUS_NEW = 1;
     const INVITE_STATUS_APPROVED = 2;
     const INVITE_STATUS_DECLINED = 3;
+    const INVITE_STATUS_SEARCH_MATCH = 4;
+    const INVITE_STATUS_IN_ROOM = 5;
+    const INVITE_STATUS_GAME_FINISHED = 6;
 
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;

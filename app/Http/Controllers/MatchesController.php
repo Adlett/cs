@@ -17,6 +17,7 @@ use App\Http\Requests\Match\FindMatchRequest;
 use App\Http\Resources\MatchInfoResource;
 use App\Http\Resources\MatchListResource;
 use App\Http\Responses\FailedResponse;
+use App\Models\Invite;
 use App\Models\Matches;
 use App\Models\Player;
 use App\Models\TempMatch;
@@ -150,6 +151,7 @@ class MatchesController extends Controller
      */
     public function store(CreateMatchRequest $request)
     {
+        $currentPlayerId = Auth::user()->id;
         $model = new TempMatch();
 
         $model->fill($request->all());
@@ -185,7 +187,8 @@ class MatchesController extends Controller
 
         $friends = $request->get('friends', []);
 
-        $friends = $friends + [Auth::user()->id];
+        $friends = $friends + [$currentPlayerId];
+        $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
 
         foreach ($friends as $friend) {
             $teamPlayer = new TempTeamPlayer();
@@ -195,6 +198,11 @@ class MatchesController extends Controller
             $teamPlayer->temp_match_id = $model->id;
             $teamPlayer->save();
         }
+
+        Invite::where('inviter_id', $currentPlayerId)
+            ->whereIn('player_id', $friends)
+            ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+            ->update(['status' => StatusHelper::INVITE_STATUS_IN_ROOM]);
 
         return response()->json([
             'success' => true,
@@ -392,6 +400,7 @@ class MatchesController extends Controller
             foreach ($request->get('friends', []) as $friend) {
                 $friends[] = $friend;
             }
+            $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
 
 //                return [$team1Count, $team2Count];
 
@@ -475,6 +484,12 @@ class MatchesController extends Controller
                         //todo shuffle
                     }
                 }
+
+                Invite::where('inviter_id', $currentPlayerId)
+                    ->whereIn('player_id', $friends)
+                    ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                    ->update(['status' => StatusHelper::INVITE_STATUS_SEARCH_MATCH]);
+
                 if ($team1Count + $team2Count == 10) {
                     $searchingMatch->status = StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
                     $searchingMatch->save();
