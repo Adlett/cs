@@ -128,10 +128,16 @@ class PassportController extends Controller
             $nickName = 'None';
             foreach ($players as $player){
                 $nickName = $player->personaname;
+                $avatarUrl = $player->avatarfull;
                 break;
             }
 
-            $player = Player::firstOrCreate(['steam_id' => $steamID64], ['nickname' => $nickName, 'steam_id' => $steamID64]);
+            $player = Player::firstOrCreate(['steam_id' => $steamID64], ['nickname' => $nickName, 'steam_id' => $steamID64, 'external_avatar_url' => $avatarUrl]);
+
+            if(!$player->external_avatar_url){
+                $player->external_avatar_url = $avatarUrl;
+                $player->save();
+            }
 
             return \response()->json([
                 'success' => true,
@@ -150,7 +156,7 @@ class PassportController extends Controller
      *      tags={"Игроки"},
      *      summary="Получения никнейма текущего игрока",
      *      description="Для проверки токена",
-     *
+     *      security={ {"Bearer": {} }},
      *      @OA\Response(
      *          response=200,
      *          description="Success",
@@ -176,6 +182,9 @@ class PassportController extends Controller
                 if($file){
                     $avatar = Storage::disk('public')->url(Files::ORIGIN_DIR . $file->file_name);
                 }
+            }
+            if(!$avatar){
+                $avatar = $player->external_avatar_url;
             }
             return response()->json([
                 'success' => true,

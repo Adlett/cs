@@ -20,4 +20,6 @@ interface PlayerContract
     public const FIELD_SEX = 'sex';
     public const FIELD_BIRTH_DATE = 'birth_date';
     public const FIELD_AVATAR_ID = 'avatar_id';
+    public const FIELD_EXTERNAL_AVATAR_URL = 'external_avatar_url';
+
 }

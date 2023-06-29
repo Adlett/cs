@@ -122,6 +122,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @method static \Illuminate\Database\Eloquent\Builder|Player whereWinRate($value)
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
  * @property-read Files|null $avatarModel
+ * @property string $external_avatar_url
  * @mixin \Eloquent
  */
 class Player extends \Illuminate\Foundation\Auth\User
