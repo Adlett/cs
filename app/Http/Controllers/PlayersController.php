@@ -2,12 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\GameAccepted;
-use App\Events\InviteCreated;
-use App\Events\InviteProcessed;
 use App\Events\MatchEvent;
 use App\Events\PlayerEvent;
-use App\Helpers\RemoteTeamHelper;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\PlayerRequest;
 use App\Http\Resources\FileResource;
@@ -22,7 +18,6 @@ use App\Models\TempMatch;
 use App\Models\TempTeamPlayer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Facades\Image;
 use OpenApi\Annotations as OA;
@@ -199,9 +194,9 @@ class PlayersController extends Controller
      *      tags={"Игроки"},
      *      summary="Получение инфо о приглашениях, поиске игры и т.д.",
      *      description="<b>sent_invites</b> - отправленные МНОЙ приглашения <br>
-               <b>received_invites</b> - отправленные МНЕ приглашения <br>
-               <b>search</b> - Информация о поиске игры
-          ",
+    <b>received_invites</b> - отправленные МНЕ приглашения <br>
+    <b>search</b> - Информация о поиске игры
+    ",
      *      security={ {"Bearer": {} }},
      *
      *       @OA\Response(
@@ -210,47 +205,48 @@ class PlayersController extends Controller
      *          @OA\JsonContent(
      *
      *              @OA\Examples(example="result", value={
-                                            "search": {
-                                                "start_time": "2023-05-08T10:24:07.000000Z",
-                                                "players": {
-                                                    "Super D",
-                                                    "1212",
-                                                    "11123"
-                                                }
-                                            },
-                                            "received_invites": {
-                                                "id": 1,
-                                                "inviter": "1212",
-                                                "inviter_id": 3
-                                            },
-                                            "accept_game": true,
-                                            "accept_game_id": 10,
-                                            "sent_invites": null,
+    "search": {
+    "start_time": "2023-05-08T10:24:07.000000Z",
+    "players": {
+    "Super D",
+    "1212",
+    "11123"
+    }
+    },
+    "received_invites": {
+    "id": 1,
+    "inviter": "1212",
+    "inviter_id": 3,
+     *                                          "avatar" : "url"
+    },
+    "accept_game": true,
+    "accept_game_id": 10,
+    "sent_invites": null,
      *                                      "lobby_data":null
-                                        },
+    },
      *      summary="An result object."),
      *     @OA\Examples(example="result2", value={
-                                            "search": {
-                                                "start_time": "2023-05-08T10:24:07.000000Z",
-                                                "players": {
-                                                    "Super D",
-                                                    "1212",
-                                                    "11123"
-                                                }
-                                            },
-                                            "received_invites": null,
-                                            "accept_game": false,
-                                            "accept_game_id": null,
-                                            "sent_invites": {
+    "search": {
+    "start_time": "2023-05-08T10:24:07.000000Z",
+    "players": {
+    "Super D",
+    "1212",
+    "11123"
+    }
+    },
+    "received_invites": null,
+    "accept_game": false,
+    "accept_game_id": null,
+    "sent_invites": {
      *                                          2:3,
      *                                          4:1,
      *                                          3:2
      *                                      },
      *                                      "lobby_data": {
-     *                                          {"nickname":"some_nickname1", "country_id":1, "player_id": 1},
-     *                                          {"nickname":"some_nickname2", "country_id":null, "player_id": 2}
-*                                           }
-                                        },
+     *                                          {"nickname":"some_nickname1", "country_id":1, "player_id": 1, "avatar" : null},
+     *                                          {"nickname":"some_nickname2", "country_id":null, "player_id": 2, "avatar" : "url"}
+     *                                           }
+    },
      *      summary="An result object 2."),
      *
      *     )
@@ -269,8 +265,9 @@ class PlayersController extends Controller
         if ($invite) {
             $inviteInfo = [
                 'id' => $invite->id,
-                'inviter' => data_get($invite, 'inviter.nickname'),
+                'inviter' => $invite->inviter?->nickname,
                 'inviter_id' => $invite->inviter_id,
+                'avatar' => $invite->inviter?->avatarUrl(),
             ];
         }
 
@@ -298,7 +295,7 @@ class PlayersController extends Controller
 
         $myInvites2 = null;
 
-        if($myInvites->count()){
+        if ($myInvites->count()) {
             $myInvites2 = $myInvites->mapWithKeys(function ($item) {
                 return [$item->player_id => $item->status];
             });
@@ -309,13 +306,14 @@ class PlayersController extends Controller
         $ownLobbyInvites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
             ->where('inviter_id', $currentPlayerId)->get();
 
-        if($ownLobbyInvites->count()){
+        if ($ownLobbyInvites->count()) {
             $lobbyData = [];
-            foreach ($ownLobbyInvites as $invite){
+            foreach ($ownLobbyInvites as $invite) {
                 $lobbyData[] = [
-                    'nickname' => data_get($invite, 'player.nickname'),
+                    'nickname' => $invite->player?->nickname,
                     'player_id' => $invite->player_id,
-                    'country_id' => data_get($invite, 'player.country_id'),
+                    'country_id' => $invite->player?->country_id,
+                    'avatar' => $invite->player?->avatarUrl(),
                 ];
             }
 
@@ -323,28 +321,31 @@ class PlayersController extends Controller
                 'nickname' => $currentPlayer->nickname,
                 'player_id' => $currentPlayerId,
                 'country_id' => $currentPlayer->country_id,
+                'avatar' => $currentPlayer->avatarUrl(),
             ];
         } else {
             $notMyLobbyInvite = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                 ->where('player_id', $currentPlayerId)->first();
 
-            if($notMyLobbyInvite){
+            if ($notMyLobbyInvite) {
                 $notMyLobbyAllInvites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $notMyLobbyInvite->inviter_id)->get();
 
                 $lobbyData = [];
-                foreach ($notMyLobbyAllInvites as $invite){
+                foreach ($notMyLobbyAllInvites as $invite) {
                     $lobbyData[] = [
-                        'nickname' => data_get($invite, 'player.nickname'),
+                        'nickname' => $invite->player?->nickname,
                         'player_id' => $invite->player_id,
-                        'country_id' => data_get($invite, 'player.country_id'),
+                        'country_id' => $invite->player?->country_id,
+                        'avatar' => $invite->player?->avatarUrl(),
                     ];
                 }
 
                 $lobbyData[] = [
-                    'nickname' => data_get($notMyLobbyInvite, 'inviter.nickname'),
+                    'nickname' => $notMyLobbyInvite->inviter?->nickname,
                     'player_id' => $notMyLobbyInvite->inviter_id,
-                    'country_id' => data_get($notMyLobbyInvite, 'inviter.country_id'),
+                    'country_id' => $notMyLobbyInvite->inviter?->country_id,
+                    'avatar' => $notMyLobbyInvite->inviter?->avatarUrl(),
                 ];
             }
         }
@@ -372,10 +373,10 @@ class PlayersController extends Controller
      *             mediaType="application/json",
      *             @OA\Schema(
      *                 @OA\Property(
-             *           description="ID игрока, которого приглашают",
-             *           property="player_id",
-             *           type="integer"
-             *         )
+     *           description="ID игрока, которого приглашают",
+     *           property="player_id",
+     *           type="integer"
+     *         )
      *             )
      *         )
      *      ),
@@ -407,7 +408,11 @@ class PlayersController extends Controller
             return FailedResponse::make('Данный игрок не может сейчас принять игру');
         }
 
-        if (Invite::where('player_id', $playerId)->where('status', '=', StatusHelper::INVITE_STATUS_NEW)->exists()) {
+        if (Invite::where('player_id', $playerId)->where(function ($q) {
+            $q->where('status', StatusHelper::INVITE_STATUS_NEW)
+                ->orWhere('status', StatusHelper::INVITE_STATUS_APPROVED)
+                ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
+        })->exists()) {
             return FailedResponse::make('Данный игрок уже приглашен');
         }
 
@@ -449,9 +454,7 @@ class PlayersController extends Controller
         broadcast(new MatchEvent($player, $model->id, MatchEvent::TYPE_GAME_ACCEPTED))->toOthers();
 
         if ($approvedCount == 10) {
-            //todo send server IP
-            //todo create teams in server
-            //todo create match in server
+            event(new MatchEvent($player, $model->id, MatchEvent::TYPE_GAME_IS_READY));
         }
 
         return response()->json([
@@ -477,8 +480,8 @@ class PlayersController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="Успешно", value={"success":true, "players":{{"nickname":"some_nickname1", "country_id":1, "player_id": 1}, {"nickname":"some_nickname2", "country_id":null, "player_id": 2}}}, summary="Приглашение успешно принято"),
-     *              @OA\Examples(example="Неудачно", value={"success":false, "players":{{"nickname":"some_nickname1", "country_id":1, "player_id": 1}, {"nickname":"some_nickname2", "country_id":null, "player_id": 2}}}, summary="Ошибка при принятии приглашения")
+     *              @OA\Examples(example="Успешно", value={"success":true, "players":{{"nickname":"some_nickname1", "country_id":1, "player_id": 1}, {"nickname":"some_nickname2", "country_id":null, "player_id": 2, "avatar": "some_url"}}}, summary="Приглашение успешно принято"),
+     *              @OA\Examples(example="Неудачно", value={"success":false, "players":{{"nickname":"some_nickname1", "country_id":1, "player_id": 1}, {"nickname":"some_nickname2", "country_id":null, "player_id": 2, "avatar": "some_url"}}}, summary="Ошибка при принятии приглашения")
      *          ),
      *     ),
      * @OA\Response(
@@ -505,15 +508,17 @@ class PlayersController extends Controller
         $result = [];
         foreach ($otherInvites as $invite) {
             $result[] = [
-                'nickname' => data_get($invite, 'player.nickname'),
-                'country_id' => data_get($invite, 'player.country_id'),
-                'player_id' => $invite->player_id
+                'nickname' => $invite->player?->nickname,
+                'country_id' => $invite->player?->country_id,
+                'player_id' => $invite->player_id,
+                'avatar' => $invite->player?->avatarUrl(),
             ];
         }
         $result[] = [
-            'nickname' => data_get($model, 'inviter.nickname'),
-            'country_id' => data_get($model, 'inviter.country_id'),
+            'nickname' => $model->inviter?->nickname,
+            'country_id' => $model->inviter?->country_id,
             'player_id' => $model->inviter_id,
+            'avatar' => $model->inviter?->avatarUrl(),
         ];
 
         return response()->json([
@@ -680,7 +685,7 @@ class PlayersController extends Controller
 
         $avatarId = \Auth::user()->avatar_id;
 
-        if($avatarId != $id){
+        if ($avatarId != $id) {
             return FailedResponse::make('Не получилось)');
         }
 
@@ -698,7 +703,6 @@ class PlayersController extends Controller
             'success' => true,
         ]);
     }
-
 
 
     /**

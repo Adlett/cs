@@ -36,7 +36,8 @@
                                             "data": {
                                                 "invite_id": 1,
                                                 "inviter": "some_nickname",
-                                                "inviter_id": 2
+                                                "inviter_id": 2,
+                                                "avatar": "url"
                                             }
                                         }
                                     }
@@ -70,7 +71,8 @@
                                                 "invite_id": 1,
                                                 "accepted": true,
                                                 "nickname": "some_nickname",
-                                                "player_id": 1
+                                                "player_id": 1,
+                                                "avatar": "url"
                                             }
                                         }
                                     },
@@ -82,7 +84,8 @@
                                                 "invite_id": 1,
                                                 "accepted": false,
                                                 "nickname": "some_nickname",
-                                                "player_id": 1
+                                                "player_id": 1,
+                                                "avatar": "url"
                                             }
                                         }
                                     }
@@ -146,7 +149,8 @@
                                             "type": "game_accepted",
                                             "data": {
                                                 "match_id": 1,
-                                                "player_id": 2
+                                                "player_id": 2,
+                                                "avatar": "some_url"
                                             }
                                         }
                                     }
@@ -243,7 +247,8 @@
                                                 "match_id": 1,
                                                 "player_id": 2,
                                                 "nickname": "some_nickname",
-                                                "side": "team1"
+                                                "side": "team1",
+                                                "avatar": "url"
                                             }
                                         }
                                     },
@@ -255,7 +260,8 @@
                                                 "match_id": 1,
                                                 "player_id": 2,
                                                 "nickname": "some_nickname",
-                                                "side": "team2"
+                                                "side": "team2",
+                                                "avatar": "url"
                                             }
                                         }
                                     }
@@ -374,11 +380,13 @@
                                             "data": [
                                                 {
                                                     "nickname": "some_nickname1",
-                                                    "country_id": 1
+                                                    "country_id": 1,
+                                                    "avatar": null
                                                 },
                                                 {
                                                     "nickname": "some_nickname2",
-                                                    "country_id": null
+                                                    "country_id": null,
+                                                    "avatar": "some_url"
                                                 }
                                             ]
                                         }
@@ -390,13 +398,57 @@
                                             "data": [
                                                 {
                                                     "nickname": null,
-                                                    "country_id": 1
+                                                    "country_id": 1,
+                                                    "avatar": null
                                                 },
                                                 {
                                                     "nickname": "some_nickname2",
-                                                    "country_id": null
+                                                    "country_id": null,
+                                                    "avatar": "some_url"
                                                 }
                                             ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/game_is_ready": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Для показа данных игрового сервера",
+                "description": "Приходит всем участникам поиска игры когда все приняли игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "operationId": "2392bffd1081cc57761aa114badd56f8",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "with normal server data": {
+                                        "summary": "Когда все нормально",
+                                        "value": {
+                                            "type": "game_is_ready",
+                                            "data": {
+                                                "ip": "123.254.26.54",
+                                                "port": 2005
+                                            }
+                                        }
+                                    },
+                                    "with null server data": {
+                                        "summary": "Когда нет доступных серверов или не найден матч",
+                                        "value": {
+                                            "type": "game_is_ready",
+                                            "data": {
+                                                "ip": null,
+                                                "port": null
+                                            }
                                         }
                                     }
                                 }
@@ -1461,7 +1513,8 @@
                                             "received_invites": {
                                                 "id": 1,
                                                 "inviter": "1212",
-                                                "inviter_id": 3
+                                                "inviter_id": 3,
+                                                "avatar": "url"
                                             },
                                             "accept_game": true,
                                             "accept_game_id": 10,
@@ -1492,12 +1545,14 @@
                                                 {
                                                     "nickname": "some_nickname1",
                                                     "country_id": 1,
-                                                    "player_id": 1
+                                                    "player_id": 1,
+                                                    "avatar": null
                                                 },
                                                 {
                                                     "nickname": "some_nickname2",
                                                     "country_id": null,
-                                                    "player_id": 2
+                                                    "player_id": 2,
+                                                    "avatar": "url"
                                                 }
                                             ]
                                         }
@@ -1614,7 +1669,8 @@
                                                 {
                                                     "nickname": "some_nickname2",
                                                     "country_id": null,
-                                                    "player_id": 2
+                                                    "player_id": 2,
+                                                    "avatar": "some_url"
                                                 }
                                             ]
                                         }
@@ -1632,7 +1688,8 @@
                                                 {
                                                     "nickname": "some_nickname2",
                                                     "country_id": null,
-                                                    "player_id": 2
+                                                    "player_id": 2,
+                                                    "avatar": "some_url"
                                                 }
                                             ]
                                         }

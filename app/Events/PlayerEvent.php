@@ -49,18 +49,20 @@ class PlayerEvent implements ShouldBroadcastNow
             self::TYPE_MY_INVITE_PROCESSED => [
                 'type' => $this->type,
                 'data' => [
-                    'invite_id' => $this->invite->id,
+                    'invite_id' => $this->invite?->id,
                     'accepted' => $this->accepted,
-                    'nickname' => data_get($this->invite, 'player.nickname'),
-                    'player_id' => $this->invite->player_id,
+                    'nickname' => $this->invite?->player?->nickname,
+                    'player_id' => $this->invite?->player_id,
+                    'avatar' => $this->invite?->player?->avatarUrl(),
                 ],
             ],
             self::TYPE_INVITE_CREATED => [
                 'type' => $this->type,
                 'data' => [
-                    'invite_id' => $this->invite->id,
-                    'inviter' => data_get($this->invite, 'inviter.nickname'),
-                    'inviter_id' => $this->invite->inviter_id,
+                    'invite_id' => $this->invite?->id,
+                    'inviter' => $this->invite?->inviter?->nickname,
+                    'inviter_id' => $this->invite?->inviter_id,
+                    'avatar' => $this->invite?->inviter?->avatarUrl(),
                 ],
             ],
         };

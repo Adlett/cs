@@ -18,7 +18,7 @@ class LeaguesController extends Controller
      *          response=200,
      *          description="Пример",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="example", value={"type":"invite_created", "data":{"invite_id":1,"inviter": "some_nickname","inviter_id": 2}}, summary=""),
+     *              @OA\Examples(example="example", value={"type":"invite_created", "data":{"invite_id":1,"inviter": "some_nickname","inviter_id": 2, "avatar": "url"}}, summary=""),
      *          ),
      *     )
      *     )
@@ -38,8 +38,8 @@ class LeaguesController extends Controller
      *          response=200,
      *          description="Пример",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="Приняли", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": true, "nickname": "some_nickname", "player_id": 1}}, summary=""),
-     *              @OA\Examples(example="Отклонили", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": false, "nickname": "some_nickname", "player_id": 1}}, summary=""),
+     *              @OA\Examples(example="Приняли", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": true, "nickname": "some_nickname", "player_id": 1, "avatar": "url"}}, summary=""),
+     *              @OA\Examples(example="Отклонили", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": false, "nickname": "some_nickname", "player_id": 1, "avatar": "url"}}, summary=""),
      *          ),
      *     )
      *     )
@@ -79,7 +79,7 @@ class LeaguesController extends Controller
      *          response=200,
      *          description="Пример",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="example", value={"type":"game_accepted", "data":{"match_id":1,"player_id": 2}}, summary=""),
+     *              @OA\Examples(example="example", value={"type":"game_accepted", "data":{"match_id":1,"player_id": 2, "avatar": "some_url"}}, summary=""),
      *          ),
      *     )
      *     )
@@ -139,8 +139,8 @@ class LeaguesController extends Controller
      *          response=200,
      *          description="Пример",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="team1", value={"type":"player_enter_into_room", "data":{"match_id":1,"player_id": 2, "nickname": "some_nickname", "side":"team1"}}, summary=""),
-     *              @OA\Examples(example="team2", value={"type":"player_enter_into_room", "data":{"match_id":1,"player_id": 2, "nickname": "some_nickname", "side":"team2"}}, summary=""),
+     *              @OA\Examples(example="team1", value={"type":"player_enter_into_room", "data":{"match_id":1,"player_id": 2, "nickname": "some_nickname", "side":"team1", "avatar": "url"}}, summary=""),
+     *              @OA\Examples(example="team2", value={"type":"player_enter_into_room", "data":{"match_id":1,"player_id": 2, "nickname": "some_nickname", "side":"team2", "avatar": "url"}}, summary=""),
      *          ),
      *     )
      *     )
@@ -202,13 +202,34 @@ class LeaguesController extends Controller
      *          response=200,
      *          description="Пример",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="with normal nicknames", value={"type":"player_search_game_with_you", "data":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary=""),
-     *              @OA\Examples(example="with null nicknames", value={"type":"player_search_game_with_you", "data":{{"nickname":null, "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary=""),
+     *              @OA\Examples(example="with normal nicknames", value={"type":"player_search_game_with_you", "data":{{"nickname":"some_nickname1", "country_id":1, "avatar": null}, {"nickname":"some_nickname2", "country_id":null, "avatar": "some_url"}}}, summary=""),
+     *              @OA\Examples(example="with null nicknames", value={"type":"player_search_game_with_you", "data":{{"nickname":null, "country_id":1, "avatar": null}, {"nickname":"some_nickname2", "country_id":null, "avatar": "some_url"}}}, summary=""),
      *          ),
      *     )
      *     )
      */
     public function player_search_game_with_you()
+    {
+
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/game_is_ready",
+     *      tags={"Веб сокеты"},
+     *      summary="Для показа данных игрового сервера",
+     *      description="Приходит всем участникам поиска игры когда все приняли игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="with normal server data", value={"type":"game_is_ready", "data":{"ip":"123.254.26.54", "port":2005}}, summary="Когда все нормально"),
+     *              @OA\Examples(example="with null server data", value={"type":"game_is_ready", "data":{"ip":null, "port":null}}, summary="Когда нет доступных серверов или не найден матч"),
+     *          ),
+     *     )
+     *     )
+     */
+    public function game_is_ready()
     {
 
     }

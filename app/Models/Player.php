@@ -204,6 +204,8 @@ class Player extends \Illuminate\Foundation\Auth\User
         $avatar = null;
         if($this->avatarModel){
             $avatar = Storage::disk('public')->url(Files::ORIGIN_DIR . $this->avatarModel->file_name);
+        } else {
+            $avatar = $this->external_avatar_url;
         }
 
         return $avatar;

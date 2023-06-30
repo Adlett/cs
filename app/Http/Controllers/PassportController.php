@@ -176,21 +176,12 @@ class PassportController extends Controller
 //        return \Auth::user();
         if (Auth::guard()->check()) {
             $player = Auth::user();
-            $avatar = null;
-            if($player->avatar_id){
-                $file = Files::where('id', $player->avatar_id)->first();
-                if($file){
-                    $avatar = Storage::disk('public')->url(Files::ORIGIN_DIR . $file->file_name);
-                }
-            }
-            if(!$avatar){
-                $avatar = $player->external_avatar_url;
-            }
+
             return response()->json([
                 'success' => true,
                 'nickname' => $player->nickname,
                 'id' => $player->id,
-                'avatar' => $avatar,
+                'avatar' => $player->avatarUrl(),
             ]);
         }
 

@@ -3,6 +3,7 @@
 namespace App\Events;
 
 use App\Models\Player;
+use App\Models\TempMatch;
 use App\Models\TempTeamPlayer;
 use App\Models\Vetoe;
 use Illuminate\Broadcasting\InteractsWithSockets;
@@ -23,6 +24,7 @@ class MatchEvent implements ShouldBroadcastNow
     const TYPE_VOTE_CREATED = 'vote_created';
     const TYPE_MY_TURN_TO_VOTE = 'my_turn_to_vote';
     const TYPE_PLAYER_SEARCH_GAME_WITH_YOU = 'player_search_game_with_you';
+    const TYPE_GAME_IS_READY = 'game_is_ready';
 
     /**
      * Create a new event instance.
@@ -59,11 +61,19 @@ class MatchEvent implements ShouldBroadcastNow
     public function broadcastWith()
     {
         return match ($this->type) {
-            self::TYPE_GAME_ACCEPTED, self::TYPE_PLAYER_EXITED_FROM_ROOM, self::TYPE_PLAYER_DROPPED => [
+             self::TYPE_PLAYER_EXITED_FROM_ROOM, self::TYPE_PLAYER_DROPPED => [
                 'type' => $this->type,
                 'data' => [
                     'match_id' => $this->matchId,
                     'player_id' => $this->player->id,
+                ],
+            ],
+            self::TYPE_GAME_ACCEPTED => [
+                'type' => $this->type,
+                'data' => [
+                    'match_id' => $this->matchId,
+                    'player_id' => $this->player?->id,
+                    'avatar' => $this->player?->avatarUrl(),
                 ],
             ],
             self::TYPE_GAME_FOUND => [
@@ -76,9 +86,10 @@ class MatchEvent implements ShouldBroadcastNow
                 'type' => $this->type,
                 'data' => [
                     'match_id' => $this->matchId,
-                    'nickname' => $this->player->nickname,
-                    'player_id' => $this->player->id,
+                    'nickname' => $this->player?->nickname,
+                    'player_id' => $this->player?->id,
                     'side' => $this->side,
+                    'avatar' => $this->player?->avatarUrl(),
                 ],
             ],
             self::TYPE_VOTE_CREATED => [
@@ -100,19 +111,33 @@ class MatchEvent implements ShouldBroadcastNow
                 'type' => $this->type,
                 'data' => $this->getOtherPlayers(),
             ],
+            self::TYPE_GAME_IS_READY => [
+                'type' => $this->type,
+                'data' => $this->getMatchServerData(),
+            ]
         };
     }
 
-    protected function getOtherPlayers(): array
+    private function getOtherPlayers(): array
     {
         $players = TempTeamPlayer::where('temp_match_id', $this->matchId)->with('player')->get();
         $result = [];
         foreach ($players as $tempPlayer) {
             $result[] = [
-                'nickname' => data_get($tempPlayer, 'player.nickname'),
-                'country_id' => data_get($tempPlayer, 'player.country_id'),
+                'nickname' => $tempPlayer->player?->nickname,
+                'country_id' => $tempPlayer->player?->country_id,
+                'avatar' => $tempPlayer->player?->avatarUrl(),
             ];
         }
         return $result;
+    }
+
+    private function getMatchServerData():array
+    {
+        $match = TempMatch::find($this->matchId);
+        return [
+            'ip' => $match?->server_ip,
+            'port' => $match?->server_port,
+        ];
     }
 }
