@@ -743,4 +743,37 @@ class PlayersController extends Controller
             'success' => true,
         ]);
     }
+
+    /**
+     * @OA\Post(
+     *      path="/api/players/exit-lobby",
+     *      tags={"Приглашения"},
+     *      summary="Выйти из лобби",
+     *      description="Выйти из лобби",
+     *     security={ {"Bearer": {} }},
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Успешно")
+     *          ),
+     *     ),
+     * )
+     */
+    public function exitLobby()
+    {
+        $playerId = \Auth::user()->id;
+
+        $invite = Invite::where('player_id', $playerId)
+            ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+            ->first();
+        if($invite){
+            broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_PLAYER_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
+        }
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
 }

@@ -458,6 +458,37 @@
                 }
             }
         },
+        "/api/sockets/player_exited_from_lobby": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Когда игрок покинул лобби",
+                "description": "Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+                "operationId": "ea23da7891bb348411ea0789767534c4",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "with normal server data": {
+                                        "summary": "Когда все нормально",
+                                        "value": {
+                                            "type": "player_exited_from_lobby",
+                                            "data": {
+                                                "player_id": 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/matches": {
             "get": {
                 "tags": [
@@ -1490,7 +1521,7 @@
                     "Игроки"
                 ],
                 "summary": "Получение инфо о приглашениях, поиске игры и т.д.",
-                "description": "<b>sent_invites</b> - отправленные МНОЙ приглашения <br>\n               <b>received_invites</b> - отправленные МНЕ приглашения <br>\n               <b>search</b> - Информация о поиске игры\n          ",
+                "description": "<b>sent_invites</b> - отправленные МНОЙ приглашения <br>\n    <b>received_invites</b> - отправленные МНЕ приглашения <br>\n    <b>search</b> - Информация о поиске игры\n    ",
                 "operationId": "5107e37ad2eb51b8f71cbcc6772c5849",
                 "responses": {
                     "200": {
@@ -1929,6 +1960,39 @@
                     },
                     "404": {
                         "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/players/exit-lobby": {
+            "post": {
+                "tags": [
+                    "Приглашения"
+                ],
+                "summary": "Выйти из лобби",
+                "description": "Выйти из лобби",
+                "operationId": "792088d01f445ab5d69d1083454c2782",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Успешно",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 },
                 "security": [

@@ -4,7 +4,6 @@ namespace App\Events;
 
 use App\Models\Invite;
 use App\Models\Player;
-use App\Models\Vetoe;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
@@ -17,13 +16,14 @@ class PlayerEvent implements ShouldBroadcastNow
 
     const TYPE_INVITE_CREATED = 'invite_created';
     const TYPE_MY_INVITE_PROCESSED = 'my_invite_processed';
+    const TYPE_PLAYER_EXITED_FROM_LOBBY = 'player_exited_from_lobby';
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct(public Player $player, public Invite $invite, public string $type, public bool $accepted = true)
+    public function __construct(public Player $player, public Invite $invite, public string $type, public bool $accepted = true, public $exitedPlayerId = null)
     {
         //
     }
@@ -65,6 +65,12 @@ class PlayerEvent implements ShouldBroadcastNow
                     'avatar' => $this->invite?->inviter?->avatarUrl(),
                 ],
             ],
+            self::TYPE_PLAYER_EXITED_FROM_LOBBY => [
+                'type' => $this->type,
+                'data' => [
+                    'player_id' => $this->exitedPlayerId,
+                ],
+            ]
         };
     }
 }

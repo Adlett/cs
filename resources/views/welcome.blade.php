@@ -19,6 +19,11 @@
                 font-family: 'Nunito', sans-serif;
             }
         </style>
+        <script src="https://js.pusher.com/7.0/pusher.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/laravel-echo/1.15.1/echo.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/laravel-echo/1.15.1/echo.common.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/laravel-echo/1.15.1/echo.iife.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/laravel-echo/1.15.1/echo.min.js"></script>
     </head>
     <body class="antialiased">
         <div class="relative flex items-top justify-center min-h-screen bg-gray-100 dark:bg-gray-900 sm:items-center py-4 sm:pt-0">
@@ -80,13 +85,10 @@
                         }
                     });
 
-                    var channel = pusher.subscribe('private-game.accepted.' + {{$id ?? 1}});
+                    var channel = pusher.subscribe('private-player.' + {{$id ?? 1}});
                     console.log(channel)
-                    channel.bind('.game.accepted', function(data) {
+                    channel.bind('.player.data', function(data) {
                         // console.log(data)
-                        // console.log('11111')
-                        // alert(JSON.stringify(data))
-                        // app.messages.push(JSON.stringify(data)); //Data assignment
                     });
                 </script>
 
