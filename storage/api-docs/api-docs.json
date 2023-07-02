@@ -489,6 +489,37 @@
                 }
             }
         },
+        "/api/sockets/creator_exited_from_lobby": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Когда создатель покинул лобби",
+                "description": "Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+                "operationId": "a63f3556e1c3d3e263fbb26c5db1328e",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "with normal server data": {
+                                        "summary": "Когда все нормально",
+                                        "value": {
+                                            "type": "creator_exited_from_lobby",
+                                            "data": {
+                                                "player_id": 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/matches": {
             "get": {
                 "tags": [

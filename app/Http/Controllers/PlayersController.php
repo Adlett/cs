@@ -765,12 +765,22 @@ class PlayersController extends Controller
     {
         $playerId = \Auth::user()->id;
 
-        $invite = Invite::where('player_id', $playerId)
-            ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+        $invite = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+            ->where(function($q) use ($playerId){
+                $q->where('player_id', $playerId)
+                    ->orWhere('inviter_id', $playerId);
+            })
             ->first();
         if($invite){
-            broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_PLAYER_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
-            $invite->delete();
+            if($invite->player_id == $playerId){
+                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_PLAYER_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
+                $invite->delete();
+            } elseif ($invite->inviter_id == $playerId){
+                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_CREATOR_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
+                Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                    ->where('inviter_id', $playerId)->delete();
+            }
+
         }
 
         return response()->json([

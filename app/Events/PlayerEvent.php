@@ -17,6 +17,7 @@ class PlayerEvent implements ShouldBroadcastNow
     const TYPE_INVITE_CREATED = 'invite_created';
     const TYPE_MY_INVITE_PROCESSED = 'my_invite_processed';
     const TYPE_PLAYER_EXITED_FROM_LOBBY = 'player_exited_from_lobby';
+    const TYPE_CREATOR_EXITED_FROM_LOBBY = 'creator_exited_from_lobby';
 
     /**
      * Create a new event instance.
@@ -65,12 +66,12 @@ class PlayerEvent implements ShouldBroadcastNow
                     'avatar' => $this->invite?->inviter?->avatarUrl(),
                 ],
             ],
-            self::TYPE_PLAYER_EXITED_FROM_LOBBY => [
+            self::TYPE_PLAYER_EXITED_FROM_LOBBY, self::TYPE_CREATOR_EXITED_FROM_LOBBY => [
                 'type' => $this->type,
                 'data' => [
                     'player_id' => $this->exitedPlayerId,
                 ],
-            ]
+            ],
         };
     }
 }

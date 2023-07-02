@@ -254,6 +254,26 @@ class LeaguesController extends Controller
 
     }
 
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/creator_exited_from_lobby",
+     *      tags={"Веб сокеты"},
+     *      summary="Когда создатель покинул лобби",
+     *      description="Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="with normal server data", value={"type":"creator_exited_from_lobby", "data":{"player_id":1}}, summary="Когда все нормально"),
+     *          ),
+     *     )
+     *     )
+     */
+    public function creator_exited_from_lobby()
+    {
+
+    }
+
 //    /**
 //     * @OA\Get(
 //     *      path="/api/leagues",
