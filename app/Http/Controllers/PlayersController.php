@@ -770,6 +770,7 @@ class PlayersController extends Controller
             ->first();
         if($invite){
             broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_PLAYER_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
+            $invite->delete();
         }
 
         return response()->json([
