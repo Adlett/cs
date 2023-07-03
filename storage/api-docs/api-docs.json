@@ -1608,13 +1608,15 @@
                                                     "nickname": "some_nickname1",
                                                     "country_id": 1,
                                                     "player_id": 1,
-                                                    "avatar": null
+                                                    "avatar": null,
+                                                    "is_creator": true
                                                 },
                                                 {
                                                     "nickname": "some_nickname2",
                                                     "country_id": null,
                                                     "player_id": 2,
-                                                    "avatar": "url"
+                                                    "avatar": "url",
+                                                    "is_creator": false
                                                 }
                                             ]
                                         }

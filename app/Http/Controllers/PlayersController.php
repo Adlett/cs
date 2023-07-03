@@ -243,8 +243,8 @@ class PlayersController extends Controller
      *                                          3:2
      *                                      },
      *                                      "lobby_data": {
-     *                                          {"nickname":"some_nickname1", "country_id":1, "player_id": 1, "avatar" : null},
-     *                                          {"nickname":"some_nickname2", "country_id":null, "player_id": 2, "avatar" : "url"}
+     *                                          {"nickname":"some_nickname1", "country_id":1, "player_id": 1, "avatar" : null, "is_creator":true},
+     *                                          {"nickname":"some_nickname2", "country_id":null, "player_id": 2, "avatar" : "url", "is_creator":false}
      *                                           }
     },
      *      summary="An result object 2."),
@@ -314,6 +314,7 @@ class PlayersController extends Controller
                     'player_id' => $invite->player_id,
                     'country_id' => $invite->player?->country_id,
                     'avatar' => $invite->player?->avatarUrl(),
+                    'is_creator' => false,
                 ];
             }
 
@@ -322,6 +323,7 @@ class PlayersController extends Controller
                 'player_id' => $currentPlayerId,
                 'country_id' => $currentPlayer->country_id,
                 'avatar' => $currentPlayer->avatarUrl(),
+                'is_creator' => true,
             ];
         } else {
             $notMyLobbyInvite = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
@@ -338,6 +340,7 @@ class PlayersController extends Controller
                         'player_id' => $invite->player_id,
                         'country_id' => $invite->player?->country_id,
                         'avatar' => $invite->player?->avatarUrl(),
+                        'is_creator' => false,
                     ];
                 }
 
@@ -346,6 +349,7 @@ class PlayersController extends Controller
                     'player_id' => $notMyLobbyInvite->inviter_id,
                     'country_id' => $notMyLobbyInvite->inviter?->country_id,
                     'avatar' => $notMyLobbyInvite->inviter?->avatarUrl(),
+                    'is_creator' => true,
                 ];
             }
         }
