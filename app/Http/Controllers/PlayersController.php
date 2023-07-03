@@ -416,6 +416,14 @@ class PlayersController extends Controller
             return FailedResponse::make('Данный игрок уже приглашен');
         }
 
+        if (Invite::where('player_id', $currentPlayerId)->where(function ($q) {
+            $q->where('status', StatusHelper::INVITE_STATUS_NEW)
+                ->orWhere('status', StatusHelper::INVITE_STATUS_APPROVED)
+                ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
+        })->exists()) {
+            return FailedResponse::make('Сейчас Вы не можете приглашать игроков');
+        }
+
         $model = new Invite([
             'player_id' => $playerId,
         ]);
