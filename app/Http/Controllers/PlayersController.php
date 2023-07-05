@@ -594,7 +594,7 @@ class PlayersController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="Успешно", value={"data":{{"id":1, "nickname":"test nick1", "avatar":"some_url"}, {"id":2, "nickname":"test nick2", "avatar":null}}}, summary="Приглашение успешно отклонено")
+     *              @OA\Examples(example="Успешно", value={"data":{{"id":1, "nickname":"test nick1", "avatar":"some_url", "invited":true}, {"id":2, "nickname":"test nick2", "avatar":null, "invited":false}}}, summary="Приглашение успешно отклонено")
      *          ),
      *     )
      *     )
@@ -603,7 +603,11 @@ class PlayersController extends Controller
     {
         $busyPlayerIds = TempTeamPlayer::whereIn('status', [StatusHelper::TEMP_PLAYER_STATUS_APPROVED])
             ->pluck('player_id');
-        $list = Player::whereNotIn('id', $busyPlayerIds)->whereNot('id', \Auth::user()->id)->with('avatarModel')->get();
+        $approvedInvitePlayerIds = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)->pluck('player_id');
+        $list = Player::whereNotIn('id', $busyPlayerIds)
+            ->whereNot('id', \Auth::user()->id)
+            ->whereNotIn('id', $approvedInvitePlayerIds)
+            ->with('avatarModel')->get();
         return PlayerListResource::collection($list);
     }
 
@@ -775,7 +779,8 @@ class PlayersController extends Controller
      */
     public function exitLobby()
     {
-        $playerId = \Auth::user()->id;
+        $player = \Auth::user();
+        $playerId = $player->id;
 
         $invite = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
             ->where(function($q) use ($playerId){
@@ -791,6 +796,11 @@ class PlayersController extends Controller
                 broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_CREATOR_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
                 Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $playerId)->delete();
+                $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+                    ->where('player_id', $playerId)->first();
+                if($tempTeamPlayer){
+                    broadcast(new MatchEvent($player, $tempTeamPlayer->temp_match_id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+                }
             }
 
         }

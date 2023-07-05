@@ -4,7 +4,9 @@
 namespace App\Http\Resources;
 
 use App\Contracts\PlayerContract;
+use App\Helpers\StatusHelper;
 use App\Models\Files;
+use App\Models\Invite;
 use App\Models\Player;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -28,6 +30,7 @@ class PlayerListResource extends JsonResource
             'id' => $this->{PlayerContract::FIELD_ID},
             'nickname' => $this->{PlayerContract::FIELD_NICKNAME},
             'avatar' => $this->avatarUrl(),
+            'invited' => Invite::where('player_id', $this->id)->where('inviter_id', \Auth::user()->id)->where('status', StatusHelper::INVITE_STATUS_NEW)->exists()
         ];
     }
 }

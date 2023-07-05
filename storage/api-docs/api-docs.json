@@ -1844,12 +1844,14 @@
                                                 {
                                                     "id": 1,
                                                     "nickname": "test nick1",
-                                                    "avatar": "some_url"
+                                                    "avatar": "some_url",
+                                                    "invited": true
                                                 },
                                                 {
                                                     "id": 2,
                                                     "nickname": "test nick2",
-                                                    "avatar": null
+                                                    "avatar": null,
+                                                    "invited": false
                                                 }
                                             ]
                                         }
