@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Events\MatchEvent;
 use App\Events\PlayerEvent;
+use App\Helpers\GetCurrentData;
+use App\Helpers\GetLobbyData;
 use App\Helpers\StatusHelper;
 use App\Http\Requests\PlayerRequest;
 use App\Http\Resources\FileResource;
@@ -255,113 +257,7 @@ class PlayersController extends Controller
      */
     public function currentData()
     {
-        /* @var $player Player */
-        $currentPlayer = \Auth::user();
-        $currentPlayerId = $currentPlayer->id;
-
-        $invite = Invite::where('player_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_NEW)->first();
-
-        $inviteInfo = null;
-        if ($invite) {
-            $inviteInfo = [
-                'id' => $invite->id,
-                'inviter' => $invite->inviter?->nickname,
-                'inviter_id' => $invite->inviter_id,
-                'avatar' => $invite->inviter?->avatarUrl(),
-            ];
-        }
-
-
-        $searchInfo = null;
-
-        $searchMatchPlayer = TempTeamPlayer::where('player_id', '=', $currentPlayerId)
-            ->where('status', '=', StatusHelper::MATCH_STATUS_SEARCH)
-            ->first();
-
-//        Log::error(RemoteTeamHelper::create($searchMatchPlayer->team));
-
-        $acceptGame = false;
-        if ($searchMatchPlayer) {
-            $searchInfo = ['start_time' => $searchMatchPlayer->created_at];
-            $otherPlayers = TempTeamPlayer::where('temp_match_id', $searchMatchPlayer->temp_match_id)->with('player')->get();
-            foreach ($otherPlayers as $player) {
-                $searchInfo['players'][] = data_get($player, 'player.nickname');
-            }
-
-            $acceptGame = data_get($searchMatchPlayer, 'tempMatch.status') == StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
-        }
-
-        $myInvites = Invite::where('inviter_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_NEW)->get();
-
-        $myInvites2 = null;
-
-        if ($myInvites->count()) {
-            $myInvites2 = $myInvites->mapWithKeys(function ($item) {
-                return [$item->player_id => $item->status];
-            });
-        }
-
-        $lobbyData = null;
-
-        $ownLobbyInvites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
-            ->where('inviter_id', $currentPlayerId)->get();
-
-        if ($ownLobbyInvites->count()) {
-            $lobbyData = [];
-            foreach ($ownLobbyInvites as $invite) {
-                $lobbyData[] = [
-                    'nickname' => $invite->player?->nickname,
-                    'player_id' => $invite->player_id,
-                    'country_id' => $invite->player?->country_id,
-                    'avatar' => $invite->player?->avatarUrl(),
-                    'is_creator' => false,
-                ];
-            }
-
-            $lobbyData[] = [
-                'nickname' => $currentPlayer->nickname,
-                'player_id' => $currentPlayerId,
-                'country_id' => $currentPlayer->country_id,
-                'avatar' => $currentPlayer->avatarUrl(),
-                'is_creator' => true,
-            ];
-        } else {
-            $notMyLobbyInvite = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
-                ->where('player_id', $currentPlayerId)->first();
-
-            if ($notMyLobbyInvite) {
-                $notMyLobbyAllInvites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
-                    ->where('inviter_id', $notMyLobbyInvite->inviter_id)->get();
-
-                $lobbyData = [];
-                foreach ($notMyLobbyAllInvites as $invite) {
-                    $lobbyData[] = [
-                        'nickname' => $invite->player?->nickname,
-                        'player_id' => $invite->player_id,
-                        'country_id' => $invite->player?->country_id,
-                        'avatar' => $invite->player?->avatarUrl(),
-                        'is_creator' => false,
-                    ];
-                }
-
-                $lobbyData[] = [
-                    'nickname' => $notMyLobbyInvite->inviter?->nickname,
-                    'player_id' => $notMyLobbyInvite->inviter_id,
-                    'country_id' => $notMyLobbyInvite->inviter?->country_id,
-                    'avatar' => $notMyLobbyInvite->inviter?->avatarUrl(),
-                    'is_creator' => true,
-                ];
-            }
-        }
-
-        return response()->json([
-            'search' => $searchInfo,
-            'received_invites' => $inviteInfo,
-            'accept_game' => $acceptGame,
-            'accept_game_id' => data_get($searchMatchPlayer, 'temp_match_id'),
-            'sent_invites' => $myInvites2,
-            'lobby_data' => $lobbyData,
-        ]);
+        return response()->json(((array)new GetCurrentData())['data']);
     }
 
 
@@ -512,7 +408,7 @@ class PlayersController extends Controller
         $success = $model->save();
 
 //        event(new InviteProcessed($model, true));
-        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_MY_INVITE_PROCESSED, true));
+        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_LOBBY_DATA));
 
         $otherInvites = Invite::where('inviter_id', $model->inviter_id)
             ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
@@ -575,7 +471,7 @@ class PlayersController extends Controller
         $success = $model->save();
 
 //        event(new InviteProcessed($model, false));
-        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_MY_INVITE_PROCESSED, false));
+        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_LOBBY_DATA, false));
         return response()->json([
             'success' => $success,
         ]);
@@ -790,12 +686,12 @@ class PlayersController extends Controller
             ->first();
         if($invite){
             if($invite->player_id == $playerId){
-                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_PLAYER_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
+                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_LOBBY_DATA, exitedPlayerId: $playerId))->toOthers();
                 $invite->delete();
             } elseif ($invite->inviter_id == $playerId){
-                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_CREATOR_EXITED_FROM_LOBBY, exitedPlayerId: $playerId))->toOthers();
                 Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $playerId)->delete();
+                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_LOBBY_DATA, exitedPlayerId: $playerId))->toOthers();
                 $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
                     ->where('player_id', $playerId)->first();
                 if($tempTeamPlayer){

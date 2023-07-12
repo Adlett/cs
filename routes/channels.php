@@ -1,5 +1,6 @@
 <?php
 
+use App\Helpers\GetCurrentData;
 use Illuminate\Support\Facades\Broadcast;
 
 /*
@@ -14,8 +15,16 @@ use Illuminate\Support\Facades\Broadcast;
 */
 
 Broadcast::channel('player.{playerId}', function ($player, $playerId){
-    return $player->id == $playerId || \App\Models\Invite::where('player_id', $player->id)->where('inviter_id', $playerId)
-        ->where('status', \App\Helpers\StatusHelper::INVITE_STATUS_APPROVED)->exists();
+    $approvedInviteExists = \App\Models\Invite::where('player_id', $player->id)
+        ->where('inviter_id', $playerId)
+        ->where('status', \App\Helpers\StatusHelper::INVITE_STATUS_APPROVED)
+        ->exists();
+    if($player->id == $playerId || $approvedInviteExists){
+        return ((array)new GetCurrentData())['data'];
+    }
+    return null;
+//    return $player->id == $playerId || \App\Models\Invite::where('player_id', $player->id)->where('inviter_id', $playerId)
+//        ->where('status', \App\Helpers\StatusHelper::INVITE_STATUS_APPROVED)->exists();
 });
 
 Broadcast::channel('match.{matchId}', function ($player, $matchId){

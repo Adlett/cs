@@ -80,16 +80,25 @@
                         authEndpoint: `${backendBaseUrl}/broadcasting/auth`,
                         auth: {
                             headers: {
-                                "Authorization": "Bearer 13|iF0vatLS2tVEZir80aPqVIWOfEUB5WTIyIwyelyD",
-                            }
+                                "Authorization": "Bearer 20|J3hwoQUDWskC0u4I6JLvcHuev3BCm8kGz2On1zRF",
+                            },
                         }
                     });
 
-                    var channel = pusher.subscribe('private-player.' + {{$id ?? 1}});
-                    console.log(channel)
-                    channel.bind('.player.data', function(data) {
-                        // console.log(data)
+                    var channel = pusher.subscribe('presence-player.' + {{$id ?? 1}});
+                    // console.log(channel)
+                    channel.bind('pusher_internal:subscription_succeeded', function(data){
+                        console.log(data);
+                    })
+
+                    channel.bind('presence-player.' + {{$id ?? 1}}, function(data) {
+                        console.log(data)
                     });
+                    // console.log(channel)
+
+                    // let r = JSON.parse(pusher.channels);
+                    // console.log(r);
+                    // console.log(pusher.channels)
                 </script>
 
                 <div class="mt-8 bg-white dark:bg-gray-800 overflow-hidden shadow sm:rounded-lg">

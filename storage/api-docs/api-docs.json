@@ -48,54 +48,6 @@
                 }
             }
         },
-        "/api/sockets/invite-processed": {
-            "get": {
-                "tags": [
-                    "Веб сокеты"
-                ],
-                "summary": "Приглашение принято или отклонено",
-                "description": "Приходит игроку, который отправил приглашение в игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
-                "operationId": "e95aa3d425a344121bfb035f5424380e",
-                "responses": {
-                    "200": {
-                        "description": "Пример",
-                        "content": {
-                            "application/json": {
-                                "schema": {},
-                                "examples": {
-                                    "Приняли": {
-                                        "summary": "",
-                                        "value": {
-                                            "type": "my_invite_processed",
-                                            "data": {
-                                                "invite_id": 1,
-                                                "accepted": true,
-                                                "nickname": "some_nickname",
-                                                "player_id": 1,
-                                                "avatar": "url"
-                                            }
-                                        }
-                                    },
-                                    "Отклонили": {
-                                        "summary": "",
-                                        "value": {
-                                            "type": "my_invite_processed",
-                                            "data": {
-                                                "invite_id": 1,
-                                                "accepted": false,
-                                                "nickname": "some_nickname",
-                                                "player_id": 1,
-                                                "avatar": "url"
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
         "/api/sockets/player-dropped": {
             "get": {
                 "tags": [
@@ -458,14 +410,14 @@
                 }
             }
         },
-        "/api/sockets/player_exited_from_lobby": {
+        "/api/sockets/lobby_data": {
             "get": {
                 "tags": [
                     "Веб сокеты"
                 ],
-                "summary": "Когда игрок покинул лобби",
-                "description": "Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
-                "operationId": "ea23da7891bb348411ea0789767534c4",
+                "summary": "Когда изменился состав лобби",
+                "description": "Приходит всем участникам поиска игры При изменении участников лобби (кто-то добавился, кто-то ушел или кикнули) <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+                "operationId": "5f3f35e2701f063e3c7256edcc738d9e",
                 "responses": {
                     "200": {
                         "description": "Пример",
@@ -476,41 +428,23 @@
                                     "with normal server data": {
                                         "summary": "Когда все нормально",
                                         "value": {
-                                            "type": "player_exited_from_lobby",
-                                            "data": {
-                                                "player_id": 1
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/sockets/creator_exited_from_lobby": {
-            "get": {
-                "tags": [
-                    "Веб сокеты"
-                ],
-                "summary": "Когда создатель покинул лобби",
-                "description": "Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
-                "operationId": "a63f3556e1c3d3e263fbb26c5db1328e",
-                "responses": {
-                    "200": {
-                        "description": "Пример",
-                        "content": {
-                            "application/json": {
-                                "schema": {},
-                                "examples": {
-                                    "with normal server data": {
-                                        "summary": "Когда все нормально",
-                                        "value": {
-                                            "type": "creator_exited_from_lobby",
-                                            "data": {
-                                                "player_id": 1
-                                            }
+                                            "type": "lobby_data",
+                                            "data": [
+                                                {
+                                                    "nickname": "1212",
+                                                    "player_id": 3,
+                                                    "country_id": null,
+                                                    "avatar": null,
+                                                    "is_creator": false
+                                                },
+                                                {
+                                                    "nickname": "11123",
+                                                    "player_id": 4,
+                                                    "country_id": 323,
+                                                    "avatar": "https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg",
+                                                    "is_creator": true
+                                                }
+                                            ]
                                         }
                                     }
                                 }

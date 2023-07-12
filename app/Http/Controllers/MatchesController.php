@@ -391,7 +391,11 @@ class MatchesController extends Controller
             $tempTeam1Id = $searchingMatch->temp_team1_id;
             $tempTeam2Id = $searchingMatch->temp_team2_id;
 
+            $countPerTeam = 5;
 
+            $team1Count = 0;
+
+//            if()
             $allPlayers = TempTeamPlayer::whereIn('temp_team_id', [$tempTeam1Id, $tempTeam2Id])->get();
 
 //            return $allPlayers;
@@ -481,6 +485,7 @@ class MatchesController extends Controller
                         }
 
                     } else {
+//                        if(TempTeamPlayer::whereTempMatchId($searchingMatch->id)->where())
                         //todo shuffle
                     }
                 }

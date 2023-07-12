@@ -33,7 +33,7 @@ Route::get('/', function () {
 //    \App\Helpers\RemoteTeamHelper::addUser(21, ['76561198800327191', '76561198077188568', '76561198140777850', '76561197998265784', '76561197960287930', '76561198071596952'], 'test nickname');
 //    \App\Helpers\RemoteTeamHelper::delete(20);
 
-    return view('welcome');
+    return view('welcome', ['id' => request()->get('id')]);
 });
 
 Route::get('/{id}', function ($id) {

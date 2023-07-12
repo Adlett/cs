@@ -2,9 +2,11 @@
 
 namespace App\Events;
 
+use App\Helpers\GetLobbyData;
 use App\Models\Invite;
 use App\Models\Player;
 use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
@@ -19,12 +21,14 @@ class PlayerEvent implements ShouldBroadcastNow
     const TYPE_PLAYER_EXITED_FROM_LOBBY = 'player_exited_from_lobby';
     const TYPE_CREATOR_EXITED_FROM_LOBBY = 'creator_exited_from_lobby';
 
+    const TYPE_LOBBY_DATA = 'lobby_data';
+
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct(public Player $player, public Invite $invite, public string $type, public bool $accepted = true, public $exitedPlayerId = null)
+    public function __construct(public Player $player, public ?Invite $invite, public string $type, public bool $accepted = true, public $exitedPlayerId = null)
     {
         //
     }
@@ -36,7 +40,7 @@ class PlayerEvent implements ShouldBroadcastNow
      */
     public function broadcastOn()
     {
-        return new PrivateChannel('player.' . $this->player->id);
+        return new PresenceChannel('player.' . $this->player->id);
     }
 
     public function broadcastAs()
@@ -47,16 +51,16 @@ class PlayerEvent implements ShouldBroadcastNow
     public function broadcastWith()
     {
         return match ($this->type) {
-            self::TYPE_MY_INVITE_PROCESSED => [
-                'type' => $this->type,
-                'data' => [
-                    'invite_id' => $this->invite?->id,
-                    'accepted' => $this->accepted,
-                    'nickname' => $this->invite?->player?->nickname,
-                    'player_id' => $this->invite?->player_id,
-                    'avatar' => $this->invite?->player?->avatarUrl(),
-                ],
-            ],
+//            self::TYPE_MY_INVITE_PROCESSED => [
+//                'type' => $this->type,
+//                'data' => [
+//                    'invite_id' => $this->invite?->id,
+//                    'accepted' => $this->accepted,
+//                    'nickname' => $this->invite?->player?->nickname,
+//                    'player_id' => $this->invite?->player_id,
+//                    'avatar' => $this->invite?->player?->avatarUrl(),
+//                ],
+//            ],
             self::TYPE_INVITE_CREATED => [
                 'type' => $this->type,
                 'data' => [
@@ -66,12 +70,15 @@ class PlayerEvent implements ShouldBroadcastNow
                     'avatar' => $this->invite?->inviter?->avatarUrl(),
                 ],
             ],
-            self::TYPE_PLAYER_EXITED_FROM_LOBBY, self::TYPE_CREATOR_EXITED_FROM_LOBBY => [
+//            self::TYPE_PLAYER_EXITED_FROM_LOBBY, self::TYPE_CREATOR_EXITED_FROM_LOBBY => [
+//                'type' => $this->type,
+//                'data' => [
+//                    'player_id' => $this->exitedPlayerId,
+//                ],
+//            ],
+            self::TYPE_LOBBY_DATA => [
                 'type' => $this->type,
-                'data' => [
-                    'player_id' => $this->exitedPlayerId,
-                ],
-            ],
+            ] + (array) new GetLobbyData(),
         };
     }
 }

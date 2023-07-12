@@ -28,26 +28,26 @@ class LeaguesController extends Controller
 
     }
 
-    /**
-     * @OA\Get(
-     *      path="/api/sockets/invite-processed",
-     *      tags={"Веб сокеты"},
-     *      summary="Приглашение принято или отклонено",
-     *      description="Приходит игроку, который отправил приглашение в игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
-     *      @OA\Response(
-     *          response=200,
-     *          description="Пример",
-     *          @OA\JsonContent(
-     *              @OA\Examples(example="Приняли", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": true, "nickname": "some_nickname", "player_id": 1, "avatar": "url"}}, summary=""),
-     *              @OA\Examples(example="Отклонили", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": false, "nickname": "some_nickname", "player_id": 1, "avatar": "url"}}, summary=""),
-     *          ),
-     *     )
-     *     )
-     */
-    public function inviteProcessed()
-    {
-
-    }
+//    /**
+//     * @OA\Get(
+//     *      path="/api/sockets/invite-processed",
+//     *      tags={"Веб сокеты"},
+//     *      summary="Приглашение принято или отклонено",
+//     *      description="Приходит игроку, который отправил приглашение в игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+//     *      @OA\Response(
+//     *          response=200,
+//     *          description="Пример",
+//     *          @OA\JsonContent(
+//     *              @OA\Examples(example="Приняли", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": true, "nickname": "some_nickname", "player_id": 1, "avatar": "url"}}, summary=""),
+//     *              @OA\Examples(example="Отклонили", value={"type":"my_invite_processed", "data":{"invite_id":1,"accepted": false, "nickname": "some_nickname", "player_id": 1, "avatar": "url"}}, summary=""),
+//     *          ),
+//     *     )
+//     *     )
+//     */
+//    public function inviteProcessed()
+//    {
+//
+//    }
 
     /**
      * @OA\Get(
@@ -234,45 +234,65 @@ class LeaguesController extends Controller
 
     }
 
+//    /**
+//     * @OA\Get(
+//     *      path="/api/sockets/player_exited_from_lobby",
+//     *      tags={"Веб сокеты"},
+//     *      summary="Когда игрок покинул лобби",
+//     *      description="Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+//     *      @OA\Response(
+//     *          response=200,
+//     *          description="Пример",
+//     *          @OA\JsonContent(
+//     *              @OA\Examples(example="with normal server data", value={"type":"player_exited_from_lobby", "data":{"player_id":1}}, summary="Когда все нормально"),
+//     *          ),
+//     *     )
+//     *     )
+//     */
+//    public function player_exited_from_lobby()
+//    {
+//
+//    }
+
     /**
-     * @OA\Get(
-     *      path="/api/sockets/player_exited_from_lobby",
-     *      tags={"Веб сокеты"},
-     *      summary="Когда игрок покинул лобби",
-     *      description="Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
-     *      @OA\Response(
-     *          response=200,
-     *          description="Пример",
-     *          @OA\JsonContent(
-     *              @OA\Examples(example="with normal server data", value={"type":"player_exited_from_lobby", "data":{"player_id":1}}, summary="Когда все нормально"),
-     *          ),
-     *     )
-     *     )
-     */
-    public function player_exited_from_lobby()
+         * @OA\Get(
+         *      path="/api/sockets/lobby_data",
+         *      tags={"Веб сокеты"},
+         *      summary="Когда изменился состав лобби",
+         *      description="Приходит всем участникам поиска игры При изменении участников лобби (кто-то добавился, кто-то ушел или кикнули) <br> <b>channel</b> - <code>presence-player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+         *      @OA\Response(
+         *          response=200,
+         *          description="Пример",
+         *          @OA\JsonContent(
+         *              @OA\Examples(example="with normal server data", value={"type":"lobby_data", "data":{{"nickname":"1212","player_id":3,"country_id":null,"avatar":null,"is_creator":false}, {"nickname":"11123","player_id":4,"country_id":323,"avatar":"https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg","is_creator":true}}}, summary="Когда все нормально"),
+         *          ),
+         *     )
+         *     )
+         */
+    public function lobby_data()
     {
 
     }
 
-    /**
-     * @OA\Get(
-     *      path="/api/sockets/creator_exited_from_lobby",
-     *      tags={"Веб сокеты"},
-     *      summary="Когда создатель покинул лобби",
-     *      description="Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
-     *      @OA\Response(
-     *          response=200,
-     *          description="Пример",
-     *          @OA\JsonContent(
-     *              @OA\Examples(example="with normal server data", value={"type":"creator_exited_from_lobby", "data":{"player_id":1}}, summary="Когда все нормально"),
-     *          ),
-     *     )
-     *     )
-     */
-    public function creator_exited_from_lobby()
-    {
-
-    }
+//    /**
+//     * @OA\Get(
+//     *      path="/api/sockets/creator_exited_from_lobby",
+//     *      tags={"Веб сокеты"},
+//     *      summary="Когда создатель покинул лобби",
+//     *      description="Приходит всем участникам поиска игры, кроме того, кто покинул игру <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+//     *      @OA\Response(
+//     *          response=200,
+//     *          description="Пример",
+//     *          @OA\JsonContent(
+//     *              @OA\Examples(example="with normal server data", value={"type":"creator_exited_from_lobby", "data":{"player_id":1}}, summary="Когда все нормально"),
+//     *          ),
+//     *     )
+//     *     )
+//     */
+//    public function creator_exited_from_lobby()
+//    {
+//
+//    }
 
 //    /**
 //     * @OA\Get(
