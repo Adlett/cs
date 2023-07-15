@@ -690,8 +690,7 @@ class PlayersController extends Controller
 
             $pls = [];
 
-            if($invite->player_id == $playerId){
-                $invite->delete();
+            if($invite->player_id == $playerId){//участник
 
                 $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $inviter->id)
@@ -699,8 +698,9 @@ class PlayersController extends Controller
                     ->pluck('player_id');
 
                 $pls = Player::whereIn('id', $invitePlayers)->get();
+                $invite->delete();
 
-            } elseif ($invite->inviter_id == $playerId){
+            } elseif ($invite->inviter_id == $playerId){//создатель
                 $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                         ->where('inviter_id', $playerId)
                     ->pluck('player_id');
