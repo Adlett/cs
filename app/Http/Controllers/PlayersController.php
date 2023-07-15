@@ -471,7 +471,7 @@ class PlayersController extends Controller
         $success = $model->save();
 
 //        event(new InviteProcessed($model, false));
-        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_LOBBY_DATA, false));
+        event(new PlayerEvent($model->inviter, type: PlayerEvent::TYPE_LOBBY_DATA, accepted: false, invite: $model));
         return response()->json([
             'success' => $success,
         ]);
@@ -693,21 +693,19 @@ class PlayersController extends Controller
             if($invite->player_id == $playerId){
                 $invite->delete();
 
-                $invites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $inviter->id)
                     ->whereNot('player_id', $playerId)
-                    ->with('player')
-                    ->get();
+                    ->pluck('player_id');
 
-                $pls = data_get($invites, 'player');
+                $pls = Player::whereIn('id', $invitePlayers)->get();
 
             } elseif ($invite->inviter_id == $playerId){
-                $invites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                         ->where('inviter_id', $playerId)
-                    ->with('player')
-                    ->get();
+                    ->pluck('player_id');
 
-                $pls = data_get($invites, 'player');
+                $pls = Player::whereIn('id', $invitePlayers)->get();
                 Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $playerId)->delete();
 
