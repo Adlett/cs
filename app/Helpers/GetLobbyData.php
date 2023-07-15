@@ -14,17 +14,17 @@ class GetLobbyData
 
     public function __construct(public ?Player $currentPlayer = null)
     {
-        if(!$this->currentPlayer){
-            $this->currentPlayer = \Auth::user();
+        if(!$currentPlayer){
+            $currentPlayer = \Auth::user();
         }
 
 
-        if(!$this->currentPlayer){
-            $this->currentPlayer = Player::find(3);
+        if(!$currentPlayer){
+            $currentPlayer = Player::find(3);
         }
 //        dd($this->currentPlayer);
 //        $currentPlayer = \Auth::user();
-        $currentPlayerId = $this->currentPlayer->id;
+        $currentPlayerId = $currentPlayer->id;
 
         $lobbyData = null;
 
