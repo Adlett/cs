@@ -408,7 +408,7 @@ class PlayersController extends Controller
         $success = $model->save();
 
 //        event(new InviteProcessed($model, true));
-        event(new PlayerEvent($model->inviter, $model, PlayerEvent::TYPE_LOBBY_DATA));
+        event(new PlayerEvent($model->inviter, type: PlayerEvent::TYPE_LOBBY_DATA, invite: $model));
 
         $otherInvites = Invite::where('inviter_id', $model->inviter_id)
             ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
@@ -686,7 +686,7 @@ class PlayersController extends Controller
             ->first();
         if($invite){
             $inviter = $invite->inviter;
-            broadcast(new PlayerEvent($inviter, $invite, PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
+            broadcast(new PlayerEvent($inviter, type: PlayerEvent::TYPE_LOBBY_DATA, invite: $invite))->toOthers();
 
             $pls = [];
 
