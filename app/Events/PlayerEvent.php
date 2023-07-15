@@ -28,7 +28,7 @@ class PlayerEvent implements ShouldBroadcastNow
      *
      * @return void
      */
-    public function __construct(public Player $player, public ?Invite $invite, public string $type, public bool $accepted = true, public $exitedPlayerId = null)
+    public function __construct(public Player $player, public string $type, public bool $accepted = true, public ?Invite $invite = null, public $exitedPlayerId = null)
     {
         //
     }

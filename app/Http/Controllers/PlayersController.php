@@ -333,7 +333,7 @@ class PlayersController extends Controller
         $model->save();
 
 //        event(new InviteCreated($model));
-        broadcast(new PlayerEvent($player, $model, PlayerEvent::TYPE_INVITE_CREATED))->toOthers();
+        broadcast(new PlayerEvent($player, PlayerEvent::TYPE_INVITE_CREATED, invite: $model))->toOthers();
 
         return response()->json([
             'success' => true,
@@ -685,18 +685,41 @@ class PlayersController extends Controller
             })
             ->first();
         if($invite){
+            $inviter = $invite->inviter;
+            broadcast(new PlayerEvent($inviter, $invite, PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
+
+            $pls = [];
+
             if($invite->player_id == $playerId){
-                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_LOBBY_DATA, exitedPlayerId: $playerId))->toOthers();
                 $invite->delete();
+
+                $invites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                    ->where('inviter_id', $inviter->id)
+                    ->whereNot('player_id', $playerId)
+                    ->with('player')
+                    ->get();
+
+                $pls = data_get($invites, 'player');
+
             } elseif ($invite->inviter_id == $playerId){
+                $invites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                        ->where('inviter_id', $playerId)
+                    ->with('player')
+                    ->get();
+
+                $pls = data_get($invites, 'player');
                 Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $playerId)->delete();
-                broadcast(new PlayerEvent($invite->inviter, $invite, PlayerEvent::TYPE_LOBBY_DATA, exitedPlayerId: $playerId))->toOthers();
-                $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
-                    ->where('player_id', $playerId)->first();
-                if($tempTeamPlayer){
-                    broadcast(new MatchEvent($player, $tempTeamPlayer->temp_match_id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
-                }
+
+//                $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+//                    ->where('player_id', $playerId)->first();
+//                if($tempTeamPlayer){
+//                    broadcast(new MatchEvent($player, $tempTeamPlayer->temp_match_id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+//                }
+            }
+
+            foreach ($pls as $p){
+                broadcast(new PlayerEvent($p, type:PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
             }
 
         }

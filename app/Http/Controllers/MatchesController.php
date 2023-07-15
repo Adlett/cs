@@ -532,7 +532,7 @@ class MatchesController extends Controller
                     event(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_GAME_FOUND));
                     //todo начать отсчет времени, чтобы забанить игрока, если он не примет
                 } else {
-                    event(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU));
+                    broadcast(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
                 }
             }
 
@@ -1066,9 +1066,15 @@ class MatchesController extends Controller
      */
     public function stopSearch()
     {
-        $currentPlayerId = Auth::user()->id;
+        $currentPlayer = Auth::user();
+        $currentPlayerId = $currentPlayer->id;
 
-        TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)->delete();
+        $tempTeamPlayer = TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)->first();
+        if($tempTeamPlayer){
+            $matchId = $tempTeamPlayer->temp_match_id;
+            $tempTeamPlayer->delete();
+            broadcast(new MatchEvent($currentPlayer, $matchId, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+        }
 
         return response()->json([
             'success' => true,
