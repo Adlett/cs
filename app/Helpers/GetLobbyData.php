@@ -22,6 +22,7 @@ class GetLobbyData
 
 
         if(!$currentPlayer){
+            return $this->data;
             $currentPlayer = Player::find(3);
         }
 //        dd($this->currentPlayer);
