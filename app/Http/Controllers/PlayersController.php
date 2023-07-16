@@ -407,6 +407,18 @@ class PlayersController extends Controller
 
         $success = $model->save();
 
+        $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+            ->where('inviter_id', $model->inviter_id)
+            ->whereNot('player_id', $playerId)
+            ->pluck('player_id');
+
+        $pls = Player::whereIn('id', $invitePlayers)->get();
+
+        foreach ($pls as $p){
+            broadcast(new PlayerEvent($p, type:PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
+        }
+
+
 //        event(new InviteProcessed($model, true));
         event(new PlayerEvent($model->inviter, type: PlayerEvent::TYPE_LOBBY_DATA, invite: $model));
 

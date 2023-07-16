@@ -78,7 +78,7 @@ class PlayerEvent implements ShouldBroadcastNow
 //            ],
             self::TYPE_LOBBY_DATA => [
                 'type' => $this->type,
-            ] + (array) new GetLobbyData(),
+            ] + (array) new GetLobbyData($this->player),
         };
     }
 }

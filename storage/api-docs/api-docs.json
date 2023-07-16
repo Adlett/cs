@@ -416,7 +416,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Когда изменился состав лобби",
-                "description": "Приходит всем участникам поиска игры При изменении участников лобби (кто-то добавился, кто-то ушел или кикнули) <br> <b>channel</b> - <code>player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+                "description": "Приходит всем участникам поиска игры При изменении участников лобби (кто-то добавился, кто-то ушел или кикнули) <br> <b>channel</b> - <code>presence-player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
                 "operationId": "5f3f35e2701f063e3c7256edcc738d9e",
                 "responses": {
                     "200": {
