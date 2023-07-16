@@ -4,6 +4,8 @@ namespace App\Helpers;
 
 use App\Models\Invite;
 use App\Models\Player;
+use Encore\Admin\Controllers\LogController;
+use Illuminate\Support\Facades\Log;
 
 class GetLobbyData
 {
@@ -79,6 +81,7 @@ class GetLobbyData
             }
         }
         $this->data = $lobbyData;
+        Log::error($this->data, $this->currentPlayer);
         return $lobbyData;
     }
 }

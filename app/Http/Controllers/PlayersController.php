@@ -728,6 +728,7 @@ class PlayersController extends Controller
 //                }
             }
 
+            \Log::error($pls);
             foreach ($pls as $p){
                 broadcast(new PlayerEvent($p, type:PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
             }
