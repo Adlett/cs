@@ -81,7 +81,8 @@ class GetLobbyData
             }
         }
         $this->data = $lobbyData;
-        Log::error($this->data, $this->currentPlayer);
+        Log::error($this->data);
+        Log::error($this->currentPlayer);
         return $lobbyData;
     }
 }
