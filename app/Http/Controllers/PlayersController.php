@@ -698,7 +698,6 @@ class PlayersController extends Controller
             ->first();
         if($invite){
             $inviter = $invite->inviter;
-            broadcast(new PlayerEvent($inviter, type: PlayerEvent::TYPE_LOBBY_DATA, invite: $invite))->toOthers();
 
             $pls = [];
 
@@ -732,6 +731,8 @@ class PlayersController extends Controller
             foreach ($pls as $p){
                 broadcast(new PlayerEvent($p, type:PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
             }
+
+            broadcast(new PlayerEvent($inviter, type: PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
 
         }
 

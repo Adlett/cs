@@ -80,18 +80,18 @@
                         authEndpoint: `${backendBaseUrl}/broadcasting/auth`,
                         auth: {
                             headers: {
-                                "Authorization": "Bearer 20|J3hwoQUDWskC0u4I6JLvcHuev3BCm8kGz2On1zRF",
+                                "Authorization": "Bearer 26|FF1GLhECJeP9fYJRDNpGbu0DOVO4wbVxkYkNMuOs",
                             },
                         }
                     });
 
-                    var channel = pusher.subscribe('presence-player.' + {{$id ?? 1}});
+                    var channel = pusher.subscribe('presence-player.' + {{$id ?? 3}});
                     // console.log(channel)
                     channel.bind('pusher_internal:subscription_succeeded', function(data){
                         console.log(data);
                     })
 
-                    channel.bind('presence-player.' + {{$id ?? 1}}, function(data) {
+                    channel.bind('presence-player.' + {{$id ?? 3}}, function(data) {
                         console.log(data)
                     });
                     // console.log(channel)
