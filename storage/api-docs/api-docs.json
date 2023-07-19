@@ -54,7 +54,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Выгнали игрока",
-                "description": "Приходит всем участникам матча, кроме того кто выгнал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам матча, кроме того кто выгнал <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "5aba28883b5e3b3503a10b0889e57c1f",
                 "responses": {
                     "200": {
@@ -86,7 +86,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Игрок принял игру, для отображения кол-ва принявших игру",
-                "description": "Приходит всем участникам матча, кроме того кто принял игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам матча, кроме того кто принял игру <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "48f4ad830be32d8445d9c8c53de165d9",
                 "responses": {
                     "200": {
@@ -119,7 +119,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Игрок покинул матч",
-                "description": "Приходит всем участникам матча, кроме того кто покинул матч <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам матча, кроме того кто покинул матч <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "035bdec1e1c2f27cce7edfb9b5ebfd92",
                 "responses": {
                     "200": {
@@ -151,7 +151,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Для оповещения, что игра найдена и ее надо принять",
-                "description": "Приходит всем участникам матча <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам матча <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "effae7b0d596434eb817e5ef3e9f9b1e",
                 "responses": {
                     "200": {
@@ -182,7 +182,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Для оповещения, что игрок вошел в комнату и занял какую-то сторону",
-                "description": "Приходит всем участникам матча, кроме того кто вошел в комнату <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам матча, кроме того кто вошел в комнату <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "cd21a080120c4698d2ee10e64dff4af0",
                 "responses": {
                     "200": {
@@ -230,7 +230,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Для оповещения, что был создан голос против или за какую-либо карту",
-                "description": "Приходит всем участникам матча, кроме того кто проголосовал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам матча, кроме того кто проголосовал <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "f029521bcc363550cdbf5006fbb21693",
                 "responses": {
                     "200": {
@@ -274,7 +274,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Для оповещения, что игрок должен проголосовать",
-                "description": "Приходит капитану, который должен сейчас проголосовать <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит капитану, который должен сейчас проголосовать <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "562ace894e3dfbb246f6e43a6a36e3fc",
                 "responses": {
                     "200": {
@@ -316,7 +316,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Для показа списка игроков, которые ищут игру по тем же параметрам",
-                "description": "Приходит всем участникам поиска игры, если только этот игрок не только что начал поиск <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам поиска игры, если только этот игрок не только что начал поиск <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "b7e2d33e2b3383318d6601a622349c5b",
                 "responses": {
                     "200": {
@@ -374,7 +374,7 @@
                     "Веб сокеты"
                 ],
                 "summary": "Для показа данных игрового сервера",
-                "description": "Приходит всем участникам поиска игры когда все приняли игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+                "description": "Приходит всем участникам поиска игры когда все приняли игру <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
                 "operationId": "2392bffd1081cc57761aa114badd56f8",
                 "responses": {
                     "200": {
@@ -445,6 +445,46 @@
                                                     "is_creator": true
                                                 }
                                             ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sockets/start_search_match": {
+            "get": {
+                "tags": [
+                    "Веб сокеты"
+                ],
+                "summary": "Когда начался поиск игры",
+                "description": "Приходит всем участникам лобби кроме создателя <br> <b>channel</b> - <code>presence-player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+                "operationId": "0574be79e876bf9b5c50192675d1d7fa",
+                "responses": {
+                    "200": {
+                        "description": "Пример",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "with normal server data": {
+                                        "summary": "Когда все нормально",
+                                        "value": {
+                                            "type": "start_search_match",
+                                            "data": {
+                                                "match_id": 1
+                                            }
+                                        }
+                                    },
+                                    "with error server data": {
+                                        "summary": "Когда что-то не так",
+                                        "value": {
+                                            "type": "start_search_match",
+                                            "data": {
+                                                "match_id": null
+                                            }
                                         }
                                     }
                                 }
