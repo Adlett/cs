@@ -22,13 +22,21 @@ class PlayerEvent implements ShouldBroadcastNow
     const TYPE_CREATOR_EXITED_FROM_LOBBY = 'creator_exited_from_lobby';
 
     const TYPE_LOBBY_DATA = 'lobby_data';
+    const TYPE_START_SEARCH_MATCH = 'start_search_match';
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct(public Player $player, public string $type, public bool $accepted = true, public ?Invite $invite = null, public $exitedPlayerId = null)
+    public function __construct(
+        public Player $player,
+        public string $type,
+        public bool $accepted = true,
+        public ?Invite $invite = null,
+        public $exitedPlayerId = null,
+        public $searchMatchId = null,
+    )
     {
         //
     }
@@ -79,6 +87,12 @@ class PlayerEvent implements ShouldBroadcastNow
             self::TYPE_LOBBY_DATA => [
                 'type' => $this->type,
             ] + (array) new GetLobbyData($this->player),
+            self::TYPE_START_SEARCH_MATCH => [
+                'type' => $this->type,
+                'data' => [
+                    'match_id' => $this->searchMatchId,
+                ]
+            ]
         };
     }
 }

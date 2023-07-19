@@ -54,7 +54,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/player-dropped",
      *      tags={"Веб сокеты"},
      *      summary="Выгнали игрока",
-     *      description="Приходит всем участникам матча, кроме того кто выгнал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам матча, кроме того кто выгнал <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -74,7 +74,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/game-accepted",
      *      tags={"Веб сокеты"},
      *      summary="Игрок принял игру, для отображения кол-ва принявших игру",
-     *      description="Приходит всем участникам матча, кроме того кто принял игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам матча, кроме того кто принял игру <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -94,7 +94,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/player-exited-from-room",
      *      tags={"Веб сокеты"},
      *      summary="Игрок покинул матч",
-     *      description="Приходит всем участникам матча, кроме того кто покинул матч <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам матча, кроме того кто покинул матч <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -114,7 +114,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/game-found",
      *      tags={"Веб сокеты"},
      *      summary="Для оповещения, что игра найдена и ее надо принять",
-     *      description="Приходит всем участникам матча <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам матча <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -134,7 +134,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/player-enter-into-room",
      *      tags={"Веб сокеты"},
      *      summary="Для оповещения, что игрок вошел в комнату и занял какую-то сторону",
-     *      description="Приходит всем участникам матча, кроме того кто вошел в комнату <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам матча, кроме того кто вошел в комнату <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -155,7 +155,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/vote-created",
      *      tags={"Веб сокеты"},
      *      summary="Для оповещения, что был создан голос против или за какую-либо карту",
-     *      description="Приходит всем участникам матча, кроме того кто проголосовал <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам матча, кроме того кто проголосовал <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -176,7 +176,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/my_turn_to_vote",
      *      tags={"Веб сокеты"},
      *      summary="Для оповещения, что игрок должен проголосовать",
-     *      description="Приходит капитану, который должен сейчас проголосовать <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит капитану, который должен сейчас проголосовать <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -197,7 +197,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/player_search_game_with_you",
      *      tags={"Веб сокеты"},
      *      summary="Для показа списка игроков, которые ищут игру по тем же параметрам",
-     *      description="Приходит всем участникам поиска игры, если только этот игрок не только что начал поиск <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам поиска игры, если только этот игрок не только что начал поиск <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -218,7 +218,7 @@ class LeaguesController extends Controller
      *      path="/api/sockets/game_is_ready",
      *      tags={"Веб сокеты"},
      *      summary="Для показа данных игрового сервера",
-     *      description="Приходит всем участникам поиска игры когда все приняли игру <br> <b>channel</b> - <code>match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
+     *      description="Приходит всем участникам поиска игры когда все приняли игру <br> <b>channel</b> - <code>presence-match.{matchId}</code>; <b>bind</b> - <code>.match.data</code>",
      *      @OA\Response(
      *          response=200,
      *          description="Пример",
@@ -270,6 +270,28 @@ class LeaguesController extends Controller
          *     )
          */
     public function lobby_data()
+    {
+
+    }
+
+
+    /**
+     * @OA\Get(
+     *      path="/api/sockets/start_search_match",
+     *      tags={"Веб сокеты"},
+     *      summary="Когда начался поиск игры",
+     *      description="Приходит всем участникам лобби кроме создателя <br> <b>channel</b> - <code>presence-player.{playerId}</code>; <b>bind</b> - <code>.player.data</code>",
+     *      @OA\Response(
+     *          response=200,
+     *          description="Пример",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="with normal server data", value={"type":"start_search_match", "data":{"match_id":1}}, summary="Когда все нормально"),
+     *              @OA\Examples(example="with error server data", value={"type":"start_search_match", "data":{"match_id":null}}, summary="Когда что-то не так"),
+     *          ),
+     *     )
+     *     )
+     */
+    public function start_search_match()
     {
 
     }

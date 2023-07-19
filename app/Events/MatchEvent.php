@@ -2,11 +2,13 @@
 
 namespace App\Events;
 
+use App\Helpers\GetPlayersSearchGameWithYou;
 use App\Models\Player;
 use App\Models\TempMatch;
 use App\Models\TempTeamPlayer;
 use App\Models\Vetoe;
 use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
@@ -50,7 +52,7 @@ class MatchEvent implements ShouldBroadcastNow
      */
     public function broadcastOn()
     {
-        return new PrivateChannel('match.' . $this->matchId);
+        return new PresenceChannel('match.' . $this->matchId);
     }
 
     public function broadcastAs()
@@ -109,27 +111,13 @@ class MatchEvent implements ShouldBroadcastNow
             ],
             self::TYPE_PLAYER_SEARCH_GAME_WITH_YOU => [
                 'type' => $this->type,
-                'data' => $this->getOtherPlayers(),
-            ],
+//                'data' => $this->getOtherPlayers(),
+            ] + (array) new GetPlayersSearchGameWithYou($this->matchId),
             self::TYPE_GAME_IS_READY => [
                 'type' => $this->type,
                 'data' => $this->getMatchServerData(),
             ]
         };
-    }
-
-    private function getOtherPlayers(): array
-    {
-        $players = TempTeamPlayer::where('temp_match_id', $this->matchId)->with('player')->get();
-        $result = [];
-        foreach ($players as $tempPlayer) {
-            $result[] = [
-                'nickname' => $tempPlayer->player?->nickname,
-                'country_id' => $tempPlayer->player?->country_id,
-                'avatar' => $tempPlayer->player?->avatarUrl(),
-            ];
-        }
-        return $result;
     }
 
     private function getMatchServerData():array

@@ -6,6 +6,7 @@ use App\Events\DropPlayer;
 use App\Events\GameFoundEvent;
 use App\Events\MatchEvent;
 use App\Events\PlayerEnterIntoRoom;
+use App\Events\PlayerEvent;
 use App\Events\PlayerExitedFromRoom;
 use App\Helpers\RemoteMatchHelper;
 use App\Helpers\RemoteServerHelper;
@@ -187,7 +188,12 @@ class MatchesController extends Controller
 
         $friends = $request->get('friends', []);
 
-        $friends = $friends + [$currentPlayerId];
+//        $friends = $friends + [$currentPlayerId];
+//        $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
+
+        $friends = Invite::where('inviter_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+            ->pluck('player_id');
+        $friends = $friends->add($currentPlayerId);
         $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
 
         foreach ($friends as $friend) {
@@ -385,7 +391,9 @@ class MatchesController extends Controller
         if (TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::MATCH_STATUS_SEARCH)->exists()) {
             return FailedResponse::make('Вы уже ищете игру');
         }
-
+        $friends = Invite::where('inviter_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+            ->pluck('player_id');
+        $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
         $searchingMatch = TempMatch::where('map_id', $request->get('map_id'))->where('status', StatusHelper::MATCH_STATUS_SEARCH)->first();
         if ($searchingMatch) {
             $tempTeam1Id = $searchingMatch->temp_team1_id;
@@ -400,18 +408,13 @@ class MatchesController extends Controller
 
 //            return $allPlayers;
 
-            $friends = [];
-            foreach ($request->get('friends', []) as $friend) {
-                $friends[] = $friend;
-            }
-            $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
 
 //                return [$team1Count, $team2Count];
 
             $currentCount = count($friends) + 1;
 
             if ($allPlayers->count() + $currentCount >= 10) {
-                $this->createMatch($request);
+                $this->createMatch($request, $friends);
             } else {
                 $team1Count = $team2Count = 0;
                 foreach ($allPlayers as $player) {
@@ -441,6 +444,8 @@ class MatchesController extends Controller
                         $team1Player->administrator_id = $currentPlayerId;
                         $team1Player->save();
                         $team1Count++;
+
+                        broadcast(new PlayerEvent($team1Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
                     }
                 } else {
                     if (($team2Count + $currentCount) <= 5) {
@@ -482,6 +487,8 @@ class MatchesController extends Controller
                             $team2Player->administrator_id = $currentPlayerId;
                             $team2Player->save();
                             $team2Count++;
+
+                            broadcast(new PlayerEvent($team2Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
                         }
 
                     } else {
@@ -537,7 +544,7 @@ class MatchesController extends Controller
             }
 
         } else {
-            $searchingMatch = $this->createMatch($request);
+            $searchingMatch = $this->createMatch($request, $friends);
         }
 
         $players = TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->with('player')->get();
@@ -556,7 +563,7 @@ class MatchesController extends Controller
         ]);
     }
 
-    protected function createMatch($request)
+    protected function createMatch($request, $friends)
     {
         $currentPlayerId = \Auth::user()->id;
         $team1 = new TempTeam();
@@ -581,7 +588,7 @@ class MatchesController extends Controller
         $team1Player->temp_match_id = $searchingMatch->id;
         $team1Player->save();
 
-        foreach ($request->get('friends', []) as $friend) {
+        foreach ($friends as $friend) {
             $team1Player = new TempTeamPlayer();
             $team1Player->player_id = $friend;
             $team1Player->administrator_id = $currentPlayerId;
@@ -589,7 +596,10 @@ class MatchesController extends Controller
             $team1Player->status = StatusHelper::MATCH_STATUS_SEARCH;
             $team1Player->temp_match_id = $searchingMatch->id;
             $team1Player->save();
+
+            broadcast(new PlayerEvent($team1Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
         }
+
 
         return $searchingMatch;
     }

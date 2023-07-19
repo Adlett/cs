@@ -28,7 +28,10 @@ Broadcast::channel('player.{playerId}', function ($player, $playerId){
 });
 
 Broadcast::channel('match.{matchId}', function ($player, $matchId){
-    return \App\Models\TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $player->id)->exists();
+    if(\App\Models\TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $player->id)->exists()){
+        return ((array)new \App\Helpers\GetPlayersSearchGameWithYou($matchId))['data'];
+    }
+    return null;
 });
 
 //Broadcast::channel('game.accepted.{matchId}', function ($player, $matchId){
