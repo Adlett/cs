@@ -22,7 +22,7 @@ class CreateMatchRequest extends FormRequest
 //            'status' => 'integer',
             'map_id' => 'integer|required',
             'name' => 'string|max:255',
-            'friends.*' => 'integer',
+//            'friends.*' => 'integer',
         ];
     }
 }

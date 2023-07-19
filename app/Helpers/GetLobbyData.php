@@ -12,6 +12,8 @@ class GetLobbyData
 
     public $data = null;
 
+    protected array $invitedPlayerIds = [];
+
 
 
     public function __construct(public ?Player $currentPlayer = null)
@@ -23,7 +25,6 @@ class GetLobbyData
 
         if(!$currentPlayer){
             return $this->data;
-            $currentPlayer = Player::find(3);
         }
 //        dd($this->currentPlayer);
 //        $currentPlayer = \Auth::user();
@@ -37,6 +38,7 @@ class GetLobbyData
         if ($ownLobbyInvites->count()) {
             $lobbyData = [];
             foreach ($ownLobbyInvites as $invite) {
+                $this->invitedPlayerIds[] = $invite->player_id;
                 $lobbyData[] = [
                     'nickname' => $invite->player?->nickname,
                     'player_id' => $invite->player_id,
@@ -85,5 +87,13 @@ class GetLobbyData
         Log::error($this->data);
         Log::error($this->currentPlayer);
         return $lobbyData;
+    }
+
+    /**
+     * @return array
+     */
+    public function getInvitedPlayerIds(): array
+    {
+        return $this->invitedPlayerIds;
     }
 }

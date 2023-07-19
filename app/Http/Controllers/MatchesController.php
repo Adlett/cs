@@ -8,6 +8,7 @@ use App\Events\MatchEvent;
 use App\Events\PlayerEnterIntoRoom;
 use App\Events\PlayerEvent;
 use App\Events\PlayerExitedFromRoom;
+use App\Helpers\GetLobbyData;
 use App\Helpers\RemoteMatchHelper;
 use App\Helpers\RemoteServerHelper;
 use App\Helpers\RemoteTeamHelper;
@@ -194,7 +195,7 @@ class MatchesController extends Controller
         $friends = Invite::where('inviter_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_APPROVED)
             ->pluck('player_id');
         $friends = $friends->add($currentPlayerId);
-        $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
+        $friends = Player::whereIn('id', $friends)->pluck('id')->all();
 
         foreach ($friends as $friend) {
             $teamPlayer = new TempTeamPlayer();
@@ -393,7 +394,7 @@ class MatchesController extends Controller
         }
         $friends = Invite::where('inviter_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_APPROVED)
             ->pluck('player_id');
-        $friends = Player::whereIn('id', $friends)->pluck('id')->diffAssoc($friends)->all();
+        $friends = Player::whereIn('id', $friends)->pluck('id')->all();
         $searchingMatch = TempMatch::where('map_id', $request->get('map_id'))->where('status', StatusHelper::MATCH_STATUS_SEARCH)->first();
         if ($searchingMatch) {
             $tempTeam1Id = $searchingMatch->temp_team1_id;
@@ -1079,10 +1080,16 @@ class MatchesController extends Controller
         $currentPlayer = Auth::user();
         $currentPlayerId = $currentPlayer->id;
 
-        $tempTeamPlayer = TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)->first();
+        $tempTeamPlayer = TempTeamPlayer::where('player_id', $currentPlayerId)
+            ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+            ->first();
         if($tempTeamPlayer){
             $matchId = $tempTeamPlayer->temp_match_id;
             $tempTeamPlayer->delete();
+            $service = new GetLobbyData($currentPlayer);
+            TempTeamPlayer::whereIn('player_id', $service->getInvitedPlayerIds())
+                ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+                ->delete();
             broadcast(new MatchEvent($currentPlayer, $matchId, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
         }
 

@@ -711,6 +711,12 @@ class PlayersController extends Controller
                 $pls = Player::whereIn('id', $invitePlayers)->get();
                 $invite->delete();
 
+                $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+                    ->where('player_id', $playerId)->first();
+                if($tempTeamPlayer){
+                    broadcast(new MatchEvent($player, $tempTeamPlayer->temp_match_id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+                }
+
             } elseif ($invite->inviter_id == $playerId){//создатель
                 $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                         ->where('inviter_id', $playerId)
@@ -720,11 +726,17 @@ class PlayersController extends Controller
                 Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $playerId)->delete();
 
-//                $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
-//                    ->where('player_id', $playerId)->first();
-//                if($tempTeamPlayer){
-//                    broadcast(new MatchEvent($player, $tempTeamPlayer->temp_match_id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
-//                }
+                $service = new GetLobbyData($player);
+                TempTeamPlayer::whereIn('player_id', $service->getInvitedPlayerIds())
+                    ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+                    ->delete();
+                $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+                    ->where('player_id', $playerId)->first();
+                if($tempTeamPlayer){
+                    $matchId = $tempTeamPlayer->temp_match_id;
+                    $tempTeamPlayer->delete();
+                    broadcast(new MatchEvent($player, $matchId, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+                }
             }
 
             \Log::error($pls);

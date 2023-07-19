@@ -14,7 +14,7 @@ class FindMatchRequest extends FormRequest
     public function rules()
     {
         return [
-            'friends.*' => 'integer',
+//            'friends.*' => 'integer',
             'is_rate' => 'integer',
             'map_id' => 'integer|required',
         ];
