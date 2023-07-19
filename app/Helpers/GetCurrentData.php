@@ -39,10 +39,13 @@ class GetCurrentData
         $acceptGame = false;
         if ($searchMatchPlayer) {
             $searchInfo = ['start_time' => $searchMatchPlayer->created_at];
-            $otherPlayers = TempTeamPlayer::where('temp_match_id', $searchMatchPlayer->temp_match_id)->with('player')->get();
-            foreach ($otherPlayers as $player) {
-                $searchInfo['players'][] = data_get($player, 'player.nickname');
-            }
+
+            $service = new GetPlayersSearchGameWithYou($searchMatchPlayer->player_id);
+            $searchMatchPlayer['players'] = $service->data;
+//            $otherPlayers = TempTeamPlayer::where('temp_match_id', $searchMatchPlayer->temp_match_id)->with('player')->get();
+//            foreach ($otherPlayers as $player) {
+//                $searchInfo['players'][] = data_get($player, 'player.nickname');
+//            }
 
             $acceptGame = data_get($searchMatchPlayer, 'tempMatch.status') == StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
         }
