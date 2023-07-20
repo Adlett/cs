@@ -1572,11 +1572,18 @@
                                             "received_invites": null,
                                             "accept_game": false,
                                             "accept_game_id": null,
-                                            "sent_invites": {
-                                                "2": 3,
-                                                "4": 1,
-                                                "3": 2
-                                            },
+                                            "sent_invites": [
+                                                {
+                                                    "invite_id": 13,
+                                                    "player_id": 2,
+                                                    "status": 1
+                                                },
+                                                {
+                                                    "invite_id": 14,
+                                                    "player_id": 4,
+                                                    "status": 1
+                                                }
+                                            ],
                                             "lobby_data": [
                                                 {
                                                     "nickname": "some_nickname1",
