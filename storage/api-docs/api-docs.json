@@ -2018,6 +2018,60 @@
                 ]
             }
         },
+        "/api/invites/d-a": {
+            "delete": {
+                "tags": [
+                    "Приглашения"
+                ],
+                "summary": "Очистить все (Приглашения)",
+                "operationId": "e58a91bd5b569ae8891e58f1eaf8c3e2",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "invite_id": {
+                                        "description": "ID приглашения",
+                                        "type": "integer"
+                                    },
+                                    "data": {
+                                        "description": "Данные по удалению",
+                                        "type": "object"
+                                    },
+                                    "password": {
+                                        "description": "Пароль",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/api/refs/sex": {
             "get": {
                 "tags": [

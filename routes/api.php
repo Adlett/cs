@@ -59,6 +59,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('matches/stop-search', [\App\Http\Controllers\MatchesController::class, 'stopSearch']);
 
     Route::post('players/exit-lobby', [\App\Http\Controllers\PlayersController::class, 'exitLobby']);
+    Route::delete('invites/d-a', [\App\Http\Controllers\PlayersController::class, 'clear_invites']);//delete all
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });

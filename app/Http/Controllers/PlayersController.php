@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\MatchEvent;
 use App\Events\PlayerEvent;
+use App\Helpers\DeleteInvitesHelper;
 use App\Helpers\GetCurrentData;
 use App\Helpers\GetLobbyData;
 use App\Helpers\StatusHelper;
@@ -753,6 +754,71 @@ class PlayersController extends Controller
 
             broadcast(new PlayerEvent($inviter, type: PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
 
+        }
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+
+    /**
+     * @OA\Delete(
+     *      path="/api/invites/d-a",
+     *      tags={"Приглашения"},
+     *      summary="Очистить все (Приглашения)",
+     *     security={ {"Bearer": {} }},
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="invite_id",
+     *                     type="integer",
+     *                     description="ID приглашения"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="data",
+     *                     type="object",
+     *                     description="Данные по удалению",
+     *                 ),
+     *
+     *                 @OA\Property(
+     *                     property="password",
+     *                     type="string",
+     *                     description="Пароль"
+     *                 ),
+     *
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *
+     *      ),
+     *)
+     */
+    public function clear_invites(Request $request, $a1 = null)//all
+    {
+        if(!$request->has('data')){
+
+        }
+        $data = $request->get('data')?? null;
+
+//        if(!$data){
+//            return response()->json([
+//                'success' => true,
+//            ]);
+//        }
+
+        if($a1 === null){
+            return response()->json(DeleteInvitesHelper::delete());
         }
 
         return response()->json([
