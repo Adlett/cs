@@ -55,8 +55,15 @@ class GetCurrentData
         $myInvites2 = null;
 
         if ($myInvites->count()) {
-            $myInvites2 = $myInvites->mapWithKeys(function ($item) {
-                return [$item->player_id => $item->status];
+            $myInvites2 = $myInvites->map(function ($item) {
+
+                return [
+                    'invite_id' => $item->id,
+                    'player_id' => $item->player_id,
+                    'status' => $item->status,
+                ];
+
+//                return [$item->player_id => $item->status];
             });
         }
         $this->data = [

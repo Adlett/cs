@@ -240,9 +240,16 @@ class PlayersController extends Controller
     "accept_game": false,
     "accept_game_id": null,
     "sent_invites": {
-     *                                          2:3,
-     *                                          4:1,
-     *                                          3:2
+     *                                          {
+    "invite_id": 13,
+    "player_id": 2,
+    "status": 1
+    },
+     *     {
+    "invite_id": 14,
+    "player_id": 4,
+    "status": 1
+    }
      *                                      },
      *                                      "lobby_data": {
      *                                          {"nickname":"some_nickname1", "country_id":1, "player_id": 1, "avatar" : null, "is_creator":true},
@@ -308,7 +315,7 @@ class PlayersController extends Controller
             return FailedResponse::make('Данный игрок не может сейчас принять игру');
         }
 
-        if (Invite::where('player_id', $playerId)->where(function ($q) {
+        if (Invite::where('player_id', $playerId)->where('inviter_id', $currentPlayerId)->where(function ($q) {
             $q->where('status', StatusHelper::INVITE_STATUS_NEW)
                 ->orWhere('status', StatusHelper::INVITE_STATUS_APPROVED)
                 ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
