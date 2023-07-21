@@ -2,13 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\DropPlayer;
-use App\Events\GameFoundEvent;
 use App\Events\MatchEvent;
-use App\Events\PlayerEnterIntoRoom;
 use App\Events\PlayerEvent;
-use App\Events\PlayerExitedFromRoom;
-use App\Helpers\GetLobbyData;
 use App\Helpers\RemoteMatchHelper;
 use App\Helpers\RemoteServerHelper;
 use App\Helpers\RemoteTeamHelper;
@@ -20,11 +15,11 @@ use App\Http\Resources\MatchInfoResource;
 use App\Http\Resources\MatchListResource;
 use App\Http\Responses\FailedResponse;
 use App\Models\Invite;
-use App\Models\Matches;
 use App\Models\Player;
 use App\Models\TempMatch;
 use App\Models\TempTeam;
 use App\Models\TempTeamPlayer;
+use App\Services\MatchService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -1078,20 +1073,9 @@ class MatchesController extends Controller
     public function stopSearch()
     {
         $currentPlayer = Auth::user();
-        $currentPlayerId = $currentPlayer->id;
 
-        $tempTeamPlayer = TempTeamPlayer::where('player_id', $currentPlayerId)
-            ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
-            ->first();
-        if($tempTeamPlayer){
-            $matchId = $tempTeamPlayer->temp_match_id;
-            $tempTeamPlayer->delete();
-            $service = new GetLobbyData($currentPlayer);
-            TempTeamPlayer::whereIn('player_id', $service->getInvitedPlayerIds())
-                ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
-                ->delete();
-            broadcast(new MatchEvent($currentPlayer, $matchId, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
-        }
+        $service = new MatchService();
+        $service->stopSearch($currentPlayer);
 
         return response()->json([
             'success' => true,

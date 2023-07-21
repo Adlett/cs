@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Services;
+
+use App\Events\MatchEvent;
+use App\Helpers\GetLobbyData;
+use App\Helpers\StatusHelper;
+use App\Models\Invite;
+use App\Models\Player;
+use App\Models\TempTeamPlayer;
+
+class MatchService
+{
+
+    public function stopSearch(Player $player)
+    {
+        $tempTeamPlayer = TempTeamPlayer::where('player_id', $player->id)
+            ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+            ->first();
+        if($tempTeamPlayer){
+            $matchId = $tempTeamPlayer->temp_match_id;
+            $tempTeamPlayer->delete();
+
+            $service = new GetLobbyData($player);
+            TempTeamPlayer::whereIn('player_id', $service->getOtherInviteIds())
+                ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
+                ->delete();
+
+            Invite::where('id', $service->getOtherInviteIds())->update(['status' => StatusHelper::INVITE_STATUS_APPROVED]);
+
+            broadcast(new MatchEvent($player, $matchId, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+        }
+    }
+
+}

@@ -4,7 +4,6 @@ namespace App\Helpers;
 
 use App\Models\Invite;
 use App\Models\Player;
-use Encore\Admin\Controllers\LogController;
 use Illuminate\Support\Facades\Log;
 
 class GetLobbyData
@@ -13,32 +12,38 @@ class GetLobbyData
     public $data = null;
 
     protected array $invitedPlayerIds = [];
+    protected array $inviteIdsCreatedByPlayer = [];
+    protected array $otherInviteIds = [];//приглашения других участников лобби
+    protected array $otherInvitePlayerIds = [];//другие участники лобби
 
 
-
-    public function __construct(public ?Player $currentPlayer = null)
+    public function __construct(public ?Player $player = null)
     {
-        if(!$currentPlayer){
-            $currentPlayer = \Auth::user();
+        if (!$player) {
+            $player = \Auth::user();
         }
 
 
-        if(!$currentPlayer){
+        if (!$player) {
             return $this->data;
         }
 //        dd($this->currentPlayer);
 //        $currentPlayer = \Auth::user();
-        $currentPlayerId = $currentPlayer->id;
+        $playerId = $player->id;
 
         $lobbyData = null;
 
-        $ownLobbyInvites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
-            ->where('inviter_id', $currentPlayerId)->get();
+        $ownLobbyInvites = Invite::where(function($q){
+            $q->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
+        })
+            ->where('inviter_id', $playerId)->get();
 
         if ($ownLobbyInvites->count()) {
             $lobbyData = [];
             foreach ($ownLobbyInvites as $invite) {
                 $this->invitedPlayerIds[] = $invite->player_id;
+                $this->inviteIdsCreatedByPlayer = $invite->id;
                 $lobbyData[] = [
                     'nickname' => $invite->player?->nickname,
                     'player_id' => $invite->player_id,
@@ -46,21 +51,29 @@ class GetLobbyData
                     'avatar' => $invite->player?->avatarUrl(),
                     'is_creator' => false,
                 ];
+                $this->otherInviteIds[] = $invite->id;
+                $this->otherInvitePlayerIds[] = $invite->player_id;
             }
 
             $lobbyData[] = [
-                'nickname' => $currentPlayer->nickname,
-                'player_id' => $currentPlayerId,
-                'country_id' => $currentPlayer->country_id,
-                'avatar' => $currentPlayer->avatarUrl(),
+                'nickname' => $player->nickname,
+                'player_id' => $playerId,
+                'country_id' => $player->country_id,
+                'avatar' => $player->avatarUrl(),
                 'is_creator' => true,
             ];
         } else {
-            $notMyLobbyInvite = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
-                ->where('player_id', $currentPlayerId)->first();
+            $notMyLobbyInvite = Invite::where(function($q){
+                $q->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                    ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
+            })
+                ->where('player_id', $playerId)->first();
 
             if ($notMyLobbyInvite) {
-                $notMyLobbyAllInvites = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                $notMyLobbyAllInvites = Invite::where(function($q){
+                    $q->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                        ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
+                })
                     ->where('inviter_id', $notMyLobbyInvite->inviter_id)->get();
 
                 $lobbyData = [];
@@ -72,6 +85,8 @@ class GetLobbyData
                         'avatar' => $invite->player?->avatarUrl(),
                         'is_creator' => false,
                     ];
+                    $this->otherInviteIds[] = $invite->id;
+                    $this->otherInvitePlayerIds[] = $invite->player_id;
                 }
 
                 $lobbyData[] = [
@@ -81,11 +96,13 @@ class GetLobbyData
                     'avatar' => $notMyLobbyInvite->inviter?->avatarUrl(),
                     'is_creator' => true,
                 ];
+                $this->otherInviteIds[] = $notMyLobbyInvite->id;
+                $this->otherInvitePlayerIds[] = $notMyLobbyInvite->player_id;
             }
         }
         $this->data = $lobbyData;
-        Log::error($this->data);
-        Log::error($this->currentPlayer);
+//        Log::error($this->data);
+//        Log::error($this->player);
         return $lobbyData;
     }
 
@@ -95,5 +112,21 @@ class GetLobbyData
     public function getInvitedPlayerIds(): array
     {
         return $this->invitedPlayerIds;
+    }
+
+    /**
+     * @return array
+     */
+    public function getInviteIdsCreatedByPlayer(): array
+    {
+        return $this->inviteIdsCreatedByPlayer;
+    }
+
+    /**
+     * @return array
+     */
+    public function getOtherInviteIds(): array
+    {
+        return $this->otherInviteIds;
     }
 }
