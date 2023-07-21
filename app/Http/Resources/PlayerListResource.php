@@ -26,11 +26,19 @@ class PlayerListResource extends JsonResource
      */
     public function toArray($request): array
     {
+        $invited = Invite::where('player_id', $this->id)
+            ->where('inviter_id', \Auth::user()->id)
+            ->where(function ($q) {
+                $q->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                    ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
+            })
+            ->exists();
+
         return [
             'id' => $this->{PlayerContract::FIELD_ID},
             'nickname' => $this->{PlayerContract::FIELD_NICKNAME},
             'avatar' => $this->avatarUrl(),
-            'invited' => Invite::where('player_id', $this->id)->where('inviter_id', \Auth::user()->id)->where('status', StatusHelper::INVITE_STATUS_NEW)->exists()
+            'invited' => $invited,
         ];
     }
 }

@@ -422,8 +422,8 @@ class PlayersController extends Controller
 
         $pls = Player::whereIn('id', $invitePlayers)->get();
 
-        foreach ($pls as $p){
-            broadcast(new PlayerEvent($p, type:PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
+        foreach ($pls as $p) {
+            broadcast(new PlayerEvent($p, type: PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
         }
 
 
@@ -519,7 +519,12 @@ class PlayersController extends Controller
     {
         $busyPlayerIds = TempTeamPlayer::whereIn('status', [StatusHelper::TEMP_PLAYER_STATUS_APPROVED])
             ->pluck('player_id');
-        $approvedInvitePlayerIds = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)->pluck('player_id');
+
+        $approvedInvitePlayerIds = Invite::where(function ($q) {
+            $q->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                ->orWhere('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH);
+        })->pluck('player_id');
+
         $list = Player::whereNotIn('id', $busyPlayerIds)
             ->whereNot('id', \Auth::user()->id)
             ->whereNotIn('id', $approvedInvitePlayerIds)
@@ -699,17 +704,17 @@ class PlayersController extends Controller
         $playerId = $player->id;
 
         $invite = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
-            ->where(function($q) use ($playerId){
+            ->where(function ($q) use ($playerId) {
                 $q->where('player_id', $playerId)
                     ->orWhere('inviter_id', $playerId);
             })
             ->first();
-        if($invite){
+        if ($invite) {
             $inviter = $invite->inviter;
 
             $pls = [];
 
-            if($invite->player_id == $playerId){//участник
+            if ($invite->player_id == $playerId) {//участник
 
                 $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->where('inviter_id', $inviter->id)
@@ -721,13 +726,13 @@ class PlayersController extends Controller
 
                 $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
                     ->where('player_id', $playerId)->first();
-                if($tempTeamPlayer){
+                if ($tempTeamPlayer) {
                     broadcast(new MatchEvent($player, $tempTeamPlayer->temp_match_id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
                 }
 
-            } elseif ($invite->inviter_id == $playerId){//создатель
+            } elseif ($invite->inviter_id == $playerId) {//создатель
                 $invitePlayers = Invite::where('status', StatusHelper::INVITE_STATUS_APPROVED)
-                        ->where('inviter_id', $playerId)
+                    ->where('inviter_id', $playerId)
                     ->pluck('player_id');
 
                 $pls = Player::whereIn('id', $invitePlayers)->get();
@@ -740,7 +745,7 @@ class PlayersController extends Controller
                     ->delete();
                 $tempTeamPlayer = TempTeamPlayer::where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
                     ->where('player_id', $playerId)->first();
-                if($tempTeamPlayer){
+                if ($tempTeamPlayer) {
                     $matchId = $tempTeamPlayer->temp_match_id;
                     $tempTeamPlayer->delete();
                     broadcast(new MatchEvent($player, $matchId, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
@@ -748,8 +753,8 @@ class PlayersController extends Controller
             }
 
             \Log::error($pls);
-            foreach ($pls as $p){
-                broadcast(new PlayerEvent($p, type:PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
+            foreach ($pls as $p) {
+                broadcast(new PlayerEvent($p, type: PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
             }
 
             broadcast(new PlayerEvent($inviter, type: PlayerEvent::TYPE_LOBBY_DATA))->toOthers();
@@ -806,10 +811,10 @@ class PlayersController extends Controller
      */
     public function clear_invites(Request $request, $a1 = null)//all
     {
-        if(!$request->has('data')){
+        if (!$request->has('data')) {
 
         }
-        $data = $request->get('data')?? null;
+        $data = $request->get('data') ?? null;
 
 //        if(!$data){
 //            return response()->json([
@@ -817,7 +822,7 @@ class PlayersController extends Controller
 //            ]);
 //        }
 
-        if($a1 === null){
+        if ($a1 === null) {
             return response()->json(DeleteInvitesHelper::delete());
         }
 
