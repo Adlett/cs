@@ -12,7 +12,6 @@ class GetLobbyData
     public $data = null;
 
     protected array $invitedPlayerIds = [];
-    protected array $inviteIdsCreatedByPlayer = [];
     protected array $otherInviteIds = [];//приглашения других участников лобби
     protected array $otherInvitePlayerIds = [];//другие участники лобби
 
@@ -43,7 +42,6 @@ class GetLobbyData
             $lobbyData = [];
             foreach ($ownLobbyInvites as $invite) {
                 $this->invitedPlayerIds[] = $invite->player_id;
-                $this->inviteIdsCreatedByPlayer = $invite->id;
                 $lobbyData[] = [
                     'nickname' => $invite->player?->nickname,
                     'player_id' => $invite->player_id,
@@ -112,14 +110,6 @@ class GetLobbyData
     public function getInvitedPlayerIds(): array
     {
         return $this->invitedPlayerIds;
-    }
-
-    /**
-     * @return array
-     */
-    public function getInviteIdsCreatedByPlayer(): array
-    {
-        return $this->inviteIdsCreatedByPlayer;
     }
 
     /**
