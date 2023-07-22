@@ -40,7 +40,7 @@ class GetCurrentData
         if ($searchMatchPlayer) {
             $searchInfo = ['start_time' => $searchMatchPlayer->created_at];
 
-            $service = new GetPlayersSearchGameWithYou($searchMatchPlayer->player_id);
+            $service = new GetPlayersSearchGameWithYou($searchMatchPlayer->temp_match_id);
             $searchMatchPlayer['players'] = $service->data;
 //            $otherPlayers = TempTeamPlayer::where('temp_match_id', $searchMatchPlayer->temp_match_id)->with('player')->get();
 //            foreach ($otherPlayers as $player) {
