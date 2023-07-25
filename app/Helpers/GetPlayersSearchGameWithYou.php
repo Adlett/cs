@@ -23,6 +23,7 @@ class GetPlayersSearchGameWithYou
                 'nickname' => $tempPlayer->player?->nickname,
                 'country_id' => $tempPlayer->player?->country_id,
                 'avatar' => $tempPlayer->player?->avatarUrl(),
+                'player_id' => $tempPlayer->player_id,
             ];
         }
         $this->data = $result;
