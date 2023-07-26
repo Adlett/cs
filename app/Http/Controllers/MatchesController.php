@@ -409,7 +409,7 @@ class MatchesController extends Controller
 
             $currentCount = count($friends) + 1;
 
-            if ($allPlayers->count() + $currentCount >= 10) {
+            if ($allPlayers->count() + $currentCount > 10) {
                 $this->createMatch($request, $friends);
             } else {
                 $team1Count = $team2Count = 0;
@@ -535,7 +535,10 @@ class MatchesController extends Controller
                     event(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_GAME_FOUND));
                     //todo начать отсчет времени, чтобы забанить игрока, если он не примет
                 } else {
-                    broadcast(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+                    $otherPlayers = TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->get();
+                    foreach ($otherPlayers as $otherPlayer){
+                        broadcast(new MatchEvent($otherPlayer->player, $searchingMatch->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU));
+                    }
                 }
             }
 
@@ -547,8 +550,12 @@ class MatchesController extends Controller
         $result = [];
         foreach ($players as $tempPlayer) {
             $result[] = [
-                'nickname' => data_get($tempPlayer, 'player.nickname'),
-                'country_id' => data_get($tempPlayer, 'player.country_id'),
+//                'nickname' => data_get($tempPlayer, 'player.nickname'),
+//                'country_id' => data_get($tempPlayer, 'player.country_id'),
+                'nickname' => $tempPlayer->player?->nickname,
+                'player_id' => $tempPlayer->player_id,
+                'country_id' => $tempPlayer->player?->country_id,
+                'avatar' => $tempPlayer->player?->avatarUrl(),
             ];
         }
 
