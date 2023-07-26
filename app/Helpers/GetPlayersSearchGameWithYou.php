@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 class GetPlayersSearchGameWithYou
 {
 
-    public $data = null;
+    public $data = [];
 
 
 
