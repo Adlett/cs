@@ -30,7 +30,7 @@ Broadcast::channel('player.{playerId}', function ($player, $playerId){
 Broadcast::channel('match.{matchId}', function ($player, $matchId){
     if(\App\Models\TempTeamPlayer::where('temp_match_id', $matchId)->where('player_id', $player->id)->exists()){
         $s = new \App\Helpers\GetPlayersSearchGameWithYou($matchId);
-        return ['data' => $s->data];
+        return ['player_search_game_with_you' => $s->data];
     }
     return null;
 });
