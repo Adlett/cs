@@ -95,7 +95,7 @@ class GetLobbyData
                     'is_creator' => true,
                 ];
                 $this->otherInviteIds[] = $notMyLobbyInvite->id;
-                $this->otherInvitePlayerIds[] = $notMyLobbyInvite->player_id;
+                $this->otherInvitePlayerIds[] = $notMyLobbyInvite->inviter_id;
             }
         }
         $this->data = $lobbyData;

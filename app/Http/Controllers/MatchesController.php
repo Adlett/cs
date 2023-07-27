@@ -544,6 +544,10 @@ class MatchesController extends Controller
 
         } else {
             $searchingMatch = $this->createMatch($request, $friends);
+            Invite::where('inviter_id', $currentPlayerId)
+                ->whereIn('player_id', $friends)
+                ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
+                ->update(['status' => StatusHelper::INVITE_STATUS_SEARCH_MATCH]);
         }
 
         $players = TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->with('player')->get();
