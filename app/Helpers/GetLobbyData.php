@@ -119,4 +119,12 @@ class GetLobbyData
     {
         return $this->otherInviteIds;
     }
+
+    /**
+     * @return array
+     */
+    public function getOtherInvitePlayerIds(): array
+    {
+        return $this->otherInvitePlayerIds;
+    }
 }

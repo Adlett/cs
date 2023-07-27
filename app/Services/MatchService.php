@@ -22,7 +22,7 @@ class MatchService
             $tempTeamPlayer->delete();
 
             $service = new GetLobbyData($player);
-            TempTeamPlayer::whereIn('player_id', $service->getOtherInviteIds())
+            TempTeamPlayer::whereIn('player_id', $service->getOtherInvitePlayerIds())
                 ->where('status', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
                 ->delete();
 
