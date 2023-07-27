@@ -395,9 +395,10 @@ class MatchesController extends Controller
             $tempTeam1Id = $searchingMatch->temp_team1_id;
             $tempTeam2Id = $searchingMatch->temp_team2_id;
 
-            $countPerTeam = 5;
+            $countPerTeam = 1;
 
             $team1Count = 0;
+            $allCount = 2;
 
 //            if()
             $allPlayers = TempTeamPlayer::whereIn('temp_team_id', [$tempTeam1Id, $tempTeam2Id])->get();
@@ -409,7 +410,7 @@ class MatchesController extends Controller
 
             $currentCount = count($friends) + 1;
 
-            if ($allPlayers->count() + $currentCount > 10) {
+            if ($allPlayers->count() + $currentCount > $allCount) {
                 $this->createMatch($request, $friends);
             } else {
                 $team1Count = $team2Count = 0;
@@ -421,7 +422,7 @@ class MatchesController extends Controller
                     }
                 }
 
-                if (($team1Count + $currentCount) <= 5) {
+                if (($team1Count + $currentCount) <= $countPerTeam) {
                     $team1Player = new TempTeamPlayer();
                     $team1Player->player_id = $currentPlayerId;
                     $team1Player->temp_team_id = $tempTeam1Id;
@@ -444,7 +445,7 @@ class MatchesController extends Controller
                         broadcast(new PlayerEvent($team1Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
                     }
                 } else {
-                    if (($team2Count + $currentCount) <= 5) {
+                    if (($team2Count + $currentCount) <= $countPerTeam) {
                         if (!$tempTeam2Id) {
                             $tempTeam2 = new TempTeam();
 
@@ -498,7 +499,7 @@ class MatchesController extends Controller
                     ->where('status', StatusHelper::INVITE_STATUS_APPROVED)
                     ->update(['status' => StatusHelper::INVITE_STATUS_SEARCH_MATCH]);
 
-                if ($team1Count + $team2Count == 10) {
+                if ($team1Count + $team2Count == $allCount) {
                     $searchingMatch->status = StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
                     $searchingMatch->save();
 
