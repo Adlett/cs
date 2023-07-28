@@ -663,8 +663,8 @@
                             "application/json": {
                                 "schema": {},
                                 "examples": {
-                                    "result": {
-                                        "summary": "Ответ с ID созданного поиск-матча",
+                                    "Игра найдена": {
+                                        "summary": "Ответ с ID созданного поиск-матча (Игра найдена)",
                                         "value": {
                                             "success": true,
                                             "id": 1,
@@ -677,7 +677,26 @@
                                                     "nickname": "some_nickname2",
                                                     "country_id": null
                                                 }
-                                            ]
+                                            ],
+                                            "foundGameId": 1
+                                        }
+                                    },
+                                    "Игра не найдена": {
+                                        "summary": "Ответ с ID созданного поиск-матча (Игра не найдена)",
+                                        "value": {
+                                            "success": true,
+                                            "id": 1,
+                                            "players": [
+                                                {
+                                                    "nickname": "some_nickname1",
+                                                    "country_id": 1
+                                                },
+                                                {
+                                                    "nickname": "some_nickname2",
+                                                    "country_id": null
+                                                }
+                                            ],
+                                            "foundGameId": null
                                         }
                                     }
                                 }

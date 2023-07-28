@@ -364,7 +364,8 @@ class MatchesController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="result", value={"success":true, "id":1, "players":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}}, summary="Ответ с ID созданного поиск-матча")
+     *              @OA\Examples(example="Игра найдена", value={"success":true, "id":1, "players":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}, "foundGameId":1}, summary="Ответ с ID созданного поиск-матча (Игра найдена)"),
+     *              @OA\Examples(example="Игра не найдена", value={"success":true, "id":1, "players":{{"nickname":"some_nickname1", "country_id":1}, {"nickname":"some_nickname2", "country_id":null}}, "foundGameId":null}, summary="Ответ с ID созданного поиск-матча (Игра не найдена)")
      *          ),
      *     ),
      * @OA\Response(
@@ -378,6 +379,7 @@ class MatchesController extends Controller
      */
     public function find(FindMatchRequest $request)
     {
+        $foundGameId = null;
         $availableServers = RemoteServerHelper::available();
         if (empty($availableServers)) {
             return FailedResponse::make('Нет доступных серверов');
@@ -532,6 +534,7 @@ class MatchesController extends Controller
                         RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
                     }
 
+                    $foundGameId = $searchingMatch->id;
 //                    event(new GameFoundEvent($searchingMatch->id));
                     event(new MatchEvent(Auth::user(), $searchingMatch->id, MatchEvent::TYPE_GAME_FOUND));
                     //todo начать отсчет времени, чтобы забанить игрока, если он не примет
@@ -568,6 +571,7 @@ class MatchesController extends Controller
             'success' => true,
             'id' => $searchingMatch->id,
             'players' => $result,
+            'foundGameId' => $foundGameId,
         ]);
     }
 
