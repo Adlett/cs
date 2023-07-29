@@ -349,6 +349,33 @@ class PlayersController extends Controller
         ]);
     }
 
+
+    /**
+     * @OA\Post(
+     *      path="/api/players/accept-game/{id}",
+     *      tags={"Матчи"},
+     *      summary="Принять",
+     *      description="Принять",
+     *     security={ {"Bearer": {} }},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Приглашение успешно принято"),
+     *          ),
+     *     ),
+     * @OA\Response(
+     *          response=404,
+     *          description="Не найдена игра с таким ID",
+     *     )
+     *     )
+     */
     public function acceptGame($id)
     {
         $model = TempMatch::findOrFail($id);

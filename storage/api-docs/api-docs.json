@@ -1698,6 +1698,49 @@
                 ]
             }
         },
+        "/api/players/accept-game/{id}": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Принять",
+                "description": "Принять",
+                "operationId": "8c80cca04682bfb8bf7b97832e68cd57",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно принято",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдена игра с таким ID"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/api/players/accept-invite/{id}": {
             "post": {
                 "tags": [
