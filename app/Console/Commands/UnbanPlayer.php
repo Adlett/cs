@@ -41,7 +41,7 @@ class UnbanPlayer extends Command
     {
 
         Player::where('status', Player::STATUS_BANNED)
-            ->where('ban_end_time', '>', time())
+            ->where('ban_end_time', '<', time())
             ->update(['ban_end_time' => null, 'status' => Player::STATUS_ACTIVE]);
         return 0;
     }
