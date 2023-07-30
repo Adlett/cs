@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\MatchEvent;
 use App\Events\PlayerEvent;
+use App\Helpers\GetLobbyData;
 use App\Helpers\RemoteMatchHelper;
 use App\Helpers\RemoteServerHelper;
 use App\Helpers\RemoteTeamHelper;
@@ -1092,6 +1093,61 @@ class MatchesController extends Controller
 
         $service = new MatchService();
         $service->stopSearch($currentPlayer);
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+    /**
+     * @OA\Post(
+     *      path="/api/matches/decline-game/{id}",
+     *      tags={"Матчи"},
+     *      summary="Отклонить",
+     *      description="Отклонить",
+     *     security={ {"Bearer": {} }},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Игра успешно отклонена"),
+     *          ),
+     *     ),
+     * @OA\Response(
+     *          response=404,
+     *          description="Не найдена игра с таким ID",
+     *     )
+     *     )
+     */
+    public function declineGame($id)
+    {
+        $model = TempMatch::findOrFail($id);
+
+        $player = \Auth::user();
+        $playerId = $player->id;
+
+        $tempPlayer = TempTeamPlayer::where('player_id', $playerId)
+            ->where('temp_match_id', $model->id)
+            ->first();
+
+        $tempPlayer->delete();
+        TempTeamPlayer::where('temp_match_id', $id)->update(['status' => StatusHelper::TEMP_PLAYER_STATUS_SEARCH]);
+
+        Invite::where('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH)
+            ->whereIn('player_id', $playerId)->delete();
+
+//        broadcast(new GameAccepted($model->id, $playerId))->toOthers();
+        broadcast(new MatchEvent($player, $model->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
+
+        $player->status = Player::STATUS_BANNED;
+        $player->ban_end_time = time() + 30;
+        $player->save();
 
         return response()->json([
             'success' => true,

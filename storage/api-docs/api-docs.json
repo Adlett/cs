@@ -1266,6 +1266,49 @@
                 ]
             }
         },
+        "/api/matches/decline-game/{id}": {
+            "post": {
+                "tags": [
+                    "Матчи"
+                ],
+                "summary": "Отклонить",
+                "description": "Отклонить",
+                "operationId": "86aefd5a82a5e3b9603fceeaa8dcbaf2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Игра успешно отклонена",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдена игра с таким ID"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/api/login": {
             "get": {
                 "tags": [
@@ -1721,7 +1764,7 @@
                                 "schema": {},
                                 "examples": {
                                     "Успешно": {
-                                        "summary": "Приглашение успешно принято",
+                                        "summary": "Игра успешно принята",
                                         "value": {
                                             "success": true
                                         }

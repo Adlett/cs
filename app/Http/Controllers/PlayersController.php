@@ -367,7 +367,7 @@ class PlayersController extends Controller
      *          response=200,
      *          description="Success",
      *          @OA\JsonContent(
-     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Приглашение успешно принято"),
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Игра успешно принята"),
      *          ),
      *     ),
      * @OA\Response(
@@ -555,6 +555,7 @@ class PlayersController extends Controller
         $list = Player::whereNotIn('id', $busyPlayerIds)
             ->whereNot('id', \Auth::user()->id)
             ->whereNotIn('id', $approvedInvitePlayerIds)
+            ->where('status', Player::STATUS_ACTIVE)
             ->with('avatarModel')->get();
         return PlayerListResource::collection($list);
     }

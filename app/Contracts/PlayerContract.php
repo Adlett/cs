@@ -21,5 +21,7 @@ interface PlayerContract
     public const FIELD_BIRTH_DATE = 'birth_date';
     public const FIELD_AVATAR_ID = 'avatar_id';
     public const FIELD_EXTERNAL_AVATAR_URL = 'external_avatar_url';
+    public const FIELD_STATUS = 'status';
+    public const FIELD_BAN_END_TIME = 'ban_end_time';
 
 }
