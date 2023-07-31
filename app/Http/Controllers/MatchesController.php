@@ -399,10 +399,10 @@ class MatchesController extends Controller
             $tempTeam1Id = $searchingMatch->temp_team1_id;
             $tempTeam2Id = $searchingMatch->temp_team2_id;
 
-            $countPerTeam = 1;
+            $countPerTeam = config('gameplay.player_per_team');
 
             $team1Count = 0;
-            $allCount = 2;
+            $allCount = 2 * $countPerTeam;
 
 //            if()
             $allPlayers = TempTeamPlayer::whereIn('temp_team_id', [$tempTeam1Id, $tempTeam2Id])->get();
@@ -1141,7 +1141,7 @@ class MatchesController extends Controller
         TempTeamPlayer::where('temp_match_id', $id)->update(['status' => StatusHelper::TEMP_PLAYER_STATUS_SEARCH]);
 
         Invite::where('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH)
-            ->whereIn('player_id', $playerId)->delete();
+            ->where('player_id', $playerId)->delete();
 
 //        broadcast(new GameAccepted($model->id, $playerId))->toOthers();
         broadcast(new MatchEvent($player, $model->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
