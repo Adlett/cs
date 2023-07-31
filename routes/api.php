@@ -63,6 +63,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('players/accept-game/{id}', [\App\Http\Controllers\PlayersController::class, 'acceptGame']);
     Route::post('matches/decline-game/{id}', [\App\Http\Controllers\MatchesController::class, 'declineGame']);
+
+    Route::delete('matches/d-a', [\App\Http\Controllers\MatchesController::class, 'clear_matches']);//delete all
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
 });

@@ -23,6 +23,7 @@ use App\Models\TempTeamPlayer;
 use App\Services\MatchService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use OpenApi\Annotations as OA;
 
@@ -1148,6 +1149,77 @@ class MatchesController extends Controller
         $player->status = Player::STATUS_BANNED;
         $player->ban_end_time = time() + 30;
         $player->save();
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+    /**
+     * @OA\Delete(
+     *      path="/api/matches/d-a",
+     *      tags={"Матчи"},
+     *      summary="Очистить все (Матчи)",
+     *     security={ {"Bearer": {} }},
+     *      @OA\RequestBody(
+     *          @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="invite_id",
+     *                     type="integer",
+     *                     description="ID приглашения"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="data",
+     *                     type="object",
+     *                     description="Данные по удалению",
+     *                 ),
+     *
+     *                 @OA\Property(
+     *                     property="password",
+     *                     type="string",
+     *                     description="Пароль"
+     *                 ),
+     *
+     *             )
+     *         )
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  @OA\Property(property="status", type="boolean"),
+     *              )
+     *          ),
+     *       ),
+     *
+     *      ),
+     *)
+     */
+    public function clear_matches(Request $request, $a1 = null)//all
+    {
+        if (!$request->has('data')) {
+
+        }
+        $data = $request->get('data') ?? null;
+
+//        if(!$data){
+//            return response()->json([
+//                'success' => true,
+//            ]);
+//        }
+
+        if ($a1 === null) {
+            DB::table('temp_team_players')->delete();
+            DB::table('temp_teams')->delete();
+            TempMatch::whereNull('remote_id')->delete();
+            $matches = TempMatch::get()->all();
+            foreach ($matches as $match){
+                RemoteMatchHelper::cancel($match->remote_id);
+                $match->delete();
+            }
+        }
 
         return response()->json([
             'success' => true,

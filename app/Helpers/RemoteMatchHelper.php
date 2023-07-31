@@ -84,8 +84,9 @@ class RemoteMatchHelper
 
         $userApi = env('SERVER_USER_API');
 
-        Http::withHeaders([
+        $result = Http::withHeaders([
             'user-api' => $userApi,
         ])->get($url);
+        Log::error($result->json());
     }
 }
