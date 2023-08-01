@@ -71,7 +71,7 @@ class RemoteMatchHelper
             $remoteId = $createTeamResult->json('id');
         }
 
-        Log::error($remoteId);
+        Log::error("create match; id={$remoteId}");
         Log::error($createTeamResult->body());
 
         return ['success' => $success, 'id' => $remoteId];
@@ -87,6 +87,7 @@ class RemoteMatchHelper
         $result = Http::withHeaders([
             'user-api' => $userApi,
         ])->get($url);
+        Log::error("cancel match result: ");
         Log::error($result->json());
     }
 }

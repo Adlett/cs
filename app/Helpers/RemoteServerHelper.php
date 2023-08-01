@@ -21,6 +21,9 @@ class RemoteServerHelper
 
         $success = $createTeamResult->status() == 200;
 
+        Log::error("available servers");
+        Log::error($createTeamResult->body());
+
         $servers = [];
         if ($success) {
             $servers = $createTeamResult->json('servers');
