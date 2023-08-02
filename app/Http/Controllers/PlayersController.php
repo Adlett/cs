@@ -383,11 +383,9 @@ class PlayersController extends Controller
         $player = \Auth::user();
         $playerId = $player->id;
 
-        $tempPlayer = TempTeamPlayer::where('player_id', $playerId)
+        TempTeamPlayer::where('player_id', $playerId)
             ->where('temp_match_id', $model->id)
-            ->first();
-        $tempPlayer->status = StatusHelper::TEMP_PLAYER_STATUS_APPROVED;
-        $tempPlayer->save();
+            ->update(['status' => StatusHelper::TEMP_PLAYER_STATUS_APPROVED]);
 
         $approvedCount = TempTeamPlayer::where('temp_match_id', $model->id)
             ->where('status', StatusHelper::TEMP_PLAYER_STATUS_APPROVED)
