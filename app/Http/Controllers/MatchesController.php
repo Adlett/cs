@@ -383,10 +383,19 @@ class MatchesController extends Controller
     {
         $foundGameId = null;
         $availableServers = RemoteServerHelper::available();
+        $currentPlayer = Auth::user();
+
+        if($currentPlayer->status == Player::STATUS_BANNED){
+            $t = $currentPlayer->ban_end_time - time();
+            return FailedResponse::make("Вы пока не можете начать поиск, попробуйте через $t сек");
+        }
+
         if (empty($availableServers)) {
             return FailedResponse::make('Нет доступных серверов');
         }
-        $currentPlayerId = \Auth::user()->id;
+
+
+        $currentPlayerId = $currentPlayer->id;
 
         if (TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::MATCH_STATUS_SEARCH)->exists()) {
             return FailedResponse::make('Вы уже ищете игру');
@@ -1137,6 +1146,7 @@ class MatchesController extends Controller
 
         $tempPlayer->delete();
         TempTeamPlayer::where('temp_match_id', $id)->update(['status' => StatusHelper::TEMP_PLAYER_STATUS_SEARCH]);
+        TempMatch::where('id', $id)->update(['status' => StatusHelper::MATCH_STATUS_SEARCH]);
 
         Invite::where('status', StatusHelper::INVITE_STATUS_SEARCH_MATCH)
             ->where('player_id', $playerId)->delete();
