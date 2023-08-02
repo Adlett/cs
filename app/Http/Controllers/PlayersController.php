@@ -397,7 +397,7 @@ class PlayersController extends Controller
         broadcast(new MatchEvent($player, $model->id, MatchEvent::TYPE_GAME_ACCEPTED))->toOthers();
 
         $needleCount = 2 * config('gameplay.player_per_team');
-        if ($approvedCount == 2 * $needleCount) {
+        if ($approvedCount == $needleCount) {
             event(new MatchEvent($player, $model->id, MatchEvent::TYPE_GAME_IS_READY));
         }
 
