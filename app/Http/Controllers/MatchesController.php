@@ -1144,6 +1144,11 @@ class MatchesController extends Controller
 //        broadcast(new GameAccepted($model->id, $playerId))->toOthers();
         broadcast(new MatchEvent($player, $model->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
 
+        if(!TempTeamPlayer::where('temp_match_id', $id)->exists()){
+            RemoteMatchHelper::cancel($id);
+            TempMatch::where('id', $id)->delete();
+        }
+
         $player->status = Player::STATUS_BANNED;
         $player->ban_end_time = time() + 30;
         $player->save();
