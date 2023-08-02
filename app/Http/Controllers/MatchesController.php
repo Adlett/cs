@@ -507,8 +507,6 @@ class MatchesController extends Controller
                     $searchingMatch->status = StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
                     $searchingMatch->save();
 
-                    TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->update(['status' => StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME]);
-
                     if (!$searchingMatch->server_id) {
 
                         RemoteTeamHelper::delete($searchingMatch->team1->remote_id);
