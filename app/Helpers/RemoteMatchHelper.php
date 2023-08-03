@@ -87,7 +87,9 @@ class RemoteMatchHelper
         $result = Http::withHeaders([
             'user-api' => $userApi,
         ])->get($url);
-        Log::error("delete url = $url");
-        Log::error($result->json());
+
+        $message = $result->json('message');
+
+        return $result->status() == 200 && $message == 'Match has been cancelled successfully.';
     }
 }

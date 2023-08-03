@@ -527,8 +527,9 @@ class MatchesController extends Controller
                         TempTeam::whereIn('id', [$team1Id, $team2Id])->delete();
 
 
-                        RemoteMatchHelper::cancel($searchingMatch->remote_id);
-                        $searchingMatch->delete();
+                        if(RemoteMatchHelper::cancel($searchingMatch->remote_id)){
+                            $searchingMatch->delete();
+                        }
 
                         return FailedResponse::make('Нет доступных серверов');
                     } else {
@@ -1155,8 +1156,9 @@ class MatchesController extends Controller
         broadcast(new MatchEvent($player, $model->id, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
 
         if(!TempTeamPlayer::where('temp_match_id', $id)->exists()){
-            RemoteMatchHelper::cancel($id);
-            TempMatch::where('id', $id)->delete();
+            if(RemoteMatchHelper::cancel($model->remote_id)){
+                TempMatch::where('id', $id)->delete();
+            }
         }
 
         $player->status = Player::STATUS_BANNED;
@@ -1229,8 +1231,9 @@ class MatchesController extends Controller
             TempMatch::whereNull('remote_id')->delete();
             $matches = TempMatch::get()->all();
             foreach ($matches as $match){
-                RemoteMatchHelper::cancel($match->remote_id);
-                $match->delete();
+                if(RemoteMatchHelper::cancel($match->remote_id)){
+                    $match->delete();
+                }
             }
         }
 

@@ -31,8 +31,12 @@ class MatchService
             Invite::where('id', $service->getOtherInviteIds())->update(['status' => StatusHelper::INVITE_STATUS_APPROVED]);
 
             if(!TempTeamPlayer::where('temp_match_id', $matchId)->exists()){
-                RemoteMatchHelper::cancel($matchId);
-                TempMatch::where('id', $matchId)->delete();
+                $match = TempMatch::find($matchId);
+                if($match){
+                    if(RemoteMatchHelper::cancel($match->remote_id)){
+                        $match->delete();
+                    }
+                }
             }
 
             broadcast(new MatchEvent($player, $matchId, MatchEvent::TYPE_PLAYER_SEARCH_GAME_WITH_YOU))->toOthers();
