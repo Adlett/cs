@@ -14,7 +14,7 @@ class RemoteTeamHelper
     {
         $array = [
 //            "team_id" => 1,
-            "name" => "test team " . 1,
+            "name" => "test team " . rand(1,100),
             'public_team' => true,
         ];
 
@@ -51,7 +51,7 @@ class RemoteTeamHelper
     {
         $array = [
             "id" => $teamId,
-            "name" => "test team " . 1,
+            "name" => "test team " . rand(1, 100),
             'public_team' => true,
         ];
 
