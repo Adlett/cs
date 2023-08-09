@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use App\Http\Responses\FailedResponse;
+use App\Models\Map;
 use App\Models\TempMatch;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -22,25 +23,28 @@ class RemoteMatchHelper
         $serverInfo = $availableServers[0];
 
         $array = [
-            "match_id" => 11,
+//            "match_id" => 11,
             "server_id" => $serverInfo['id'],
-            "name" => "test match11 " . 11,
+//            "name" => "test match11 " . 11,
             "team1_id" => $match->team1->remote_id ?? null,
             "team2_id" => $match->team2->remote_id ?? null,
 //            "start_time" => "2023-05-19 16:00:00",
             "start_time" => date('Y-m-d H:i:s'),
-//    "max_maps"=> 0,
-            "title" => "string 12323",
+//            "title" => "string 12323",
             'max_maps' => $maxMaps,
             "skip_veto" => $skipVeto,
-            "veto_mappool" => "de_mirage de_inferno de_ancient de_nuke de_overpass de_dust2 de_vertigo",
-            "side_type" => "string",
+            "veto_mappool" => Map::where('id', $match->map_id)->value('name'),
+            "side_type" => "standard",
             "plugin_version" => "string",
-            "spectator_auths" => [
-                "key" => "string"
-            ],
-            "private_match" => false,
-            'is_pug' => true,
+            "spectator_auths" => [],
+            "veto_first" => 'team1',
+            'season_id' => null,
+            'players_per_team' => config('gameplay.player_per_team'),
+            'min_spectators_to_ready' => 0,
+            'min_players_to_ready' => config('gameplay.player_per_team'),
+            'match_cvars' => [],
+            'map_sides' => 'team1_ct'
+
 //    "onsite_veto"=> false,
         ];
 
@@ -90,6 +94,6 @@ class RemoteMatchHelper
 
         $message = $result->json('message');
 
-        return $result->status() == 200 && $message == 'Match has been cancelled successfully.';
+        return $result->status() == 200;
     }
 }
