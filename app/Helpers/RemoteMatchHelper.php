@@ -41,7 +41,7 @@ class RemoteMatchHelper
             'season_id' => null,
             'players_per_team' => config('gameplay.player_per_team'),
             'min_spectators_to_ready' => 0,
-            'min_players_to_ready' => config('gameplay.player_per_team'),
+            'min_players_to_ready' => 1,
             'match_cvars' => [],
             'map_sides' => 'team1_ct'
 
