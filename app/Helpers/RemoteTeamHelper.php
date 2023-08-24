@@ -12,10 +12,13 @@ class RemoteTeamHelper
 
     public static function create(/*TempTeam $team*/)
     {
+        $name = 'test team ' . time();
         $array = [
 //            "team_id" => 1,
-            "name" => "test team " . rand(1,100),
+            "name" => $name,
             'public_team' => true,
+            'flag' => 'KZ',
+            'tag' => $name
         ];
 
         /*foreach ($team->players as $teamPlayer){
@@ -51,8 +54,6 @@ class RemoteTeamHelper
     {
         $array = [
             "id" => $teamId,
-            "name" => "test team " . rand(1, 100),
-            'public_team' => true,
         ];
 
         $players = Player::whereIn('id', $playerIds)->orderBy('rating', 'desc')->select(['steam_id', 'nickname'])->get()->toArray();
