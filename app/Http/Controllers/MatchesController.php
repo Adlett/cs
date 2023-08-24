@@ -397,7 +397,7 @@ class MatchesController extends Controller
 
         $currentPlayerId = $currentPlayer->id;
 
-        if (TempTeamPlayer::where('player_id', $currentPlayerId)->where('status', StatusHelper::MATCH_STATUS_SEARCH)->exists()) {
+        if (TempTeamPlayer::where('player_id', $currentPlayerId)->whereIn('status', [StatusHelper::MATCH_STATUS_SEARCH, StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME])->exists()) {
             return FailedResponse::make('Вы уже ищете игру');
         }
         $friends = Invite::where('inviter_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_APPROVED)
