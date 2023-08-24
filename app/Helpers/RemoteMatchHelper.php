@@ -32,10 +32,10 @@ class RemoteMatchHelper
             "start_time" => date('Y-m-d H:i:s'),
 //            "title" => "string 12323",
             'max_maps' => $maxMaps,
-            "skip_veto" => $skipVeto,
+            "skip_veto" => false,
             "veto_mappool" => Map::where('id', $match->map_id)->value('name'),
             "side_type" => "standard",
-            "plugin_version" => "string",
+//            "plugin_version" => "string",
             "spectator_auths" => [],
             "veto_first" => 'team1',
             'season_id' => null,
@@ -43,7 +43,7 @@ class RemoteMatchHelper
             'min_spectators_to_ready' => 0,
             'min_players_to_ready' => 1,
             'match_cvars' => [],
-            'map_sides' => 'team1_ct'
+            'map_sides' => ''
 
 //    "onsite_veto"=> false,
         ];
