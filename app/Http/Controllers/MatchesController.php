@@ -473,8 +473,8 @@ class MatchesController extends Controller
                             $searchingMatch->temp_team2_id = $tempTeam2->id;
                             $searchingMatch->save();
 
-                            $searchingMatch->remote_id = RemoteMatchHelper::create($searchingMatch)['id'];
-                            $searchingMatch->save();
+//                            $searchingMatch->remote_id = RemoteMatchHelper::create($searchingMatch)['id'];
+//                            $searchingMatch->save();
 
                             $tempTeam2Id = $tempTeam2->id;
                         }
@@ -501,6 +501,9 @@ class MatchesController extends Controller
                             broadcast(new PlayerEvent($team2Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
                         }
 
+                        $friends[] = $currentPlayerId;
+                        RemoteTeamHelper::addUser($tempTeam2->remote_id, $friends);
+
                     } else {
 //                        if(TempTeamPlayer::whereTempMatchId($searchingMatch->id)->where())
                         //todo shuffle
@@ -513,6 +516,7 @@ class MatchesController extends Controller
                     ->update(['status' => StatusHelper::INVITE_STATUS_SEARCH_MATCH]);
 
                 if ($team1Count + $team2Count == $allCount) {
+                    $searchingMatch->remote_id = RemoteMatchHelper::create($searchingMatch)['id'];
                     $searchingMatch->status = StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME;
                     $searchingMatch->save();
 
@@ -536,12 +540,12 @@ class MatchesController extends Controller
                         $team1PlayerIds = TempTeamPlayer::where('temp_team_id', $searchingMatch->temp_team1_id)->pluck('player_id')->toArray();
                         $captain1Id = Player::whereIn('id', $team1PlayerIds)->orderBy('rating', 'desc')->value('id');
                         TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->where('player_id', $captain1Id)->update(['is_captain' => 1]);
-                        RemoteTeamHelper::addUser($searchingMatch->team1->remote_id, $team1PlayerIds);
+//                        RemoteTeamHelper::addUser($searchingMatch->team1->remote_id, $team1PlayerIds);
 
                         $team2PlayerIds = TempTeamPlayer::where('temp_team_id', $searchingMatch->temp_team2_id)->pluck('player_id')->toArray();
                         $captain2Id = Player::whereIn('id', $team2PlayerIds)->orderBy('rating', 'desc')->value('id');
                         TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->where('player_id', $captain2Id)->update(['is_captain' => 1]);
-                        RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
+//                        RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
                     }
 
                     $foundGameId = $searchingMatch->id;
@@ -622,6 +626,9 @@ class MatchesController extends Controller
             broadcast(new PlayerEvent($team1Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
         }
 
+        $friends[] = $currentPlayerId;
+
+        RemoteTeamHelper::addUser($team1->remote_id, $friends);
 
         return $searchingMatch;
     }
