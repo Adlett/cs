@@ -70,9 +70,11 @@ class RemoteTeamHelper
             $array['auth_name'][$steamId] = [
                 'name' => $nickname ?? 'empty nickname',
                 'captain' => $captain,
-                'coach' => false
+                'coach' => 0
             ];
         }
+
+        Log::error([$array]);
 
         $userApi = env('SERVER_USER_API');
 
@@ -82,15 +84,18 @@ class RemoteTeamHelper
             'user-api' => $userApi,
         ])->put($url, [$array]);
 
+
         $success = $createTeamResult->status() == 200;
 
         $remoteId = null;
         if($success){
             $remoteId = $createTeamResult->json();
+            Log::error("Team updated success");
             Log::error($remoteId);
         } else {
+            Log::error("Team updated fail");
             Log::error($createTeamResult->json());
-            Log::error($createTeamResult->status());
+//            Log::error($createTeamResult->status());
         }
 
         return ['success' => $success, 'id' => $remoteId];
