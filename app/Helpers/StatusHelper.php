@@ -11,8 +11,9 @@ interface StatusHelper
     const MATCH_STATUS_CREATED = 3; //создан
     const MATCH_STATUS_FINISHED = 4;//завершен
 
-    const TEMP_PLAYER_STATUS_SEARCH = 1;
-    const TEMP_PLAYER_STATUS_APPROVED = 2;
+    const TEMP_PLAYER_STATUS_SEARCH = 10;
+    const TEMP_PLAYER_STATUS_APPROVED = 20;
+    const TEMP_PLAYER_STATUS_ACCEPT_GAME = 30;
 
 
 

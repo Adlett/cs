@@ -397,7 +397,7 @@ class MatchesController extends Controller
 
         $currentPlayerId = $currentPlayer->id;
 
-        if (TempTeamPlayer::where('player_id', $currentPlayerId)->whereIn('status', [StatusHelper::MATCH_STATUS_SEARCH, StatusHelper::MATCH_STATUS_WAIT_ACCEPT_GAME])->exists()) {
+        if (TempTeamPlayer::where('player_id', $currentPlayerId)->whereIn('status', [StatusHelper::TEMP_PLAYER_STATUS_SEARCH, StatusHelper::TEMP_PLAYER_STATUS_ACCEPT_GAME])->exists()) {
             return FailedResponse::make('Вы уже ищете игру');
         }
         $friends = Invite::where('inviter_id', $currentPlayerId)->where('status', StatusHelper::INVITE_STATUS_APPROVED)
@@ -545,6 +545,8 @@ class MatchesController extends Controller
                         $team2PlayerIds = TempTeamPlayer::where('temp_team_id', $searchingMatch->temp_team2_id)->pluck('player_id')->toArray();
                         $captain2Id = Player::whereIn('id', $team2PlayerIds)->orderBy('rating', 'desc')->value('id');
                         TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->where('player_id', $captain2Id)->update(['is_captain' => 1]);
+                        TempTeamPlayer::where('temp_match_id', $searchingMatch->id)->update(['status' => StatusHelper::TEMP_PLAYER_STATUS_ACCEPT_GAME]);
+
 //                        RemoteTeamHelper::addUser($searchingMatch->team2->remote_id, $team2PlayerIds);
                     }
 
