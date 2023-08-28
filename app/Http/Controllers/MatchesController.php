@@ -457,6 +457,8 @@ class MatchesController extends Controller
 
                         broadcast(new PlayerEvent($team1Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
                     }
+
+                    RemoteTeamHelper::addUserNew($team1Player->team);
                 } else {
                     if (($team2Count + $currentCount) <= $countPerTeam) {
                         if (!$tempTeam2Id) {
@@ -502,7 +504,7 @@ class MatchesController extends Controller
                         }
 
                         $friends[] = $currentPlayerId;
-                        RemoteTeamHelper::addUserNew($tempTeam2);
+                        RemoteTeamHelper::addUserNew($team2Player->team);
 
                     } else {
 //                        if(TempTeamPlayer::whereTempMatchId($searchingMatch->id)->where())
@@ -627,8 +629,6 @@ class MatchesController extends Controller
 
             broadcast(new PlayerEvent($team1Player->player, PlayerEvent::TYPE_START_SEARCH_MATCH, searchMatchId: $searchingMatch->id))->toOthers();
         }
-
-        $friends[] = $currentPlayerId;
 
         RemoteTeamHelper::addUserNew($team1);
 
