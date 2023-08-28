@@ -502,7 +502,7 @@ class MatchesController extends Controller
                         }
 
                         $friends[] = $currentPlayerId;
-                        RemoteTeamHelper::addUser($tempTeam2->remote_id, $friends);
+                        RemoteTeamHelper::addUserNew($tempTeam2);
 
                     } else {
 //                        if(TempTeamPlayer::whereTempMatchId($searchingMatch->id)->where())
@@ -630,7 +630,7 @@ class MatchesController extends Controller
 
         $friends[] = $currentPlayerId;
 
-        RemoteTeamHelper::addUser($team1->remote_id, $friends);
+        RemoteTeamHelper::addUserNew($team1);
 
         return $searchingMatch;
     }

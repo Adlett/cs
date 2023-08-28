@@ -4,6 +4,7 @@ namespace App\Helpers;
 
 use App\Models\Player;
 use App\Models\TempTeam;
+use App\Models\TempTeamPlayer;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -56,6 +57,58 @@ class RemoteTeamHelper
             "id" => $teamId,
         ];
 
+        $players = Player::whereIn('id', $playerIds)->orderBy('rating', 'desc')->select(['steam_id', 'nickname'])->get()->toArray();
+
+        foreach ($players as $k => $player){
+
+            if($k == 0){
+                $captain = true;
+            } else {
+                $captain = false;
+            }
+            $steamId = $player['steam_id'];
+            $nickname = $player['nickname'];
+            $array['auth_name'][$steamId] = [
+                'name' => $nickname ?? 'empty nickname',
+                'captain' => $captain,
+                'coach' => 0
+            ];
+        }
+
+        Log::error([$array]);
+
+        $userApi = env('SERVER_USER_API');
+
+        $url = 'https://api.igl.kz/api/teams';
+
+        $createTeamResult = Http::withHeaders([
+            'user-api' => $userApi,
+        ])->put($url, [$array]);
+
+
+        $success = $createTeamResult->status() == 200;
+
+        $remoteId = null;
+        if($success){
+            $remoteId = $createTeamResult->json();
+            Log::error("Team updated success");
+            Log::error($remoteId);
+        } else {
+            Log::error("Team updated fail");
+            Log::error($createTeamResult->json());
+//            Log::error($createTeamResult->status());
+        }
+
+        return ['success' => $success, 'id' => $remoteId];
+    }
+
+    public static function addUserNew(TempTeam $team)
+    {
+        $array = [
+            "id" => $team->remote_id,
+        ];
+
+        $playerIds = TempTeamPlayer::where('temp_team_id', $team->id)->pluck('player_id')->toArray();
         $players = Player::whereIn('id', $playerIds)->orderBy('rating', 'desc')->select(['steam_id', 'nickname'])->get()->toArray();
 
         foreach ($players as $k => $player){
