@@ -31,7 +31,7 @@ class GetCurrentData
         $searchInfo = null;
 
         $searchMatchPlayer = TempTeamPlayer::where('player_id', '=', $currentPlayerId)
-            ->where('status', '=', StatusHelper::MATCH_STATUS_SEARCH)
+            ->where('status', '=', StatusHelper::TEMP_PLAYER_STATUS_SEARCH)
             ->first();
 
 //        Log::error(RemoteTeamHelper::create($searchMatchPlayer->team));
