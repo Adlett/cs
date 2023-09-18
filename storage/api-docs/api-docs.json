@@ -1575,13 +1575,13 @@
             }
         },
         "/api/players/": {
-            "post": {
+            "put": {
                 "tags": [
                     "Игроки"
                 ],
                 "summary": "Редактирование профиля игрока",
                 "description": "Редактирование профиля игрока",
-                "operationId": "1abfb2e52e039b74f0abba3f31609f2c",
+                "operationId": "ab27f58182752b493594dd9be2c0115f",
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -1608,7 +1608,12 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
             }
         },
         "/api/players/top": {

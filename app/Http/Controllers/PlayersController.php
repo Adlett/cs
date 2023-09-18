@@ -131,11 +131,12 @@ class PlayersController extends Controller
 
 
     /**
-     * @OA\Post(
+     * @OA\Put(
      *      path="/api/players/",
      *      tags={"Игроки"},
      *      summary="Редактирование профиля игрока",
      *      description="Редактирование профиля игрока",
+     *      security={ {"Bearer": {} }},
      *      @OA\RequestBody(
      *          @OA\MediaType(
      *             mediaType="application/json",
