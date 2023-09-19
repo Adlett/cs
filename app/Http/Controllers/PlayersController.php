@@ -584,7 +584,7 @@ class PlayersController extends Controller
      *          response=200,
      *         description="Success",
      *              @OA\JsonContent(
-     *                  @OA\Property(property="status", type="boolean"),
+     *                  @OA\Examples(example="Успешно", value={"data":{"id":1, "name":"qwer.jpg", "origin":"some_url", "thumbnail":"some_url"}, "status":"success"}, summary="Успешно")
      *              )
      *          ),
      *       ),
@@ -610,6 +610,7 @@ class PlayersController extends Controller
         $model = new Files();
         $model->file_name = $fileName;
         $model->origin_name = $file->getClientOriginalName();
+        $model->type = Files::TYPE_IMAGE;
 
         if ($model->save()) {
             return SuccessResponse::make(trans('label.store_succeed'))->setData([

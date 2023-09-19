@@ -32,6 +32,8 @@ class Files extends Model
     const THUMBNAIL_DIR = 'thumbnails/';
     const ORIGIN_DIR = 'images/';
 
+    const TYPE_IMAGE = 1;
+
     use HasFactory;
 
     public function getStorageNames()

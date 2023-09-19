@@ -2043,13 +2043,20 @@
                         "description": "Success",
                         "content": {
                             "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "status": {
-                                            "type": "boolean"
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Успешно",
+                                        "value": {
+                                            "data": {
+                                                "id": 1,
+                                                "name": "qwer.jpg",
+                                                "origin": "some_url",
+                                                "thumbnail": "some_url"
+                                            },
+                                            "status": "success"
                                         }
-                                    },
-                                    "type": "object"
+                                    }
                                 }
                             }
                         }
