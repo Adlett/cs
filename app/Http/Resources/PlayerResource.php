@@ -62,6 +62,7 @@ class PlayerResource extends JsonResource
                 'win_rate' => $this->{PlayerContract::FIELD_WIN_RATE},
                 'steam_id' => $this->{PlayerContract::FIELD_STEAM_ID},
                 'sex' => $this->{PlayerContract::FIELD_SEX},
+                'avatar' => $this->avatarUrl(),
             ],
             'matches' => $matches,
         ];
