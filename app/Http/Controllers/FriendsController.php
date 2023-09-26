@@ -21,6 +21,7 @@ class FriendsController extends Controller
      *         name="id",
      *         in="path",
      *         required=true,
+     *     description="ID игрока",
      *     ),
      *
      *      @OA\Response(
@@ -114,6 +115,7 @@ class FriendsController extends Controller
      *         name="id",
      *         in="path",
      *         required=true,
+     *     description="ID игрока",
      *     ),
      *
      *      @OA\Response(
@@ -149,6 +151,7 @@ class FriendsController extends Controller
      *         name="id",
      *         in="path",
      *         required=true,
+     *         description="ID игрока"
      *     ),
      *
      *      @OA\Response(
@@ -181,8 +184,8 @@ class FriendsController extends Controller
      * @OA\Get(
      *      path="/api/friends/waiting",
      *      tags={"Друзья"},
-     *      summary="Список",
-     *      description="Список",
+     *      summary="Ожидающие подтверждения",
+     *      description="Ожидающие подтверждения",
      *     security={ {"Bearer": {} }},
      *
      *      @OA\Response(

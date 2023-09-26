@@ -26,6 +26,7 @@
                     {
                         "name": "id",
                         "in": "path",
+                        "description": "ID игрока",
                         "required": true
                     }
                 ],
@@ -73,6 +74,7 @@
                     {
                         "name": "id",
                         "in": "path",
+                        "description": "ID игрока",
                         "required": true
                     }
                 ],
@@ -157,13 +159,14 @@
                 "tags": [
                     "Друзья"
                 ],
-                "summary": "Удалить",
-                "description": "Удалить",
+                "summary": "Принять",
+                "description": "Принять",
                 "operationId": "036d3fb849e0b5a9d315469eb967582c",
                 "parameters": [
                     {
                         "name": "id",
                         "in": "path",
+                        "description": "ID игрока",
                         "required": true
                     }
                 ],
@@ -175,7 +178,7 @@
                                 "schema": {},
                                 "examples": {
                                     "Успешно": {
-                                        "summary": "Приглашение успешно отклонено",
+                                        "summary": "Приглашение успешно принято",
                                         "value": {
                                             "success": true
                                         }
@@ -206,8 +209,8 @@
                 "tags": [
                     "Друзья"
                 ],
-                "summary": "Список",
-                "description": "Список",
+                "summary": "Ожидающие подтверждения",
+                "description": "Ожидающие подтверждения",
                 "operationId": "7b261fdf3816cf1a21ac158b54648836",
                 "responses": {
                     "200": {
