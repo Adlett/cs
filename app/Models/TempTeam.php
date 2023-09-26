@@ -26,6 +26,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|TempTeam whereRemoteId($value)
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\TempTeamPlayer> $players
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\TempTeamPlayer> $players
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\TempTeamPlayer> $players
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\TempTeamPlayer> $players
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\TempTeamPlayer> $players
  * @mixin \Eloquent
  */
 class TempTeam extends Model

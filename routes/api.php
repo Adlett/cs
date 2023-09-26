@@ -67,6 +67,12 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::delete('matches/d-a', [\App\Http\Controllers\MatchesController::class, 'clear_matches']);//delete all
 //
 //    Route::put('leagues/{id}', "\App\Http\Controllers\LeaguesController@update");
+
+    Route::post('friends/{player}', [\App\Http\Controllers\FriendsController::class, 'sendFriendRequest']);
+    Route::post('friends/accept/{player}', [\App\Http\Controllers\FriendsController::class, 'acceptFriendRequest']);
+    Route::get('friends', [\App\Http\Controllers\FriendsController::class, 'getFriends']);
+    Route::get('friends/waiting', [\App\Http\Controllers\FriendsController::class, 'getWaitingFriends']);
+    Route::delete('friends/{player}', [\App\Http\Controllers\FriendsController::class, 'removeFriend']);
 });
 
 

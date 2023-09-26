@@ -26,6 +26,7 @@ interface StatusHelper
 
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;
+    const STATUS_WAIT = 2;
 
     const MAIN_STATUS_LIST = [
         self::STATUS_ACTIVE => 'Активный',

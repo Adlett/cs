@@ -14,6 +14,235 @@
         "version": "2.0.2"
     },
     "paths": {
+        "/api/friends/{id}": {
+            "post": {
+                "tags": [
+                    "Друзья"
+                ],
+                "summary": "Отправить запрос",
+                "description": "Отправить запрос",
+                "operationId": "8561f8981fe40c9f2dbf9e9c3b4e2d9d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Друзья"
+                ],
+                "summary": "Удалить",
+                "description": "Удалить",
+                "operationId": "5c018006ee7df1892ccb7fb856cd8a07",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/friends": {
+            "get": {
+                "tags": [
+                    "Друзья"
+                ],
+                "summary": "Список",
+                "description": "Список",
+                "operationId": "cdc2f84f9e9231e7afb90ccaf2f575cb",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/friends/accept/{id}": {
+            "post": {
+                "tags": [
+                    "Друзья"
+                ],
+                "summary": "Удалить",
+                "description": "Удалить",
+                "operationId": "036d3fb849e0b5a9d315469eb967582c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/friends/waiting": {
+            "get": {
+                "tags": [
+                    "Друзья"
+                ],
+                "summary": "Список",
+                "description": "Список",
+                "operationId": "7b261fdf3816cf1a21ac158b54648836",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/api/sockets/invite-created": {
             "get": {
                 "tags": [
