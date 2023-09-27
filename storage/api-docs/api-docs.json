@@ -246,6 +246,56 @@
                 ]
             }
         },
+        "/api/friends/decline/{id}": {
+            "post": {
+                "tags": [
+                    "Друзья"
+                ],
+                "summary": "Отклонить",
+                "description": "Отклонить",
+                "operationId": "d49c04ea8fa5dcae08e4016bb2816c7b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID игрока",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Успешно": {
+                                        "summary": "Приглашение успешно Отклонено",
+                                        "value": {
+                                            "success": true
+                                        }
+                                    },
+                                    "Неудачно": {
+                                        "summary": "Ошибка при отклонении приглашения",
+                                        "value": {
+                                            "success": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Не найдено приглашение со стасусом {Ожидает}"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/api/sockets/invite-created": {
             "get": {
                 "tags": [

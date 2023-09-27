@@ -70,6 +70,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('friends/{player}', [\App\Http\Controllers\FriendsController::class, 'sendFriendRequest']);
     Route::post('friends/accept/{player}', [\App\Http\Controllers\FriendsController::class, 'acceptFriendRequest']);
+    Route::post('friends/decline/{player}', [\App\Http\Controllers\FriendsController::class, 'declineFriendRequest']);
     Route::get('friends', [\App\Http\Controllers\FriendsController::class, 'getFriends']);
     Route::get('friends/waiting', [\App\Http\Controllers\FriendsController::class, 'getWaitingFriends']);
     Route::delete('friends/{player}', [\App\Http\Controllers\FriendsController::class, 'removeFriend']);

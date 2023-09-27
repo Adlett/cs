@@ -210,4 +210,44 @@ class FriendsController extends Controller
 
         return PlayerResource::collection($friends);
     }
+
+    /**
+     * @OA\Post(
+     *      path="/api/friends/decline/{id}",
+     *      tags={"Друзья"},
+     *      summary="Отклонить",
+     *      description="Отклонить",
+     *     security={ {"Bearer": {} }},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID игрока"
+     *     ),
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              @OA\Examples(example="Успешно", value={"success":true}, summary="Приглашение успешно Отклонено"),
+     *              @OA\Examples(example="Неудачно", value={"success":false}, summary="Ошибка при отклонении приглашения")
+     *          ),
+     *     ),
+     * @OA\Response(
+     *          response=404,
+     *          description="Не найдено приглашение со стасусом {Ожидает}",
+     *     )
+     *     )
+     */
+    public function declineFriendRequest(Player $player)
+    {
+
+        /* @var $user Player */
+        $user = auth()->user();
+        $user->waitingFriends()->updateExistingPivot($player, ['status' => StatusHelper::STATUS_DECLINED]);
+//        event(new PlayerEvent($model->inviter, type: PlayerEvent::TYPE_LOBBY_DATA, accepted: false, invite: $model));
+        return response()->json([
+            'success' => true,
+        ]);
+    }
 }

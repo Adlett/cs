@@ -24,9 +24,10 @@ interface StatusHelper
     const INVITE_STATUS_IN_ROOM = 5;
     const INVITE_STATUS_GAME_FINISHED = 6;
 
-    const STATUS_ACTIVE = 1;
+    const STATUS_ACTIVE = 10;
     const STATUS_INACTIVE = 0;
-    const STATUS_WAIT = 2;
+    const STATUS_WAIT = 20;
+    const STATUS_DECLINED = 30;
 
     const MAIN_STATUS_LIST = [
         self::STATUS_ACTIVE => 'Активный',
