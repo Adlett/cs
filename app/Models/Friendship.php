@@ -30,6 +30,7 @@ class Friendship extends Model
     protected $fillable = [
         'player_id',
         'friend_id',
+        'status',
     ];
 
     use HasFactory;
