@@ -83,8 +83,8 @@ use Illuminate\Database\Eloquent\Model;
  * )
  * @property int $id
  * @property string $name
- * @property int|null $banner_img_id files.id
- * @property int|null $avatar_img_id files.id
+ * @property string|null $banner_url
+ * @property string|null $avatar_url
  * @property int|null $mode Режим
  * @property int|null $prize_fund Призовой фонд
  * @property string|null $start_date

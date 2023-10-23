@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\League\CreateLeagueRequest;
+use App\Http\Resources\LeaguesListResource;
 use App\Models\Leagues;
 
 class LeaguesController extends Controller
@@ -316,50 +317,50 @@ class LeaguesController extends Controller
 //
 //    }
 
-//    /**
-//     * @OA\Get(
-//     *      path="/api/leagues",
-//     *      tags={"Лиги"},
-//     *      summary="Список лиг",
-//     *      description="Returns list of projects",
-//     *      @OA\Response(
-//     *          response=200,
-//     *         description="Success",
-//     *           @OA\JsonContent(
-//     *                   type="array", @OA\Items(ref="#/components/schemas/League"),
-// *              )
-//     *       )
-//     *     )
-//     */
-//    public function index()
-//    {
-//        return Leagues::all()->append('players');
-//    }
-//
-//    /**
-//     * @OA\Get(
-//     *      path="/api/leagues/{id}",
-//     *      tags={"Лиги"},
-//     *      summary="Просмотр лиги",
-//     *      @OA\Parameter(
-//     *         name="id",
-//     *         in="path",
-//     *         required=true,
-//     *     ),
-//     *      @OA\Response(
-//     *          response=200,
-//     *         description="Success",
-//     *              @OA\JsonContent(
-//     *                  ref="#components/schemas/League",
-//     *              )
-//     *          ),
-//     *       ),
-//     *)
-//     */
-//    public function show(Leagues $league)
-//    {
-//        return $league->append('players')->toArray();
-//    }
+    /**
+     * @OA\Get(
+     *      path="/api/leagues",
+     *      tags={"Лиги"},
+     *      summary="Список лиг",
+     *      description="Returns list of projects",
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *           @OA\JsonContent(
+     *                   type="array", @OA\Items(ref="#/components/schemas/League"),
+ *              )
+     *       )
+     *     )
+     */
+    public function index()
+    {
+        return LeaguesListResource::collection(Leagues::get());
+    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/leagues/{id}",
+     *      tags={"Лиги"},
+     *      summary="Просмотр лиги",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  ref="#components/schemas/League",
+     *              )
+     *          ),
+     *       ),
+     *)
+     */
+    public function show(Leagues $league)
+    {
+        return $league->append('players')->toArray();
+    }
 //
 //
 //

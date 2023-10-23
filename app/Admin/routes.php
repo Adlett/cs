@@ -14,6 +14,7 @@ Route::group([
     $router->get('/', 'HomeController@index')->name('home');
     $router->resource('/countries', 'CountryController');
     $router->resource('/cities', 'CityController');
+    $router->resource('/leagues', 'LeagueController');
     $router->get('/matches', 'MatchController@index');
     $router->get('/matches/create', 'MatchController@create');
     $router->post('/matches', 'MatchController@store');

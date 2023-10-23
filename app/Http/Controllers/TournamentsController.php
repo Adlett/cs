@@ -8,36 +8,36 @@ use Illuminate\Http\Request;
 
 class TournamentsController extends Controller
 {
-//    /**
-//     * @OA\Get(
-//     *      path="/api/tournaments",
-//     *      tags={"Турниры"},
-//     *      summary="Список турниров",
-//     *      description="Список турниров",
-//     *
-//     *
-//     *      @OA\Response(
-//     *          response=200,
-//     *          description="Success",
-//     *          @OA\JsonContent(
-//     *              type="array", @OA\Items(ref="#/components/schemas/Tournament"),
-//     *          ),
-//     *     ),
-//     *      @OA\Response(
-//     *          response=401,
-//     *          description="Unauthenticated",
-//     *      ),
-//     *      @OA\Response(
-//     *          response=403,
-//     *          description="Forbidden"
-//     *      )
-//     *     )
-//     */
-//    public function index()
-//    {
-//        return Tournaments::all();
-//    }
-//
+    /**
+     * @OA\Get(
+     *      path="/api/tournaments",
+     *      tags={"Турниры"},
+     *      summary="Список турниров",
+     *      description="Список турниров",
+     *
+     *
+     *      @OA\Response(
+     *          response=200,
+     *          description="Success",
+     *          @OA\JsonContent(
+     *              type="array", @OA\Items(ref="#/components/schemas/Tournament"),
+     *          ),
+     *     ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthenticated",
+     *      ),
+     *      @OA\Response(
+     *          response=403,
+     *          description="Forbidden"
+     *      )
+     *     )
+     */
+    public function index()
+    {
+        return Tournaments::all();
+    }
+
 //    /**
 //     * @OA\Post(
 //     *      path="/api/tournaments",
@@ -81,31 +81,31 @@ class TournamentsController extends Controller
 //        }
 //        return ['success' => true];
 //    }
-//
-//    /**
-//     * @OA\Get(
-//     *      path="/api/tournaments/{id}",
-//     *      tags={"Турниры"},
-//     *      summary="Просмотр турнира",
-//     *      @OA\Parameter(
-//     *         name="id",
-//     *         in="path",
-//     *         required=true,
-//     *     ),
-//     *      @OA\Response(
-//     *          response=200,
-//     *         description="Success",
-//     *              @OA\JsonContent(
-//     *                  ref="#components/schemas/Tournament",
-//     *              )
-//     *          ),
-//     *       ),
-//     *)
-//     */
-//    public function show(Tournaments $tournament)
-//    {
-//        return $tournament;
-//    }
+
+    /**
+     * @OA\Get(
+     *      path="/api/tournaments/{id}",
+     *      tags={"Турниры"},
+     *      summary="Просмотр турнира",
+     *      @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *         description="Success",
+     *              @OA\JsonContent(
+     *                  ref="#components/schemas/Tournament",
+     *              )
+     *          ),
+     *       ),
+     *)
+     */
+    public function show(Tournaments $tournament)
+    {
+        return $tournament;
+    }
 //
 //    /**
 //     * @OA\Put(
