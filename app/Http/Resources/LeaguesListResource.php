@@ -31,6 +31,10 @@ class LeaguesListResource extends JsonResource
             'name' => $this->name,
             'restrictions' => $this->restrictions,
             'prize_fund' => $this->prize_fund,
+            'start_date' => $this->start_date,
+            'end_date' => $this->end_date,
+            'description' => $this->description,
+            'organizer' => $this->organizer,
         ];
     }
 }
